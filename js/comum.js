@@ -10,7 +10,7 @@ const ATRIB = {
 };
 const COLUNAS = [["tier", "Tier"], ["win", "Vitória"], ["pick", "Escolha"], ["ban", "Ban"]];
 
-const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "", rolagem: 0 };
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0 };
 let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
 const ABAS = ["campeoes", "itens", "patch"];
 // "Kai'Sa" -> "kaisa"; campeão ainda sem nome em inglês (nome em chinês) usa o id, senão dois deles dividiriam o mesmo endereço

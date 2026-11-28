@@ -13,8 +13,22 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 main { max-width: 900px; margin: 0 auto; padding: 16px; }
-header h1 { font-size: 22px; margin: 0 0 2px; }
-header p { margin: 0; color: var(--muted); font-size: 13px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* cabeçalho: marca, patch e data em todas as telas; busca à direita (embaixo, no celular) */
+.topo-site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.marca-site { min-width: 0; }
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; min-height: 44px; }
+.logo svg { color: var(--accent); flex: none; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.etiqueta { flex: none; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.busca { position: relative; flex: 0 1 280px; min-width: 0; }
+.busca input[type=search] { width: 100%; min-height: 44px; }
+#sugestoes { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); }
+#sugestoes li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+#sugestoes li[aria-selected="true"] { background: var(--chip); }
+#sugestoes img { width: 32px; height: 32px; border-radius: 6px; flex: none; background: var(--chip); }
+#sugestoes .sem-sugestao { color: var(--muted); font-weight: 400; cursor: default; }
 nav.abas { display: flex; gap: 8px; margin: 16px 0 12px; border-bottom: 1px solid var(--line); }
 nav.abas button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-weight: 600; padding: 8px 4px; cursor: pointer; }
 nav.abas button[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
@@ -96,6 +110,7 @@ footer { color: var(--muted); font-size: 12px; margin: 20px 0 8px; }
 footer a { color: inherit; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
+  .busca { flex-basis: 100%; }
   /* sem a coluna de posição: a ordem da lista já mostra a posição */
   .linha { grid-template-columns: minmax(0, 1fr) 34px 48px 46px 46px; gap: 4px; padding: 6px 8px; }
   .linha > :first-child { display: none; }

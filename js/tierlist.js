@@ -17,9 +17,7 @@ function lerHash() {
 
 function desenharTabela() {
   history.replaceState(null, "", `#${est.elo}/${est.rota}`);
-  const termo = est.busca.trim().toLowerCase();
-  let linhas = dia.ranking.filter((l) => l.elo === est.elo && l.rota === est.rota);
-  if (termo) linhas = linhas.filter((l) => buscavel(dia.campeoes[l.id]).includes(termo));
+  const linhas = dia.ranking.filter((l) => l.elo === est.elo && l.rota === est.rota);
   const k = est.ordem, s = est.desc ? -1 : 1;
   const v = (x) => x ?? (s > 0 ? Infinity : -Infinity); // tier ou posição vazios vão para o fim
   linhas.sort((a, b) => (v(a[k]) - v(b[k])) * s || v(a.posicao) - v(b.posicao));

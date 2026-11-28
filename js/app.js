@@ -1,5 +1,5 @@
 function mostrarLista() {
-  document.title = "Wild Rift Stats";
+  document.title = "Radar do Rift";
   $("#campeao").hidden = true;
   document.querySelector("nav.abas").hidden = false;
   const aba = document.querySelector('nav.abas [aria-selected="true"]').dataset.aba;
@@ -55,10 +55,12 @@ async function iniciar() {
   for (const n of vigia.notas) // notas já vêm da mais nova para a mais antiga
     for (const [id, c] of Object.entries(n.campeoes || {})) (mudCamp[id] ??= []).push({ ...c, patch: n.patch, data: n.data, url: n.url });
   idPorSlug = Object.fromEntries(Object.entries(dia.campeoes).map(([id]) => [slug(id), id]));
-  const [a, m, d] = dia.data.split("-");
-  $("#info").textContent = `Dados de ${d}/${m}/${a} · servidor chinês · ${Object.keys(dia.campeoes).length} campeões`;
+  // patch atual = a nota oficial mais nova da Riot; o catálogo chinês só diz "7.3" (proposta, S7)
+  const patch = vigia.notas[0]?.patch;
+  if (patch) Object.assign($("#patch-atual"), { textContent: `Patch ${patch}`, hidden: false });
+  $("#info").textContent = `dados de ${dataBR(dia.data)} · servidor chinês`;
+  iniciarBusca();
   chips($("#tipos"), TIPOS, "tipo", desenharItens);
-  $("#busca-c").oninput = (e) => { est.busca = e.target.value; desenharTabela(); };
   $("#busca-i").oninput = (e) => { est.buscaItem = e.target.value; desenharItens(); };
   desenharItens();
   desenharPatch();

@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wild Rift Stats</title>
+<title>Radar do Rift</title>
 <meta name="description" content="Tier list diária do Wild Rift com win rate, pick rate e ban rate por elo e rota, a partir dos dados oficiais do servidor chinês.">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <main>
-  <header>
-    <h1>Wild Rift Stats</h1>
-    <p id="info">Carregando…</p>
+  <header class="topo-site">
+    <div class="marca-site">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M12 12 L19.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="15" r="1.6" fill="currentColor"/></svg>
+        <span>Radar do Rift</span>
+      </a>
+      <p class="meta"><span class="etiqueta" id="patch-atual" hidden></span><span id="info">Carregando…</span></p>
+    </div>
+    <div class="busca" role="search">
+      <input type="search" id="busca" placeholder="Buscar campeão" aria-label="Buscar campeão" autocomplete="off"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes">
+      <ul id="sugestoes" role="listbox" aria-label="Campeões" hidden></ul>
+    </div>
   </header>
 
   <nav class="abas" role="tablist">
@@ -24,7 +34,6 @@
     <div class="filtros">
       <div class="grupo" id="elos" aria-label="Elo"></div>
       <div class="grupo" id="rotas" aria-label="Rota"></div>
-      <input type="search" id="busca-c" placeholder="Buscar campeão" aria-label="Buscar campeão">
     </div>
     <div class="tabela" id="tabela"></div>
   </section>
@@ -55,6 +64,7 @@
 <script src="js/itens.js"></script>
 <script src="js/patch.js"></script>
 <script src="js/campeao.js"></script>
+<script src="js/busca.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

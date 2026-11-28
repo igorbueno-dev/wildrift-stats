@@ -25,7 +25,7 @@ function mostrarCampeao(s) {
     return;
   }
   const c = dia.campeoes[id];
-  document.title = `${pt(c)} · Wild Rift Stats`;
+  document.title = `${pt(c)} · Radar do Rift`;
   const linhas = dia.ranking.filter((l) => l.id === id);
   // rota principal = a mais escolhida em Diamante+ (ou em qualquer elo, se não houver Diamante+)
   const pick = (r) => Math.max(...linhas.filter((l) => l.rota === r).map((l) => l.pick + (l.elo === "diamante" ? 1000 : 0)));
@@ -56,7 +56,7 @@ function mostrarCampeao(s) {
   const VISIVEIS = 3;
 
   sec.innerHTML = `${voltar}
-    <div class="cp-topo"><img src="${esc(c.icone)}" alt=""><div><h1>${esc(pt(c))}</h1><p>${resumo || "Sem dados de ranqueada hoje."}</p></div></div>
+    <div class="cp-topo"><img src="${esc(c.icone)}" alt=""><div><h1 tabindex="-1">${esc(pt(c))}</h1><p>${resumo || "Sem dados de ranqueada hoje."}</p></div></div>
     <div class="secao"><h2>Estatísticas de hoje</h2>${estat || `<div class="vazio">Sem dados de ranqueada hoje.</div>`}</div>
     <div class="secao"><h2>Build</h2>${builds.map(htmlBuild).join("") || `<div class="vazio">Ainda não há build escrita para este campeão.</div>`}</div>
     <div class="secao"><h2>Mudanças nas notas da atualização</h2>

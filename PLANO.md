@@ -89,7 +89,7 @@ Origem de cada requisito: **[visto]** em uso pelos concorrentes, **[pedido]** pe
 | Etapa | O que | Arquivos | Horas | Origem |
 |---|---|---|---|---|
 | 1 | Separar CSS e JS do `index.html`, sem mudar o visual | `index.html`, `css/site.css`, `js/` | 2 | [suposto] |
-| 2 | Cabeçalho com marca, patch (última nota da Riot + versão do catálogo) e data dos dados em todas as telas; busca com retrato | `js/`, `normalizar.py` (campo `patch` em `ultimo.json`) | 3–4 | [visto] |
+| 2 | Cabeçalho com marca, patch (última nota da Riot, lida de `dados/vigia.json`; o catálogo CN só diz "7.3") e data dos dados em todas as telas; busca com retrato | `js/` | 3–4 | [visto] |
 | 3 | Variação desde o dia anterior (posição e tier) calculada em Python e mostrada como seta na tier list | `normalizar.py` (`variacao` por linha, comparando com o arquivo do dia anterior), `js/` | 3 | [visto] |
 | 4 | Tier list em grade de retratos por tier (S+ a D), alternável com a tabela; ícones próprios de rota e elo em SVG | `js/`, `css/` | 4–5 | [visto] |
 | 5 | Página do campeão: destaque (retrato grande, tier, selo do último patch, blocos de vitória/escolha/ban com posição e seta), abas de rota e seletor de elo, build em ordem com preço por item e total, notas de patch recolhidas | `js/`, `css/` | 4–5 | [visto] + [pedido] |
