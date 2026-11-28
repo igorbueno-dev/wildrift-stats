@@ -2,11 +2,12 @@
 const MAX_SUGESTOES = 8;
 
 function iniciarBusca() {
-  const campo = $("#busca"), lista = $("#sugestoes");
+  const campo = $("#busca"), lista = $("#sugestoes"), status = $("#busca-status");
   let achados = [], ativo = -1;
 
   const fechar = () => {
     lista.hidden = true;
+    status.textContent = "";
     campo.setAttribute("aria-expanded", "false");
     campo.removeAttribute("aria-activedescendant");
     ativo = -1;
@@ -39,7 +40,8 @@ function iniciarBusca() {
       .slice(0, MAX_SUGESTOES).map(([id]) => id);
     lista.innerHTML = achados.length
       ? achados.map((id, k) => `<li role="option" id="sug-${k}" data-id="${esc(id)}" aria-selected="false">${iconeCamp(id)}<span>${esc(nomeCamp(id))}</span></li>`).join("")
-      : `<li class="sem-sugestao" aria-disabled="true">Nenhum campeão encontrado.</li>`;
+      : `<li class="sem-sugestao" role="option" aria-disabled="true" aria-selected="false">Nenhum campeão encontrado.</li>`;
+    status.textContent = achados.length ? `${achados.length} ${achados.length > 1 ? "campeões" : "campeão"}` : "Nenhum campeão encontrado";
     lista.hidden = false;
     campo.setAttribute("aria-expanded", "true");
     marcar(achados.length ? 0 : -1);

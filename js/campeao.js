@@ -37,7 +37,7 @@ function mostrarCampeao(s) {
   sec.hidden = false;
   window.scrollTo(0, 0);
   const voltar = `<a class="voltar" href="#${est.elo}/${est.rota}">← Voltar</a>`;
-  const id = idPorSlug[s];
+  const id = Object.hasOwn(idPorSlug, s) ? idPorSlug[s] : null; // hasOwn: "constructor" e "__proto__" não são campeões
   if (!id) {
     sec.innerHTML = `${voltar}<div class="secao vazio">Campeão não encontrado.</div>`;
     return;
@@ -50,11 +50,15 @@ function mostrarCampeao(s) {
   const rotas = [...new Set(linhas.map((l) => l.rota))].sort((a, b) => pick(b) - pick(a));
   est.cpRota = rotas[0];
   est.cpElo = linhas.some((l) => l.rota === rotas[0] && l.elo === "diamante") ? "diamante" : linhas.find((l) => l.rota === rotas[0])?.elo;
-  const ultima = (mudCamp[id] || [])[0];
 
   const builds = Object.values(buildPor).filter((b) => b.campeao === c.nome)
     .sort((a, b) => (rotas.indexOf(a.rota) + 1 || 99) - (rotas.indexOf(b.rota) + 1 || 99));
   const hist = mudCamp[id] || [];
+  // selo só para mudança dos últimos 30 dias (o que o rodapé promete); mais velha vira uma linha discreta
+  const recente = seloRecente(id);
+  const mudanca = recente
+    ? `<p class="destaque-sub"><span class="selo ${recente.tipo}" title="Classificação automática pelos números da nota">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span><span class="data">${dataBR(recente.data)}</span></p>`
+    : hist.length ? `<p class="destaque-sub">Última mudança nas notas: ${esc(hist[0].patch)} · ${dataBR(hist[0].data)}</p>` : "";
   const itemHist = (m, k) => `<details class="nota-camp"${k === 0 ? " open" : ""}>
       <summary><span>Atualização ${esc(m.patch)} <span class="data">· ${dataBR(m.data)}</span></span><span class="selo ${m.tipo}">${TIPO[m.tipo]}</span></summary>
       <div class="nota-corpo">${corpoMudanca(m)}<a class="fonte" href="${esc(m.url)}" target="_blank" rel="noopener">Nota oficial</a></div>
@@ -66,7 +70,7 @@ function mostrarCampeao(s) {
       <div class="destaque-txt">
         <h1 tabindex="-1">${esc(pt(c))}</h1>
         <p class="destaque-sub" id="cp-resumo"></p>
-        ${ultima ? `<p class="destaque-sub"><span class="selo ${ultima.tipo}" title="Classificação automática pelos números da nota">${TIPO[ultima.tipo]} na ${esc(ultima.patch)}</span><span class="data">${dataBR(ultima.data)}</span></p>` : ""}
+        ${mudanca}
       </div>
     </div>
     <div id="cp-leitura"></div>

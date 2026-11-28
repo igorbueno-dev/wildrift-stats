@@ -14,7 +14,8 @@ function mostrarLista() {
 }
 
 function rotear() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = "";
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* "%" solto ou UTF-8 quebrado: mostra a lista */ }
   if (h.startsWith("campeao/")) mostrarCampeao(h.slice("campeao/".length));
   else mostrarLista();
 }

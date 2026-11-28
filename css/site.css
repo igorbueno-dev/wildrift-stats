@@ -47,7 +47,7 @@ nav.abas button[aria-selected="true"] { color: var(--text); border-color: var(--
 .faixa-retratos { list-style: none; margin: 0; padding: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px 4px; }
 .retrato { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 2px; border-radius: 8px; color: inherit; text-decoration: none; min-height: 44px; }
 .retrato:hover { background: var(--chip); }
-.ret-img { position: relative; display: block; }
+.ret-img { position: relative; display: block; order: -1; }
 .ret-img img { display: block; width: 52px; height: 52px; border-radius: 10px; background: var(--chip); }
 .ret-img .var { position: absolute; right: -8px; bottom: -6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 4px; line-height: 1.35; }
 .ret-nome { max-width: 100%; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
@@ -180,6 +180,8 @@ footer a { color: inherit; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
   .busca { flex-basis: 100%; }
+  /* 16px: abaixo disso o Safari do iPhone dá zoom ao tocar no campo */
+  #busca, #busca-i { font-size: 16px; }
   .chip { min-height: 44px; }
   /* elo e rota em colunas iguais, ícone sobre o nome: uma linha só, sem quebrar como antes */
   .seletor { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; width: 100%; }

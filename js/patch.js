@@ -1,5 +1,5 @@
 function valor(campo, v) {
-  if (campo === "componentes") return v.map(nomeItem).join(" + ") || "nenhum";
+  if (campo === "componentes") return (v ?? []).map(nomeItem).join(" + ") || "nenhum";
   return String(v).replace(".", ",") + (ATRIB[campo]?.startsWith("%") ? "%" : "");
 }
 

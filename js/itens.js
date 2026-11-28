@@ -6,7 +6,7 @@ function desenharItens() {
       const pct = ATRIB[k]?.startsWith("%");
       return `<li><span>${ATRIB[k]?.replace(/^% /, "") ?? k}</span><b>+${String(v).replace(".", ",")}${pct ? "%" : ""}</b></li>`;
     }).join("");
-    const comp = x.componentes.map((id) => itemPorId[id]).filter(Boolean)
+    const comp = (x.componentes ?? []).map((id) => itemPorId[id]).filter(Boolean)
       .map((c) => `<img src="${esc(c.icone)}" alt="${esc(pt(c))}" title="${esc(pt(c))}" loading="lazy">`).join("");
     const en = x.nome !== pt(x) && x.nome !== x.nome_cn ? `<span class="preco">${esc(x.nome)} · </span>` : "";
     return `<article class="item">

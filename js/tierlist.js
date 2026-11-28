@@ -63,21 +63,24 @@ function desenharTabela() {
   $("#tabela").innerHTML = html.join("");
 }
 
-// Um bloco por letra de tier (S+ a D, e "–" para tier vazio), retratos na ordem da posição.
+// Um bloco por letra de tier (S+ a D), um por nível fora da escala ("Outros níveis") e "–" para tier vazio, retratos na ordem da posição.
 function htmlGrade(linhas) {
-  const grupos = new Map([...TIERS.keys(), null].map((t) => [t, []]));
-  for (const l of linhas) (grupos.get(l.tier) ?? grupos.get(null)).push(l);
+  const outros = [...new Set(linhas.map((l) => l.tier).filter((t) => t != null && !TIERS[t]))].sort((a, b) => a - b);
+  const grupos = new Map([...TIERS.keys(), ...outros, null].map((t) => [t, []]));
+  for (const l of linhas) grupos.get(l.tier ?? null).push(l);
   return [...grupos].filter(([, ls]) => ls.length).map(([t, ls]) => {
     ls.sort((a, b) => (a.posicao ?? Infinity) - (b.posicao ?? Infinity));
     const retratos = ls.map((l) => {
       const c = dia.campeoes[l.id];
       const dica = `${pt(c)}: ${l.posicao ?? "–"}º na rota · ${fmt(l.win)} vitória · ${fmt(l.pick)} escolha · ${fmt(l.ban)} ban`;
+      // nome antes da imagem no HTML (o CSS põe a imagem em cima): o leitor de tela diz o nome e depois a seta
       return `<li><a class="retrato" href="#campeao/${esc(slug(l.id))}" title="${esc(dica)}">
-        <span class="ret-img"><img src="${esc(c.icone)}" alt="" loading="lazy">${seta(l.var_posicao)}</span>
-        <span class="ret-nome">${esc(pt(c))}</span></a></li>`;
+        <span class="ret-nome">${esc(pt(c))}</span>
+        <span class="ret-img"><img src="${esc(c.icone)}" alt="" loading="lazy">${seta(l.var_posicao)}</span></a></li>`;
     }).join("");
-    return `<section class="faixa" style="--tc:var(--t${t ?? 5})" aria-label="Tier ${t == null ? "não informado" : TIERS[t]}">
-      <div class="faixa-letra" aria-hidden="true">${t == null ? "–" : TIERS[t]}</div>
+    const rotulo = t == null ? "Tier não informado" : TIERS[t] ? `Tier ${TIERS[t]}` : `Outros níveis: ${tituloTier(t)}`;
+    return `<section class="faixa" style="--tc:${corTier(t)}" aria-label="${esc(rotulo)}">
+      <div class="faixa-letra" aria-hidden="true" title="${esc(rotulo)}">${esc(letraTier(t))}</div>
       <ul class="faixa-retratos">${retratos}</ul></section>`;
   }).join("");
 }

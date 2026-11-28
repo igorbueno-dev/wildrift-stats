@@ -74,9 +74,13 @@ const pt = (x) => x.nome_pt ?? x.nome;
 // busca aceita o nome em português, em inglês ou em chinês
 const buscavel = (x) => [x.nome_pt, x.nome, x.nome_cn].filter(Boolean).join(" ").toLowerCase();
 
+// 0..5 = S+..D; vazio = "–"; outro nível (escala nova da Tencent?) aparece como N<valor>, nunca escondido
+const letraTier = (t) => t == null ? "–" : TIERS[t] ?? `N${t}`;
+const corTier = (t) => `var(--t${TIERS[t] ? t : 5})`;
+const tituloTier = (t) => t == null ? "Tier não informado pela Tencent" : TIERS[t] ? `Tier ${TIERS[t]} (nível ${t} da Tencent)` : `nível ${t} da Tencent`;
+
 function seloTier(t, estilo = "") {
-  return t == null ? `<span class="tier" style="--tc:var(--t5);${estilo}" title="Tier não informado pela Tencent">–</span>`
-    : `<span class="tier" style="--tc:var(--t${t});${estilo}" title="Tier ${TIERS[t]} (nível ${t} da Tencent)">${TIERS[t] ?? "–"}</span>`;
+  return `<span class="tier" style="--tc:${corTier(t)};${estilo}" title="${esc(tituloTier(t))}">${esc(letraTier(t))}</span>`;
 }
 
 function seloRecente(id) {
