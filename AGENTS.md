@@ -39,7 +39,7 @@ Pacotes instalados (Claude Code, `.claude/settings.json`): product, ai-shipping,
 - **Mensagens de commit via heredoc (`git commit -F -`), nunca `-m "…"`.** Sem linha de autoria.
 - Testes e linhas de doc entram na mesma mudança. Doc que discorda de código que você não mexeu: diga no resumo; o dono escolhe o lado.
 - Peça o "vai" do dono antes de algo público ou irreversível que ele não pediu: criar repositório, mudar visibilidade, apagar dados publicados.
-- No Windows, `python -I` não importa os módulos locais; para testar `vigia.py` (que importa `normalizar`), rode sem `-I`.
+- No Windows, `python -I` não importa os módulos locais; `vigia.py` e `normalizar.py` importam outros scripts: rode sem `-I`.
 
 ## 1.5 O que abrir quando
 

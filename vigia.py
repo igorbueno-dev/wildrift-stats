@@ -21,7 +21,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from normalizar import atributos, gravar, ler, ler_builds, pastas_brutas
+from normalizar import atributos, gravar, ler, ler_builds, limite_ruins, pastas_brutas
 
 LEITOR = 1  # versão do leitor de notas: suba ao mudar itens_da_nota/campeoes_da_nota para reler as notas guardadas
 
@@ -45,7 +45,8 @@ def diferencas(antes, depois, data):
     """Compara dois catálogos ({id: resumo}) e devolve a lista de mudanças daquele dia."""
     eventos = []
     # ordem numérica quando o id é número; um id estranho vai para o fim em vez de derrubar o vigia
-    for i in sorted(set(antes) | set(depois), key=lambda i: (not str(i).isdigit(), int(i) if str(i).isdigit() else 0, str(i))):
+    numero = lambda i: re.fullmatch(r"[0-9]+", str(i)) is not None  # isdigit() aceitaria "²", que int() recusa
+    for i in sorted(set(antes) | set(depois), key=lambda i: (not numero(i), int(i) if numero(i) else 0, str(i))):
         if i not in antes:
             eventos.append({"data": data, "id": i, "tipo": "novo"})
         elif i not in depois:
@@ -70,12 +71,16 @@ def mudancas_catalogo(raw=None):
     eventos, anterior = [], None
     for pasta in pastas_brutas(raw):
         try:
-            atual = {}
-            for x in ler(pasta / "itens.json")["equipList"]:
+            atual, ruins = {}, 0
+            lista = ler(pasta / "itens.json")["equipList"]
+            for x in lista:
                 try:  # item com campo estranho fica de fora da comparação, como no normalizar.py
                     atual[str(x["equipId"])] = resumo_item(x)
-                except (KeyError, TypeError, ValueError, AttributeError):
-                    pass
+                except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+                    ruins += 1
+            if ruins > limite_ruins(len(lista)) or not atual:
+                # formato novo: comparar daria "item removido" para o catálogo inteiro
+                raise ValueError(f"{ruins} de {len(lista)} itens inválidos")
         except (ValueError, KeyError, TypeError) as e:
             # um dia com formato novo fica guardado em raw/; pular aqui evita que ele derrube o vigia para sempre
             print(f"::warning::catálogo de {pasta.name} ilegível, dia pulado: {e}")
@@ -316,7 +321,7 @@ def teste():
         {"data": "2026-12-01", "id": "12", "tipo": "novo"},
     ], ev
     assert diferencas(a, a, "x") == []
-    assert [e["id"] for e in diferencas({"10": a["10"]}, {"10": a["10"], "": a["10"], "2104a": a["10"]}, "x")] == ["", "2104a"]
+    assert [e["id"] for e in diferencas({"10": a["10"]}, {"10": a["10"], "": a["10"], "2104a": a["10"], "²": a["10"]}, "x")] == ["", "2104a", "²"]
     assert resumo_item(dict(item, **{"from": None}))["componentes"] == []
 
     assert normalizar_nome("Luden&#x27;s Echo") == "luden's echo"
@@ -367,6 +372,12 @@ def teste():
         # pasta 2026-11-28 = dados de 28/11, baixados em 29/11: a mudança conta a partir de 29/11
         assert [(e["data"], e["campos"]["preco"]) for e in ev] == [("2026-11-29", [3000, 3100])], ev
         assert alertas([{"campeao": "Caitlyn", "rota": "atirador", "itens": ["Infinity Edge"], "revisado": "2026-11-28"}], ev, [], {"Infinity Edge": "10"})
+        # dia com catálogo em formato novo (sem iconPath não importa aqui; preço some em todos): pulado, sem "removido" em massa
+        (raw / "2026-11-29").mkdir()
+        for n in ("ranking", "campeoes"):
+            (raw / "2026-11-29" / f"{n}.json").write_text("{}", encoding="utf-8")
+        (raw / "2026-11-29" / "itens.json").write_text(json.dumps({"equipList": [{"equipId": str(k)} for k in range(30)]}), encoding="utf-8")
+        assert [e["tipo"] for e in mudancas_catalogo(raw)] == ["alterado"]
     assert versao_leitor({"campeoes": {}}) == 1 and versao_leitor({"itens": {}}) == 0
     assert versao_leitor({"campeoes": {}, "leitor": LEITOR}) == LEITOR
     # notas_atualizadas: falha de qualquer tipo na lista ou numa nota vira aviso e mantém o cache

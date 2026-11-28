@@ -49,7 +49,7 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 5
-        run: python vigia.py
+        run: python vigia.py --teste && python vigia.py  # sem o próprio teste passando, nada é publicado
       - name: salvar o vigia
         if: ${{ !cancelled() }}
         run: bash scripts/salvar.sh "vigia $(date -u +%F)" dados/vigia.json

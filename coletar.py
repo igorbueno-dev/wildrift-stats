@@ -57,17 +57,36 @@ def problema_linha(x):
         return "erro", f"dtstatdate em formato inesperado: {x['dtstatdate']!r}"
     try:
         taxas = [float(x[c]) for c in ("win_rate", "appear_rate", "forbid_rate")]
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return "erro", "taxa não numérica"
     if not all(0 <= t <= 1 for t in taxas):  # também barra NaN e infinito
         return "erro", f"taxa fora de 0..1: {taxas}"
     try:
         nivel, forca = int(x["strength_level"]), int(x["strength"])
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return "aviso", "tier/posição vazio ou não numérico (aparece como \u2013)"
     if not 0 <= nivel <= 5 or forca < 1:
         return "aviso", f"tier/posição fora do esperado: {nivel}/{forca}"
     return None
+
+
+HORA_ULTIMA_RESERVA = 21  # UTC; a execução das 21h17 aceita o dia mesmo com elos altos ainda atrasados
+
+
+def datas_altas(j):
+    """Datas (date) das linhas dos elos fora do Diamante+ que têm formato válido."""
+    datas = set()
+    for elo in ELOS:
+        bloco = j["data"].get(elo)
+        if elo == ELO_BASE or not isinstance(bloco, dict):
+            continue
+        for r in ROTAS:
+            for x in bloco.get(r) if isinstance(bloco.get(r), list) else []:
+                try:
+                    datas.add(dt.datetime.strptime(str(x["dtstatdate"]), "%Y%m%d").date())
+                except (TypeError, ValueError, KeyError):
+                    pass
+    return datas
 
 
 def data_dos_dados(j):
@@ -196,6 +215,17 @@ def coletar(agora=None):
             print(f"::warning::a Tencent ainda serve dados de {pasta.name} ({atraso} dias atrás)")
         print(f"dados de {pasta.name} já guardados; nada a fazer")
         return 0
+    # Tencent no meio da atualização: Diamante+ já no dia novo, elos altos ainda no anterior. Guardar agora
+    # trancaria o dia com os elos altos descartados; então espera a próxima reserva (a das 21h aceita o que tiver).
+    # Datas bem mais antigas (reinício de temporada) não contam aqui.
+    base = dt.date.fromisoformat(pasta.name)
+    atrasados = sorted(d for d in datas_altas(json.loads(ranking)) if 0 < (base - d).days <= MAX_ATRASO_DIAS)
+    if atrasados and agora.hour < HORA_ULTIMA_RESERVA:
+        rejeitados.mkdir(parents=True, exist_ok=True)
+        (rejeitados / "ranking.json").write_bytes(ranking)
+        print(f"::warning::Tencent no meio da atualização (elos altos em {atrasados[0]}, Diamante+ em {base}); "
+              f"a próxima reserva tenta de novo")
+        return 0
     pasta.mkdir(parents=True, exist_ok=True)
     if not (pasta / "ranking.json").exists():
         (pasta / "ranking.json").write_bytes(ranking)
@@ -240,6 +270,9 @@ def teste():
                          ({"hero_id": '1"><!--'}, "hero_id"), ({"hero_id": True}, "hero_id")]:
         assert any(trecho in e for e in com(ruim)[0]), ruim
     assert com({"hero_id": 10001, "dtstatdate": 20261127}) == ([], [])  # número em vez de texto: aceito
+    assert any("fora de 0..1" in e or "não numérica" in e for e in com({"win_rate": 1e400})[0])  # infinito não derruba
+    erros, avisos = com({"strength": 1e400}, elo="2")  # posição infinita fora do Diamante+: aviso
+    assert not erros, erros
     erros, avisos = com({"strength_level": ""})  # tier vazio numa linha: aviso, não bloqueia
     assert not erros and any("tier/posição vazio" in a for a in avisos)
     assert any("datas diferentes" in e for e in com({"dtstatdate": "20261126"})[0])
@@ -305,6 +338,17 @@ def teste():
             # Tencent congelada: mesmo dia guardado, mas 4 dias depois tem que falhar (e mandar e-mail)
             respostas["ranking"] = json.dumps(bom).encode()
             assert coletar(dt.datetime(2026, 12, 1, 3, 17, tzinfo=dt.timezone.utc)) == 1
+            # meio de atualização: elos altos um dia atrás às 03h17 → não guarda; às 21h17 → guarda
+            meio = json.loads(json.dumps(bom))
+            for r in ROTAS:
+                meio["data"]["1"][r] = [dict(linha, dtstatdate="20261128")]
+            respostas["ranking"] = json.dumps(meio).encode()
+            assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 0
+            assert not (RAIZ / "2026-11-28").exists()
+            assert coletar(dt.datetime(2026, 11, 29, 21, 17, tzinfo=dt.timezone.utc)) == 0
+            assert (RAIZ / "2026-11-28" / "ranking.json").exists()
+            import shutil
+            shutil.rmtree(RAIZ / "2026-11-28")  # o resto do teste espera o dia 28 ainda não guardado
             # resposta ruim: vai para _rejeitado com os catálogos do momento e não toca na pasta do dia
             respostas["ranking"] = b'{"result": -1}'
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 1

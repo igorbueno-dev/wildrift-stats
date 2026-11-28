@@ -119,7 +119,7 @@ def linhas_validas(bruto):
                     continue
                 yield elo, rota, x
     if descartadas:
-        print(f"  [aviso] {descartadas} linhas do ranking descartadas (data diferente do Diamante+ ou valor inválido)")
+        print(f"::warning::{descartadas} linhas do ranking descartadas (data diferente do Diamante+ ou valor inválido)")
 
 
 def ranking(bruto, herois, nomes, nomes_pt=None):
@@ -157,16 +157,23 @@ def atributos(item):
     return {k: int(v) if float(v).is_integer() else v for k, v in a.items()}
 
 
+def limite_ruins(total):
+    """Quantos itens com campo inválido ainda contam como "um item estranho" e não como formato novo."""
+    return max(5, total // 20)
+
+
 def catalogo(equips, nomes, nomes_pt=None):
+    """Devolve (itens, ids sem nome em inglês, quantos itens foram descartados)."""
     itens, ruins = [], 0
     for x in equips:
         try:  # um item com campo estranho é descartado com aviso, em vez de travar a publicação do dia
-            nome = nomes.get(x["equipId"], x["name"])
+            i = str(x["equipId"])
+            nome = nomes.get(i, x["name"])
             componentes = x.get("from") or []
             itens.append({
-                "id": str(x["equipId"]),
+                "id": i,
                 "nome": nome,
-                "nome_pt": (nomes_pt or {}).get(x["equipId"], nome),
+                "nome_pt": (nomes_pt or {}).get(i, nome),
                 "nome_cn": x["name"],
                 "tipo": x["type"],
                 "preco": int(x["price"]),
@@ -174,11 +181,11 @@ def catalogo(equips, nomes, nomes_pt=None):
                 "icone": x["iconPath"],
                 "atributos": atributos(x),
             })
-        except (KeyError, TypeError, ValueError, AttributeError):
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
             ruins += 1
     if ruins:
-        print(f"  [aviso] {ruins} itens do catálogo com campo inválido foram descartados")
-    return itens, [x["id"] for x in itens if x["id"] not in nomes]
+        print(f"::warning::{ruins} itens do catálogo com campo inválido foram descartados")
+    return itens, [x["id"] for x in itens if x["id"] not in nomes], ruins
 
 
 def validar_builds(builds, nomes_campeoes, itens):
@@ -209,7 +216,9 @@ def main(pasta):
     nomes_i = ler(RAIZ / "nomes_itens.json")
 
     data, campeoes, linhas, sem_nome_c = ranking(bruto, herois, nomes_c, ler(RAIZ / "nomes_campeoes_pt.json"))
-    itens, sem_nome_i = catalogo(equips, nomes_i, ler(RAIZ / "nomes_itens_pt.json"))
+    itens, sem_nome_i, ruins = catalogo(equips, nomes_i, ler(RAIZ / "nomes_itens_pt.json"))
+    # muitos itens inválidos = formato novo do catálogo: publicar um catálogo vazio seria número errado em silêncio
+    catalogo_ok = ruins <= limite_ruins(len(equips)) and bool(itens)
     dia = {"data": data, "fonte": "Tencent, servidor CN (lolm.qq.com)", "campeoes": campeoes, "ranking": linhas}
 
     saida = RAIZ / "dados"
@@ -218,7 +227,10 @@ def main(pasta):
     historico = sorted(p.name for p in saida.glob("????-??-??.json"))
     if historico[-1] == f"{data}.json":
         gravar(saida / "ultimo.json", dia)
-    gravar(saida / "itens.json", {"itens": itens})
+    if catalogo_ok:
+        gravar(saida / "itens.json", {"itens": itens})
+    else:
+        print(f"::warning::catálogo com {ruins} de {len(equips)} itens inválidos (formato novo?); dados/itens.json mantido como estava")
 
     print(f"{data}: {len(linhas)} linhas, {len(campeoes)} campeões, {len(itens)} itens -> {saida}")
     if sem_nome_c:
@@ -249,7 +261,7 @@ def teste():
     assert campeoes["1"]["nome"] == "Bard" and campeoes["1"]["nome_pt"] == "Bardo"
     eq = [{"equipId": "1", "name": "cn", "type": "Attack", "price": "100", "from": [], "iconPath": "i.png"},
           {"equipId": "2", "name": "só cn", "type": "Attack", "price": "100", "from": [], "iconPath": "j.png"}]
-    cat, _ = catalogo(eq, {"1": "Infinity Edge"}, {"1": "Gume do Infinito"})
+    cat, _, _ = catalogo(eq, {"1": "Infinity Edge"}, {"1": "Gume do Infinito"})
     assert [(x["nome"], x["nome_pt"]) for x in cat] == [("Infinity Edge", "Gume do Infinito"), ("só cn", "só cn")]
 
     item = {"ad": "750000", "critRate": "2500", "moveSpeed": "4500", "hp": "0", "cd": "0",
@@ -292,9 +304,14 @@ def teste():
     assert data2 == "2026-11-27" and len(linhas2) == 6, linhas2
     assert [l["id"] for l in linhas2 if l["elo"] == "pico"] == ["2"]
     # catálogo: item com preço vazio é descartado; "from" nulo vira lista vazia
-    cat, _ = catalogo([{"equipId": "1", "name": "a", "type": "Attack", "price": "", "from": [], "iconPath": "i"},
+    cat, _, _ = catalogo([{"equipId": "1", "name": "a", "type": "Attack", "price": "", "from": [], "iconPath": "i"},
                        {"equipId": "2", "name": "b", "type": "Attack", "price": "300", "from": None, "iconPath": "j"}], {})
     assert [(x["id"], x["componentes"]) for x in cat] == [("2", [])], cat
+    # id numérico acha o nome; preço infinito (1e400) é descartado sem derrubar
+    cat, sem, ruins = catalogo([{"equipId": 2, "name": "b", "type": "Attack", "price": "300", "iconPath": "j"},
+                                {"equipId": "3", "name": "c", "type": "Attack", "price": float("inf"), "iconPath": "k"}], {"2": "Sword"})
+    assert [(x["id"], x["nome"]) for x in cat] == [("2", "Sword")] and sem == [] and ruins == 1, (cat, sem, ruins)
+    assert limite_ruins(186) == 9 and limite_ruins(40) == 5
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:
