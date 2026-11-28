@@ -72,6 +72,13 @@ Também extrai as mudanças de campeão de cada nota (732 em 76 notas). O vigia 
 
 **Escolhido: opção 1.** `builds.json` tem builds escritas à mão para os 3 campeões mais escolhidos de cada rota (Diamante+, 27/11/2026), 15 no total. É um rascunho: os itens saem do catálogo atual, mas não foram conferidos no patch 7.3. Na página, o campeão com build mostra uma marca e abre os 6 itens com um clique. `normalizar.py` avisa sobre nomes de campeão ou item que não existem, sem travar a coleta.
 
+## Próxima etapa: Radar do Rift
+
+Proposta aceita em 28/11/2026, com as cinco escolhas recomendadas. Pesquisa, telas e decisões em `docs/product/proposal.html`. O site passa a explicar o meta com números, em português, grátis e sem anúncio.
+- **Fase 1:** tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados (patch, data, amostra pequena) e contagem de visitas sem cookies.
+- **Fase 2:** tela Efeito do patch, quando houver dias de coleta antes e depois de um patch.
+- **Status:** falta o plano de construção, que começa pelas suposições que o dono precisa revisar.
+
 ## Riscos
 
 | Risco | Mitigação |

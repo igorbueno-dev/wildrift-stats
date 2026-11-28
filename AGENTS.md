@@ -26,6 +26,7 @@ Padrões das skills valem. Desvios, nas palavras do dono:
 - `2026-11-28` Nomes em português com a tradução oficial da Riot, não tradução própria ("não traduzido mas com a tradução nativa do lol"). Fonte: Data Dragon `pt_BR` e notas oficiais pt-BR (ver `NOTAS.md`).
 - `2026-11-28` Menos poluição visual: detalhe do campeão em página própria, não dentro da tier list.
 - Fontes de dados: só JSON públicos da Tencent e páginas oficiais da Riot; não raspar sites de terceiros (wildriftfire, wr-meta etc.).
+- `2026-11-28` Proposta "Radar do Rift" aceita ("Aceito as recomendadas"): público brasileiro Diamante+, grátis e sem anúncio, medir uso sem cookies. Decisões: `docs/product/proposal.html` § 8.
 
 Revisor: o padrão do `independent-review` (outra família de modelo; sem ela, uma sessão nova do mesmo modelo). **Precedência: instrução do dono na sessão > este arquivo > instruções do usuário > padrões das skills.**
 
@@ -44,7 +45,7 @@ Pacotes instalados (Claude Code, `.claude/settings.json`): product, ai-shipping,
 
 | Quando você está… | A regra fácil de esquecer | Abrir |
 |---|---|---|
-| começando uma sessão ou planejando | `git pull --rebase`; o status está no plano | `PLANO.md` · `README.md` |
+| começando uma sessão ou planejando | `git pull --rebase`; o status está no plano; o porquê do produto, na proposta | `PLANO.md` · `docs/product/proposal.html` |
 | mexendo em `coletar.py`, `normalizar.py`, `vigia.py` ou `nomes.py` | Rode o `--teste` de cada um que tocou; caso novo no `teste()`; o formato dos dados não muda sem atualizar `NOTAS.md` | `NOTAS.md` (campos e escalas) |
 | interpretando um campo da Tencent ou das notas da Riot | Campo marcado "desconhecido" não aparece na página | `NOTAS.md` |
 | patch novo, campeão ou item novo, nome errado | Rode `python nomes.py`; correções vão em `nomes_manual.json` com a fonte na lista `_notas` | `NOTAS.md` § Nomes |
