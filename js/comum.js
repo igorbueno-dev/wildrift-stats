@@ -44,10 +44,15 @@ const iconeCamp = (id) => (dia.campeoes[id] ? `<img src="${esc(dia.campeoes[id].
 let mudCamp = {}; // id do campeão -> mudanças nas notas, da mais nova para a mais antiga
 const DIAS_RECENTE = 30;
 
-function blocoCampeao(c, cabecalho) {
+// texto de uma mudança de campeão nas notas: resumo da Riot e linhas por habilidade
+function corpoMudanca(c) {
   const habs = c.mudancas.map((m) => `${m.titulo ? `<div class="hab">${esc(m.titulo)}</div>` : ""}<ul>${m.linhas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`).join("");
+  return `${c.resumo.length ? `<div class="resumo">${esc(c.resumo.join(" "))}</div>` : ""}${habs}`;
+}
+
+function blocoCampeao(c, cabecalho) {
   return `<div><div class="titulo">${cabecalho}<span class="selo ${c.tipo}" title="Classificação automática pelos números da nota">${TIPO[c.tipo]}</span></div>
-    ${c.resumo.length ? `<div class="resumo">${esc(c.resumo.join(" "))}</div>` : ""}${habs}</div>`;
+    ${corpoMudanca(c)}</div>`;
 }
 
 const $ = (s) => document.querySelector(s);

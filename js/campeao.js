@@ -1,15 +1,33 @@
+const ouro = (n) => n.toLocaleString("pt-BR");
+
+// Build em ordem de compra (a ordem do builds.json), com preço de cada item e o total.
 function htmlBuild(b) {
   const alertas = vigia.alertas[`${b.campeao}|${b.rota}`] || [];
-  const lista = b.itens.map((n) => {
-    const it = itemPorNome[n];
-    return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(it ? pt(it) : n)}</span>`;
-  }).join("");
+  const achados = b.itens.map((n) => [n, itemPorNome[n]]);
+  const lista = achados.map(([n, it], k) => `<li>
+      <div class="build-item">${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : `<span class="sem-icone" aria-hidden="true">?</span>`}
+        <span class="build-nome"><span class="sr-only">${k + 1}º: </span>${esc(it ? pt(it) : n)}</span>
+        <span class="build-preco">${it ? `${ouro(it.preco)} de ouro` : "preço desconhecido"}</span></div>
+    </li>`).join("");
+  const conhecidos = achados.filter(([, it]) => it);
+  const total = conhecidos.reduce((s, [, it]) => s + it.preco, 0);
+  const faltam = achados.length - conhecidos.length;
   const aviso = alertas.length ? `<div class="aviso"><b>Revisar:</b> itens mudaram depois da revisão de ${dataBR(b.revisado)}.<br>` +
     alertas.map((a) => `${esc(nomeItem(a.id))}: ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>` : esc(a.fonte)} (${dataBR(a.data)})`).join("<br>") +
     `</div>` : "";
-  const rota = ROTAS.find(([v]) => v === b.rota)?.[1] ?? b.rota;
-  return `<div class="cartao-build"><h3>${esc(rota)} · revisada em ${dataBR(b.revisado)}</h3>${aviso}
-    <div class="build-itens">${lista}</div>${b.nota ? `<p class="resumo">${esc(b.nota)}</p>` : ""}</div>`;
+  return `<div class="cartao-build"><h3>${ICONE[b.rota] ?? ""}${esc(nomeRota(b.rota))} · revisada em ${dataBR(b.revisado)}</h3>${aviso}
+    <ol class="build-ordem" aria-label="Itens em ordem de compra">${lista}</ol>
+    <p class="build-total">Total: <b>${ouro(total)} de ouro</b>${faltam ? ` <span>(sem ${faltam} ${faltam > 1 ? "itens" : "item"} fora do catálogo)</span>` : ""}</p>
+    ${b.nota ? `<p class="resumo">${esc(b.nota)}</p>` : ""}</div>`;
+}
+
+const nomeRota = (r) => ROTAS.find(([v]) => v === r)?.[1] ?? r;
+const nomeElo = (e) => ELOS.find(([v]) => v === e)?.[1] ?? e;
+
+// Posição do campeão numa taxa, entre todos da mesma rota e elo (1º = maior taxa).
+function lugar(l, campo) {
+  const rota = dia.ranking.filter((x) => x.elo === l.elo && x.rota === l.rota);
+  return [1 + rota.filter((x) => x[campo] > l[campo]).length, rota.length];
 }
 
 function mostrarCampeao(s) {
@@ -30,38 +48,60 @@ function mostrarCampeao(s) {
   // rota principal = a mais escolhida em Diamante+ (ou em qualquer elo, se não houver Diamante+)
   const pick = (r) => Math.max(...linhas.filter((l) => l.rota === r).map((l) => l.pick + (l.elo === "diamante" ? 1000 : 0)));
   const rotas = [...new Set(linhas.map((l) => l.rota))].sort((a, b) => pick(b) - pick(a));
-  const nomeRota = (r) => ROTAS.find(([v]) => v === r)?.[1] ?? r;
-  const ref = linhas.find((l) => l.rota === rotas[0] && l.elo === "diamante") || linhas.find((l) => l.rota === rotas[0]);
-  const recente = seloRecente(id);
-
-  const resumo = [
-    ref && `${nomeRota(ref.rota)} · ${seloTier(ref.tier, "padding:0 6px")} · ${fmt(ref.win)} de vitória (${ELOS.find(([v]) => v === ref.elo)[1]})`,
-    recente && `<span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span>`,
-  ].filter(Boolean).join(" ");
-
-  const estat = !rotas.length ? "" :
-    `<div class="est cab"><span>Elo</span><span style="text-align:center">Tier</span><span class="num">Vitória</span><span class="num">Escolha</span><span class="num">Ban</span></div>` +
-    rotas.map((r) => `<h3>${esc(nomeRota(r))}</h3>
-    ${ELOS.map(([e, rot]) => {
-      const l = linhas.find((x) => x.elo === e && x.rota === r);
-      return l ? `<div class="est"><span>${rot}</span>${seloTier(l.tier)}
-        <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span></div>` : "";
-    }).join("")}`).join("");
+  est.cpRota = rotas[0];
+  est.cpElo = linhas.some((l) => l.rota === rotas[0] && l.elo === "diamante") ? "diamante" : linhas.find((l) => l.rota === rotas[0])?.elo;
+  const ultima = (mudCamp[id] || [])[0];
 
   const builds = Object.values(buildPor).filter((b) => b.campeao === c.nome)
-    .sort((a, b) => rotas.indexOf(a.rota) - rotas.indexOf(b.rota));
+    .sort((a, b) => (rotas.indexOf(a.rota) + 1 || 99) - (rotas.indexOf(b.rota) + 1 || 99));
   const hist = mudCamp[id] || [];
-  const itemHist = (m) => `<div class="mud">${blocoCampeao(m,
-    `<b><a href="${esc(m.url)}" target="_blank" rel="noopener">Atualização ${esc(m.patch)}</a> · ${dataBR(m.data)}</b>`)}</div>`;
-  const VISIVEIS = 3;
+  const itemHist = (m, k) => `<details class="nota-camp"${k === 0 ? " open" : ""}>
+      <summary><span>Atualização ${esc(m.patch)} <span class="data">· ${dataBR(m.data)}</span></span><span class="selo ${m.tipo}">${TIPO[m.tipo]}</span></summary>
+      <div class="nota-corpo">${corpoMudanca(m)}<a class="fonte" href="${esc(m.url)}" target="_blank" rel="noopener">Nota oficial</a></div>
+    </details>`;
 
   sec.innerHTML = `${voltar}
-    <div class="cp-topo"><img src="${esc(c.icone)}" alt=""><div><h1 tabindex="-1">${esc(pt(c))}</h1><p>${resumo || "Sem dados de ranqueada hoje."}</p></div></div>
-    <div class="secao"><h2>Estatísticas de hoje</h2>${estat || `<div class="vazio">Sem dados de ranqueada hoje.</div>`}</div>
+    <div class="destaque">
+      <img class="destaque-img" src="${esc(c.icone)}" alt="">
+      <div class="destaque-txt">
+        <h1 tabindex="-1">${esc(pt(c))}</h1>
+        <p class="destaque-sub" id="cp-resumo"></p>
+        ${ultima ? `<p class="destaque-sub"><span class="selo ${ultima.tipo}" title="Classificação automática pelos números da nota">${TIPO[ultima.tipo]} na ${esc(ultima.patch)}</span><span class="data">${dataBR(ultima.data)}</span></p>` : ""}
+      </div>
+    </div>
+    ${rotas.length ? `<div class="filtros cp-filtros">
+      <div class="grupo seletor" id="cp-rotas" role="group" aria-label="Rota"></div>
+      <div class="grupo seletor" id="cp-elos" role="group" aria-label="Elo"></div>
+    </div>
+    <div id="cp-numeros"></div>` : `<div class="secao vazio">Sem dados de ranqueada hoje.</div>`}
     <div class="secao"><h2>Build</h2>${builds.map(htmlBuild).join("") || `<div class="vazio">Ainda não há build escrita para este campeão.</div>`}</div>
     <div class="secao"><h2>Mudanças nas notas da atualização</h2>
-      ${hist.slice(0, VISIVEIS).map(itemHist).join("") || `<div class="vazio">Nenhuma mudança encontrada nas notas desde a 4.2b.</div>`}
-      ${hist.length > VISIVEIS ? `<details><summary>Ver mais ${hist.length - VISIVEIS} mudanças</summary>${hist.slice(VISIVEIS).map(itemHist).join("")}</details>` : ""}
+      ${hist.map(itemHist).join("") || `<div class="vazio">Nenhuma mudança encontrada nas notas desde a 4.2b.</div>`}
       ${hist.length ? `<p class="resumo">▲ buff, ▼ nerf e ◆ ajuste são classificados automaticamente pelos números da nota.</p>` : ""}
+    </div>`;
+  if (!rotas.length) return;
+  const desenhar = () => desenharNumeros(linhas);
+  chips($("#cp-rotas"), ROTAS.filter(([v]) => rotas.includes(v)), "cpRota", desenhar);
+  chips($("#cp-elos"), ELOS, "cpElo", desenhar);
+  desenhar();
+}
+
+// Destaque e blocos de uma rota e um elo por vez.
+function desenharNumeros(linhas) {
+  const l = linhas.find((x) => x.rota === est.cpRota && x.elo === est.cpElo);
+  const onde = `${esc(nomeRota(est.cpRota))} · ${esc(nomeElo(est.cpElo))}`;
+  if (!l) {
+    $("#cp-resumo").innerHTML = onde;
+    $("#cp-numeros").innerHTML = `<div class="secao vazio">Sem dados nesta rota em ${esc(nomeElo(est.cpElo))}.</div>`;
+    return;
+  }
+  $("#cp-resumo").innerHTML = `${seloTier(l.tier)}${seta(l.var_tier, ["nível de tier", "níveis de tier"])}<span>${onde}</span>`;
+  const bloco = (rotulo, valor, sub) => `<div class="bloco-num"><span class="rotulo">${rotulo}</span><b class="valor">${valor}</b><span class="sub">${sub}</span></div>`;
+  const [pv, n] = lugar(l, "win"), [pp] = lugar(l, "pick"), [pb] = lugar(l, "ban");
+  $("#cp-numeros").innerHTML = `<div class="blocos">
+      ${bloco("Posição", `${l.posicao ?? "–"}${l.posicao != null ? "º" : ""}`, `de ${n} na rota ${seta(l.var_posicao)}`)}
+      ${bloco("Vitória", fmt(l.win), `${pv}º de ${n}`)}
+      ${bloco("Escolha", fmt(l.pick), `${pp}º de ${n}`)}
+      ${bloco("Ban", fmt(l.ban), `${pb}º de ${n}`)}
     </div>`;
 }
