@@ -52,7 +52,7 @@ Um coletor diário que guarda o ranking de campeões e os catálogos, com nomes 
 - GitHub Actions com cron diário às 03h UTC (depois da atualização chinesa) roda o script e faz commit em `raw/` e `dados/`.
 - GitHub Pages serve `dados/ultimo.json`. Custo zero, sem servidor.
 - **Saída**: 7 execuções verdes seguidas.
-- **Pronto localmente**: `.github/workflows/coleta.yml` (cron 03h UTC + botão manual, roda a autoverificação antes de coletar e só faz commit se algo mudou). Simulado localmente: segunda coleta no mesmo dia → nenhum commit; dados novos → commit. Falta criar o repositório no GitHub e ligar o Pages.
+- **No ar (28/11/2026)**: repositório https://github.com/igorbueno-dev/wildrift-stats. O workflow `.github/workflows/coleta.yml` roda às 03h UTC (também dá para rodar na mão), executa a autoverificação antes de coletar e só faz commit se algo mudou. A primeira execução manual passou. Pages: https://igorbueno-dev.github.io/wildrift-stats/dados/ultimo.json. Falta acumular 7 execuções verdes seguidas.
 
 ### Fase 4: página (1 a 2 dias)
 - Uma página estática que lê `ultimo.json`: filtros de elo e rota, ordenação por win/pick/ban, ícones das URLs da Tencent (ou cópias locais, se o hotlink falhar).
