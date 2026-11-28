@@ -42,13 +42,29 @@ input[type=search] { flex: 1 1 180px; min-height: 36px; padding: 6px 12px; borde
 .camp { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .camp img { width: 36px; height: 36px; border-radius: 8px; flex: none; background: var(--chip); }
 .camp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-button.camp { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+a.camp { color: inherit; text-decoration: none; }
+a.camp:hover > span:not(.selo), a.camp:focus-visible > span:not(.selo) { text-decoration: underline; }
+/* página do campeão */
+.voltar { display: inline-block; margin: 4px 0 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.cp-topo { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.cp-topo img { width: 72px; height: 72px; border-radius: 14px; background: var(--chip); flex: none; }
+.cp-topo h1 { font-size: 24px; margin: 0; }
+.cp-topo p { margin: 2px 0 0; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.secao { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.secao > h2 { font-size: 16px; margin: 0 0 10px; }
+.secao h3 { font-size: 13px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+.secao h3:first-of-type { margin-top: 0; }
+.est { display: grid; grid-template-columns: minmax(0, 1fr) 46px 64px 64px 64px; gap: 6px; padding: 6px 0; border-top: 1px solid var(--line); align-items: center; }
+.est.cab { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+.secao .mud { padding: 10px 0; border-top: 1px solid var(--line); }
+.secao .mud:first-of-type { border-top: 0; padding-top: 0; }
+.secao details summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 0 4px; }
+.secao .resumo { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.cartao-build + .cartao-build { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .marca { flex: none; font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; }
-.build { border-top: 1px dashed var(--line); padding: 8px 10px 10px; background: var(--chip); }
 .build-itens { display: flex; flex-wrap: wrap; gap: 6px; }
-.build-itens span { display: flex; align-items: center; gap: 6px; background: var(--card); border-radius: 8px; padding: 3px 8px 3px 3px; font-size: 13px; }
+.build-itens span { display: flex; align-items: center; gap: 6px; background: var(--chip); border-radius: 8px; padding: 3px 8px 3px 3px; font-size: 13px; }
 .build-itens img { width: 28px; height: 28px; border-radius: 6px; }
-.build p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .marca.revisar { color: var(--t1); }
 .aviso { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--text);
   background: color-mix(in srgb, var(--t1) 14%, transparent); border: 1px solid color-mix(in srgb, var(--t1) 40%, transparent); }
@@ -69,9 +85,6 @@ button.camp { background: none; border: 0; padding: 0; color: inherit; font: inh
 .mud .resumo { color: var(--muted); font-size: 13px; margin: 2px 0 4px; }
 .mud .hab { font-size: 13px; font-weight: 600; margin-top: 4px; }
 .mud .titulo { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.build h3 { font-size: 13px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
-.build .mud { padding: 6px 0; border-top: 0; }
-.build .bloco + .bloco { margin-top: 10px; }
 .nota .fonte { padding: 8px 12px; border-top: 1px solid var(--line); font-size: 12px; }
 .nota .fonte a { color: var(--muted); }
 .tier { font-weight: 700; font-size: 13px; text-align: center; border-radius: 6px; padding: 2px 0; color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
@@ -103,6 +116,8 @@ footer a { color: inherit; }
   /* nome quebra em duas linhas em vez de cortar quando há selo e marca ao lado */
   .camp > span:not(.selo) { white-space: normal; line-height: 1.15; }
   .num { font-size: 13px; }
+  .est { grid-template-columns: minmax(0, 1fr) 34px 52px 52px 48px; gap: 4px; font-size: 13px; }
+  .cp-topo img { width: 60px; height: 60px; }
 }
 </style>
 </head>
@@ -138,6 +153,8 @@ footer a { color: inherit; }
 
   <section id="patch" class="patch" hidden></section>
 
+  <section id="campeao" hidden></section>
+
   <footer>
     Dados oficiais de ranqueada do servidor chinês (Tencent), atualizados todo dia. O meta global pode ser diferente.
     Tier e posição vêm da própria Tencent; o critério exato não é publicado.
@@ -160,8 +177,11 @@ const ATRIB = {
 };
 const COLUNAS = [["tier", "Tier"], ["win", "Vitória"], ["pick", "Escolha"], ["ban", "Ban"]];
 
-const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "", aberto: "" };
-let dia, itens, itemPorId, itemPorNome, buildPor = {};
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "", rolagem: 0 };
+let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
+const ABAS = ["campeoes", "itens", "patch"];
+const slug = (c) => c.nome.toLowerCase().replace(/[^a-z]/g, ""); // "Kai'Sa" -> "kaisa", "Dr. Mundo" -> "drmundo"
+const linkCamp = (id, conteudo) => dia.campeoes[id] ? `<a href="#campeao/${slug(dia.campeoes[id])}">${conteudo}</a>` : conteudo;
 let vigia = { mudancas: [], notas: [], alertas: {} };
 const ROTULO = { ...ATRIB, preco: "Preço", componentes: "Receita", nome_cn: "Nome (CN)" };
 const dataBR = (d) => d ? d.split("-").reverse().join("/") : "?";
@@ -220,52 +240,22 @@ function desenharTabela() {
   for (const l of linhas) {
     const c = dia.campeoes[l.id];
     const chave = `${c.nome}|${est.rota}`, b = buildPor[chave];
-    const historico = mudCamp[l.id] || [];
-    const recente = historico.find((m) => (new Date(dia.data) - new Date(m.data)) / 864e5 <= DIAS_RECENTE);
-    const aberto = (b || historico.length) && est.aberto === chave;
-    const alertas = vigia.alertas[chave] || [];
+    const recente = seloRecente(l.id);
     const selo = recente ? `<span class="selo ${recente.tipo}" title="${esc(TIPO[recente.tipo])} na atualização ${esc(recente.patch)}">${TIPO[recente.tipo][0]}<span class="patch-rot"> ${esc(recente.patch)}</span></span>` : "";
-    const nome = `<img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}`;
-    const marca = !b ? "" : alertas.length ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
-    const camp = b || historico.length
-      ? `<button class="camp" data-build="${esc(chave)}" aria-expanded="${!!aberto}">${nome}${marca}</button>`
-      : `<span class="camp">${nome}</span>`;
+    const marca = !b ? "" : vigia.alertas[chave] ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
     html.push(`<div class="linha">
       <span class="pos">${l.posicao}</span>
-      ${camp}
+      <a class="camp" href="#campeao/${slug(c)}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
       <span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
     </div>`);
-    if (aberto) {
-      const partes = [];
-      if (historico.length) {
-        partes.push(`<div class="bloco"><h3>Últimas mudanças nas notas</h3>${historico.slice(0, 3).map((m) => `<div class="mud">${blocoCampeao(m,
-          `<b><a href="${esc(m.url)}" target="_blank" rel="noopener">Atualização ${esc(m.patch)}</a> · ${dataBR(m.data)}</b>`)}</div>`).join("")}</div>`);
-      }
-      if (b) {
-        const lista = b.itens.map((n) => {
-          const it = itemPorNome[n];
-          return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(it ? pt(it) : n)}</span>`;
-        }).join("");
-        const aviso = alertas.length ? `<div class="aviso"><b>Revisar:</b> itens mudaram depois da revisão de ${dataBR(b.revisado)}.<br>` +
-          alertas.map((a) => `${esc(nomeItem(a.id))}: ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>` : esc(a.fonte)} (${dataBR(a.data)})`).join("<br>") +
-          `</div>` : "";
-        partes.push(`<div class="bloco"><h3>Build</h3>${aviso}<div class="build-itens">${lista}</div>${b.nota ? `<p>${esc(b.nota)}</p>` : ""}</div>`);
-      }
-      html.push(`<div class="build">${partes.join("")}</div>`);
-    }
   }
   if (!linhas.length) html.push(`<div class="vazio">Nenhum campeão encontrado.</div>`);
   $("#tabela").innerHTML = html.join("");
 }
 
 $("#tabela").addEventListener("click", (e) => {
-  const bb = e.target.closest("button[data-build]");
-  if (bb) {
-    est.aberto = est.aberto === bb.dataset.build ? "" : bb.dataset.build;
-    desenharTabela();
-    return;
-  }
+  if (e.target.closest("a.camp")) est.rolagem = scrollY; // ao voltar da página do campeão, volta para o mesmo ponto
   const b = e.target.closest("button[data-c]");
   if (!b) return;
   const c = b.dataset.c;
@@ -294,6 +284,98 @@ function desenharItens() {
   }).join("") || `<div class="vazio">Nenhum item encontrado.</div>`;
 }
 
+function seloRecente(id) {
+  return (mudCamp[id] || []).find((m) => (new Date(dia.data) - new Date(m.data)) / 864e5 <= DIAS_RECENTE);
+}
+
+function htmlBuild(b) {
+  const alertas = vigia.alertas[`${b.campeao}|${b.rota}`] || [];
+  const lista = b.itens.map((n) => {
+    const it = itemPorNome[n];
+    return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(it ? pt(it) : n)}</span>`;
+  }).join("");
+  const aviso = alertas.length ? `<div class="aviso"><b>Revisar:</b> itens mudaram depois da revisão de ${dataBR(b.revisado)}.<br>` +
+    alertas.map((a) => `${esc(nomeItem(a.id))}: ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>` : esc(a.fonte)} (${dataBR(a.data)})`).join("<br>") +
+    `</div>` : "";
+  const rota = ROTAS.find(([v]) => v === b.rota)?.[1] ?? b.rota;
+  return `<div class="cartao-build"><h3>${esc(rota)} · revisada em ${dataBR(b.revisado)}</h3>${aviso}
+    <div class="build-itens">${lista}</div>${b.nota ? `<p class="resumo">${esc(b.nota)}</p>` : ""}</div>`;
+}
+
+function mostrarCampeao(s) {
+  document.querySelector("nav.abas").hidden = true;
+  for (const id of ABAS) $("#" + id).hidden = true;
+  const sec = $("#campeao");
+  sec.hidden = false;
+  window.scrollTo(0, 0);
+  const voltar = `<a class="voltar" href="#${est.elo}/${est.rota}">← Voltar</a>`;
+  const id = idPorSlug[s];
+  if (!id) {
+    sec.innerHTML = `${voltar}<div class="secao vazio">Campeão não encontrado.</div>`;
+    return;
+  }
+  const c = dia.campeoes[id];
+  document.title = `${pt(c)} · Wild Rift Stats`;
+  const linhas = dia.ranking.filter((l) => l.id === id);
+  // rota principal = a mais escolhida em Diamante+ (ou em qualquer elo, se não houver Diamante+)
+  const pick = (r) => Math.max(...linhas.filter((l) => l.rota === r).map((l) => l.pick + (l.elo === "diamante" ? 1000 : 0)));
+  const rotas = [...new Set(linhas.map((l) => l.rota))].sort((a, b) => pick(b) - pick(a));
+  const nomeRota = (r) => ROTAS.find(([v]) => v === r)?.[1] ?? r;
+  const ref = linhas.find((l) => l.rota === rotas[0] && l.elo === "diamante") || linhas.find((l) => l.rota === rotas[0]);
+  const recente = seloRecente(id);
+
+  const resumo = [
+    ref && `${nomeRota(ref.rota)} · <span class="tier" style="--tc:var(--t${ref.tier});padding:0 6px">T${ref.tier}</span> · ${fmt(ref.win)} de vitória (${ELOS.find(([v]) => v === ref.elo)[1]})`,
+    recente && `<span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span>`,
+  ].filter(Boolean).join(" ");
+
+  const estat = !rotas.length ? "" :
+    `<div class="est cab"><span>Elo</span><span style="text-align:center">Tier</span><span class="num">Vitória</span><span class="num">Escolha</span><span class="num">Ban</span></div>` +
+    rotas.map((r) => `<h3>${esc(nomeRota(r))}</h3>
+    ${ELOS.map(([e, rot]) => {
+      const l = linhas.find((x) => x.elo === e && x.rota === r);
+      return l ? `<div class="est"><span>${rot}</span><span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
+        <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span></div>` : "";
+    }).join("")}`).join("");
+
+  const builds = Object.values(buildPor).filter((b) => b.campeao === c.nome)
+    .sort((a, b) => rotas.indexOf(a.rota) - rotas.indexOf(b.rota));
+  const hist = mudCamp[id] || [];
+  const itemHist = (m) => `<div class="mud">${blocoCampeao(m,
+    `<b><a href="${esc(m.url)}" target="_blank" rel="noopener">Atualização ${esc(m.patch)}</a> · ${dataBR(m.data)}</b>`)}</div>`;
+  const VISIVEIS = 3;
+
+  sec.innerHTML = `${voltar}
+    <div class="cp-topo"><img src="${esc(c.icone)}" alt=""><div><h1>${esc(pt(c))}</h1><p>${resumo || "Sem dados de ranqueada hoje."}</p></div></div>
+    <div class="secao"><h2>Estatísticas de hoje</h2>${estat || `<div class="vazio">Sem dados de ranqueada hoje.</div>`}</div>
+    <div class="secao"><h2>Build</h2>${builds.map(htmlBuild).join("") || `<div class="vazio">Ainda não há build escrita para este campeão.</div>`}</div>
+    <div class="secao"><h2>Mudanças nas notas da atualização</h2>
+      ${hist.slice(0, VISIVEIS).map(itemHist).join("") || `<div class="vazio">Nenhuma mudança encontrada nas notas desde a 4.2b.</div>`}
+      ${hist.length > VISIVEIS ? `<details><summary>Ver mais ${hist.length - VISIVEIS} mudanças</summary>${hist.slice(VISIVEIS).map(itemHist).join("")}</details>` : ""}
+      ${hist.length ? `<p class="resumo">▲ buff, ▼ nerf e ◆ ajuste são classificados automaticamente pelos números da nota.</p>` : ""}
+    </div>`;
+}
+
+function mostrarLista() {
+  document.title = "Wild Rift Stats";
+  $("#campeao").hidden = true;
+  document.querySelector("nav.abas").hidden = false;
+  const aba = document.querySelector('nav.abas [aria-selected="true"]').dataset.aba;
+  for (const id of ABAS) $("#" + id).hidden = id !== aba;
+  lerHash();
+  chips($("#elos"), ELOS, "elo", desenharTabela);
+  chips($("#rotas"), ROTAS, "rota", desenharTabela);
+  desenharTabela();
+  window.scrollTo(0, est.rolagem);
+  est.rolagem = 0;
+}
+
+function rotear() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("campeao/")) mostrarCampeao(h.slice("campeao/".length));
+  else mostrarLista();
+}
+
 function valor(campo, v) {
   if (campo === "componentes") return v.map(nomeItem).join(" + ") || "nenhum";
   return String(v).replace(".", ",") + (ATRIB[campo]?.startsWith("%") ? "%" : "");
@@ -311,7 +393,7 @@ function desenharPatch() {
     const emIngles = [...camps, ...its].some(([, x]) => x.idioma === "en");
     return `<details class="nota"${k === 0 ? " open" : ""}>
       <summary>Atualização ${esc(n.patch)} <span>${dataBR(n.data)} · ${contagem}</span></summary>
-      ${camps.map(([id, c]) => `<div class="mud">${iconeCamp(id)}${blocoCampeao(c, `<b>${esc(nomeCamp(id))}</b>`)}</div>`).join("")}
+      ${camps.map(([id, c]) => `<div class="mud">${linkCamp(id, iconeCamp(id))}${blocoCampeao(c, `<b>${linkCamp(id, esc(nomeCamp(id)))}</b>`)}</div>`).join("")}
       ${its.map(([id, x]) => `<div class="mud">${iconeItem(id)}<div><b>${esc(nomeItem(id))}</b>
         <ul>${x.linhas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div></div>`).join("")}
       <div class="fonte"><a href="${esc(n.url)}" target="_blank" rel="noopener">Nota oficial completa</a>${emIngles ? " · parte do texto só existe em inglês" : ""}
@@ -321,7 +403,7 @@ function desenharPatch() {
   $("#patch").innerHTML = `
     <h2>Mudanças no catálogo (servidor CN)</h2>
     <div class="nota">${mud || `<div class="vazio">Nenhuma mudança detectada ainda. A comparação diária começou em 28/11/2026.</div>`}</div>
-    <h2>Itens nas notas da atualização</h2>
+    <h2>Notas da atualização</h2>
     ${notas || `<div class="vazio">Notas indisponíveis.</div>`}`;
 }
 
@@ -329,7 +411,7 @@ document.querySelector("nav.abas").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   document.querySelectorAll("nav.abas button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  for (const id of ["campeoes", "itens", "patch"]) $("#" + id).hidden = b.dataset.aba !== id;
+  for (const id of ABAS) $("#" + id).hidden = b.dataset.aba !== id;
 };
 
 async function iniciar() {
@@ -357,22 +439,16 @@ async function iniciar() {
   } catch (e) { console.warn("vigia.json:", e); }
   for (const n of vigia.notas) // notas já vêm da mais nova para a mais antiga
     for (const [id, c] of Object.entries(n.campeoes || {})) (mudCamp[id] ??= []).push({ ...c, patch: n.patch, data: n.data, url: n.url });
+  idPorSlug = Object.fromEntries(Object.entries(dia.campeoes).map(([id, c]) => [slug(c), id]));
   const [a, m, d] = dia.data.split("-");
   $("#info").textContent = `Dados de ${d}/${m}/${a} · servidor chinês · ${Object.keys(dia.campeoes).length} campeões`;
-  const porHash = () => {
-    lerHash();
-    chips($("#elos"), ELOS, "elo", desenharTabela);
-    chips($("#rotas"), ROTAS, "rota", desenharTabela);
-    desenharTabela();
-  };
-  window.addEventListener("hashchange", porHash);
-  porHash();
   chips($("#tipos"), TIPOS, "tipo", desenharItens);
   $("#busca-c").oninput = (e) => { est.busca = e.target.value; desenharTabela(); };
   $("#busca-i").oninput = (e) => { est.buscaItem = e.target.value; desenharItens(); };
-  desenharTabela();
   desenharItens();
   desenharPatch();
+  window.addEventListener("hashchange", rotear);
+  rotear();
 }
 iniciar();
 </script>
