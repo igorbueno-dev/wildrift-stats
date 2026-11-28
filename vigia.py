@@ -1,0 +1,254 @@
+"""Vigia de patch: o que mudou nos itens e quais builds precisam de revisão.
+
+Junta duas fontes:
+  1. Catálogo da Tencent (raw/*/itens.json): compara um dia com o anterior e acha preço,
+     atributos e receita que mudaram, além de itens novos e removidos. Números exatos do servidor CN.
+  2. Notas oficiais da atualização (wildrift.leagueoflegends.com): itens citados em cada nota,
+     com o texto da mudança em pt-BR (e em inglês, se não houver em português).
+
+Gera dados/vigia.json: {"mudancas": [...], "notas": [...], "alertas": {"Campeão|rota": [...]}}.
+Uma build gera alerta quando um item dela mudou depois da data "revisado" em builds.json.
+
+Uso:
+    python vigia.py           # atualiza dados/vigia.json
+    python vigia.py --teste   # autoverificação
+"""
+import datetime as dt
+import html
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+from normalizar import atributos, gravar, ler
+
+RAIZ = Path(__file__).resolve().parent
+SITE = "https://wildrift.leagueoflegends.com"
+LISTA = f"{SITE}/en-us/news/game-updates/"
+SLUG = re.compile(r"/en-us/news/game-updates/(wild-rift-patch-notes-[a-z0-9-]+)")
+# "Items", "Item Adjustments", "Itens", "Ajustes em itens", "Boots Adjustments", "Ajustes nas botas"
+SECAO_ITENS = re.compile(r"\b(ite(ms?|ns)|boots|botas)\b", re.I)
+
+
+# ---------- catálogo ----------
+
+def resumo_item(x):
+    return {"preco": int(x["price"]), "atributos": atributos(x), "componentes": sorted(x["from"]), "nome_cn": x["name"]}
+
+
+def diferencas(antes, depois, data):
+    """Compara dois catálogos ({id: resumo}) e devolve a lista de mudanças daquele dia."""
+    eventos = []
+    for i in sorted(set(antes) | set(depois), key=int):
+        if i not in antes:
+            eventos.append({"data": data, "id": i, "tipo": "novo"})
+        elif i not in depois:
+            eventos.append({"data": data, "id": i, "tipo": "removido"})
+        else:
+            a, d = antes[i], depois[i]
+            campos = {}
+            for k in ("preco", "componentes", "nome_cn"):
+                if a[k] != d[k]:
+                    campos[k] = [a[k], d[k]]
+            for k in sorted(set(a["atributos"]) | set(d["atributos"])):
+                va, vd = a["atributos"].get(k, 0), d["atributos"].get(k, 0)
+                if va != vd:
+                    campos[k] = [va, vd]
+            if campos:
+                eventos.append({"data": data, "id": i, "tipo": "alterado", "campos": campos})
+    return eventos
+
+
+def mudancas_catalogo():
+    # shortcut: relê todos os dias a cada execução (~200 KB por dia); se ficar lento, guardar o último catálogo visto.
+    eventos, anterior = [], None
+    for pasta in sorted(p for p in (RAIZ / "raw").iterdir() if (p / "itens.json").exists()):
+        atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
+        if anterior is not None:
+            eventos += diferencas(anterior, atual, pasta.name)
+        anterior = atual
+    return eventos
+
+
+# ---------- notas da atualização ----------
+
+def baixar(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8")
+
+
+def normalizar_nome(s):
+    s = html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ").replace("’", "'")
+    s = re.sub(r"\s*[\[(].*$", "", s)  # "Armorcrusher Boots (Boots of Dynamism upgrade) [New]" -> "Armorcrusher Boots"
+    return s.strip().lower()
+
+
+def texto(fragmento):
+    """Linhas de <p> e <li> de um trecho de HTML."""
+    linhas = []
+    for tag, conteudo in re.findall(r"<(p|li)\b[^>]*>(.*?)</\1>", fragmento, re.S):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", conteudo)).replace("\xa0", " ")).strip()
+        t = re.sub(r"\s*;\s*→\s*", " → ", t)  # as notas em pt-BR trazem "3.000 de ouro ;→ 2.900"
+        if t:
+            linhas.append(("• " if tag == "li" else "") + t)
+    return linhas
+
+
+def itens_da_nota(pagina, nome_para_id):
+    """{id do item: [linhas]} com os itens citados nas seções de itens de uma nota."""
+    corpo = pagina.split("__NEXT_DATA__")[0]
+    inicio = corpo.find('data-testid="rich-text-html"')
+    corpo = corpo[inicio:] if inicio >= 0 else corpo
+    titulos = list(re.finditer(r"<(h2|h3|h4)\b[^>]*>(.*?)</\1>", corpo, re.S))
+    # A seção de itens pode ser um h2 ("Item Adjustments") ou um h3 dentro de outro h2 ("GAMEPLAY CHANGES" > "ITEMS").
+    achados, itens_h2, itens_h3 = {}, False, False
+    for n, m in enumerate(titulos):
+        nivel, nome = m.group(1), normalizar_nome(m.group(2))
+        if nome not in nome_para_id and nome[:-1] in nome_para_id and nome.endswith("s"):
+            nome = nome[:-1]  # grafia do PC: "Lord Dominik's Regards"
+        if nivel == "h2":
+            itens_h2, itens_h3 = bool(SECAO_ITENS.search(nome)), False
+            continue
+        if nivel == "h3" and nome not in nome_para_id:
+            itens_h3 = bool(SECAO_ITENS.search(nome))
+            continue
+        if (itens_h2 or itens_h3) and nome in nome_para_id:
+            fim = titulos[n + 1].start() if n + 1 < len(titulos) else len(corpo)
+            achados[nome_para_id[nome]] = texto(corpo[m.end():fim])
+    return achados
+
+
+def patch_do_slug(slug):
+    """'wild-rift-patch-notes-5-2a' -> '5.2a'; 'wild-rift-patch-notes-52' -> '5.2'."""
+    resto = slug.removeprefix("wild-rift-patch-notes-").strip("-")
+    m = re.fullmatch(r"(\d)-?(\d)([a-z]?)", resto)
+    return f"{m.group(1)}.{m.group(2)}{m.group(3)}" if m else resto
+
+
+def ler_nota(slug, en_por_nome, pt_por_nome):
+    url_en = f"{SITE}/en-us/news/game-updates/{slug}/"
+    pagina_en = baixar(url_en)
+    titulo = re.search(r'"name":"Wild Rift Patch Notes ([0-9][0-9.]*[a-zA-Z]?)', pagina_en)
+    data = re.search(r'"datePublished":"(\d{4}-\d{2}-\d{2})', pagina_en)
+    try:
+        pagina_pt = baixar(f"{SITE}/pt-br/news/game-updates/{slug}/")
+    except OSError:
+        pagina_pt = ""
+    en = itens_da_nota(pagina_en, en_por_nome)
+    pt = itens_da_nota(pagina_pt, pt_por_nome) if pagina_pt else {}
+    return {
+        "slug": slug,
+        "patch": titulo.group(1).lower() if titulo else patch_do_slug(slug),
+        "data": data.group(1) if data else None,
+        "url": f"{SITE}/pt-br/news/game-updates/{slug}/" if pagina_pt else url_en,
+        "itens": {i: {"linhas": pt.get(i) or linhas, "idioma": "pt" if pt.get(i) else "en"} for i, linhas in en.items()},
+    }
+
+
+def notas_atualizadas(cache, en_por_nome, pt_por_nome):
+    """Baixa só as notas novas. Falha de rede vira aviso: o vigia nunca derruba a coleta."""
+    notas = {n["slug"]: n for n in cache}
+    try:
+        slugs = sorted(set(SLUG.findall(baixar(LISTA))))
+    except OSError as e:
+        print(f"  [aviso] lista de notas indisponível: {e}")
+        return cache
+    for slug in slugs:
+        if slug in notas:
+            continue
+        try:
+            notas[slug] = ler_nota(slug, en_por_nome, pt_por_nome)
+            print(f"  nota {notas[slug]['patch']}: {len(notas[slug]['itens'])} itens")
+        except OSError as e:
+            print(f"  [aviso] nota {slug} indisponível: {e}")
+    return sorted(notas.values(), key=lambda n: n["data"] or "", reverse=True)
+
+
+# ---------- alertas ----------
+
+def alertas(builds, mudancas, notas, id_por_nome):
+    saida = {}
+    for b in builds:
+        revisado = b.get("revisado", "")
+        ids = {id_por_nome[n] for n in b["itens"] if n in id_por_nome}
+        lista = [{"data": m["data"], "id": m["id"], "fonte": "catálogo", "tipo": m["tipo"]}
+                 for m in mudancas if m["id"] in ids and m["data"] > revisado]
+        lista += [{"data": n["data"], "id": i, "fonte": f"nota {n['patch']}", "url": n["url"]}
+                  for n in notas if n["data"] and n["data"] > revisado for i in n["itens"] if i in ids]
+        if lista:
+            saida[f"{b['campeao']}|{b['rota']}"] = sorted(lista, key=lambda a: a["data"], reverse=True)
+    return saida
+
+
+def main():
+    nomes_en = ler(RAIZ / "nomes_itens.json")
+    nomes_pt = ler(RAIZ / "nomes_itens_pt.json")
+    en_por_nome = {normalizar_nome(n): i for i, n in nomes_en.items()}
+    pt_por_nome = {normalizar_nome(n): i for i, n in nomes_pt.items()}
+    arquivo = RAIZ / "dados" / "vigia.json"
+    cache = ler(arquivo)["notas"] if arquivo.exists() else []
+
+    mudancas = mudancas_catalogo()
+    notas = notas_atualizadas(cache, en_por_nome, pt_por_nome)
+    builds = ler(RAIZ / "builds.json")["builds"]
+    sem_data = [f"{b['campeao']} ({b['rota']})" for b in builds if not b.get("revisado")]
+    if sem_data:
+        print(f"  [aviso] builds sem data de revisão (todo patch vai gerar alerta): {sem_data}")
+    al = alertas(builds, mudancas, notas, {n: i for i, n in nomes_en.items()})
+
+    gravar(arquivo, {"gerado": dt.date.today().isoformat(), "mudancas": mudancas, "notas": notas, "alertas": al})
+    print(f"vigia: {len(mudancas)} mudanças no catálogo, {len(notas)} notas, {len(al)} builds para revisar")
+    return 0
+
+
+def teste():
+    item = {"price": "3000", "from": ["2", "1"], "name": "无尽", "ad": "650000", "description": []}
+    a = {"10": resumo_item(item), "11": resumo_item(dict(item, name="x"))}
+    d = {"10": resumo_item(dict(item, price="3100", ad="700000", critRate="2500")), "12": resumo_item(item)}
+    ev = diferencas(a, d, "2026-12-01")
+    assert ev == [
+        {"data": "2026-12-01", "id": "10", "tipo": "alterado",
+         "campos": {"preco": [3000, 3100], "ad": [65, 70], "critRate": [0, 25]}},
+        {"data": "2026-12-01", "id": "11", "tipo": "removido"},
+        {"data": "2026-12-01", "id": "12", "tipo": "novo"},
+    ], ev
+    assert diferencas(a, a, "x") == []
+
+    assert normalizar_nome("Luden&#x27;s Echo") == "luden's echo"
+    assert normalizar_nome("Luden’s Echo") == "luden's echo"
+    assert normalizar_nome("Armorcrusher Boots (Boots of Dynamism upgrade) [New]") == "armorcrusher boots"
+
+    pagina = """<div data-testid="rich-text-html"><h2>Champions</h2><h4>Garen</h4><p>Q forte</p>
+      <h2>Items</h2><h4>Thornmail</h4><p>Base Stats</p><ul><li>Armor: 60 &rarr; 70</li></ul>
+      <h3>Marksman Item Adjustments</h3><h4>Infinity&nbsp;Edge</h4><ul><li>AD: 70 → 75</li></ul>
+      <h2>Runes</h2><h4>Heartsteel</h4><p>skin, não item</p></div>__NEXT_DATA__<h4>Thornmail</h4>"""
+    nomes = {"thornmail": "1", "infinity edge": "2", "heartsteel": "3", "garen": "4"}
+    assert itens_da_nota(pagina, nomes) == {"1": ["Base Stats", "• Armor: 60 → 70"], "2": ["• AD: 70 → 75"]}
+    # seção de itens como h3 dentro de um h2 genérico; outro h3 fecha a seção
+    pagina = """<div data-testid="rich-text-html"><h2>GAMEPLAY CHANGES</h2><h3>ITEMS</h3><h4>Thornmail</h4><p>a</p>
+      <h3>Runes</h3><h4>Heartsteel</h4><p>b</p><h2>Items Removed</h2><h3>Infinity Edge</h3><p>c</p></div>"""
+    assert itens_da_nota(pagina, nomes) == {"1": ["a"], "2": ["c"]}
+    pagina = """<div data-testid="rich-text-html"><h2>BOOTS ADJUSTMENTS</h2><h4>Thornmails</h4>
+      <ul><li>Preço: 3.000 de ouro ;→ 2.900 de ouro</li></ul></div>"""
+    assert itens_da_nota(pagina, nomes) == {"1": ["• Preço: 3.000 de ouro → 2.900 de ouro"]}
+    assert patch_do_slug("wild-rift-patch-notes-5-2a") == "5.2a"
+    assert patch_do_slug("wild-rift-patch-notes-52") == "5.2"
+    assert patch_do_slug("wild-rift-patch-notes-71d-") == "7.1d"
+
+    builds = [{"campeao": "Caitlyn", "rota": "atirador", "itens": ["Infinity Edge", "Thornmail"], "revisado": "2026-11-28"},
+              {"campeao": "Garen", "rota": "topo", "itens": ["Sterak's Gage"], "revisado": "2026-11-28"}]
+    mud = [{"data": "2026-11-20", "id": "2", "tipo": "alterado"}, {"data": "2026-12-01", "id": "2", "tipo": "alterado"}]
+    notas = [{"patch": "7.4", "data": "2026-12-02", "url": "u", "itens": {"1": {}}},
+             {"patch": "7.3b", "data": "2026-10-14", "url": "v", "itens": {"1": {}}}]
+    al = alertas(builds, mud, notas, {"Infinity Edge": "2", "Thornmail": "1", "Sterak's Gage": "9"})
+    assert list(al) == ["Caitlyn|atirador"], al  # Garen não usa item alterado
+    assert [(a["data"], a["fonte"]) for a in al["Caitlyn|atirador"]] == [("2026-12-02", "nota 7.4"), ("2026-12-01", "catálogo")]
+    print("autoverificação ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(teste() if "--teste" in sys.argv else main())

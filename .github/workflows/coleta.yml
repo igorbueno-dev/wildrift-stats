@@ -25,10 +25,13 @@ jobs:
         run: |
           python coletar.py --teste
           python normalizar.py --teste
+          python vigia.py --teste
       - name: coletar (falha se a Tencent mudar o formato ou os dados estiverem velhos)
         run: python coletar.py
       - name: normalizar
         run: python normalizar.py
+      - name: vigia de patch (mudanças nos itens e builds para revisar; falha de rede só gera aviso)
+        run: python vigia.py
       - name: salvar no repositório
         run: |
           git config user.name "github-actions[bot]"

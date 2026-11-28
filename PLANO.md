@@ -65,6 +65,8 @@ Só começa depois da Fase 4. Opções, da mais barata à mais cara:
 2. Investigar se o app oficial chinês (掌上英雄联盟) expõe builds por campeão, olhando as requisições do próprio app no seu aparelho.
 3. Desistir de estatística de build e mostrar só win/pick/ban, que é o que a fonte oficial oferece.
 
+**Vigia de patch (feito em 28/11/2026)**: `vigia.py` roda todo dia depois da coleta. Ele compara o catálogo de itens com o do dia anterior, lê as notas oficiais (94 notas, 57 com itens, do 4.2b ao 7.3g) e marca para revisão as builds com item alterado depois da data `revisado`. Na página, a aba Patch mostra tudo isso e as builds afetadas aparecem com a marca "revisar". Não existe fonte pública de taxa de vitória ou de uso por item.
+
 **Escolhido: opção 1.** `builds.json` tem builds escritas à mão para os 3 campeões mais escolhidos de cada rota (Diamante+, 27/11/2026), 15 no total. É um rascunho: os itens saem do catálogo atual, mas não foram conferidos no patch 7.3. Na página, o campeão com build mostra uma marca e abre os 6 itens com um clique. `normalizar.py` avisa sobre nomes de campeão ou item que não existem, sem travar a coleta.
 
 ## Riscos

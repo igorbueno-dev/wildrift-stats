@@ -4,7 +4,8 @@ Coleta diária das estatísticas oficiais de ranqueada do Wild Rift (servidor ch
 
 - Dados prontos: [`dados/ultimo.json`](dados/ultimo.json) (ranking) e [`dados/itens.json`](dados/itens.json) (itens). Histórico: `dados/AAAA-MM-DD.json`.
 - Dados brutos, guardados como vieram: `raw/AAAA-MM-DD/`.
-- Builds escritas à mão: [`builds.json`](builds.json). Edite pelos nomes em inglês dos itens; `normalizar.py` avisa sobre nomes errados.
+- Builds escritas à mão: [`builds.json`](builds.json). Edite pelos nomes em inglês dos itens; `normalizar.py` avisa sobre nomes errados. Ao revisar uma build, atualize o campo `revisado` (AAAA-MM-DD).
+- Vigia de patch: [`dados/vigia.json`](dados/vigia.json), gerado por `vigia.py`. Traz as mudanças de itens no catálogo chinês (dia a dia), os itens citados em cada nota oficial da atualização (texto em pt-BR) e as builds com item alterado depois da data `revisado`.
 - Formato e significado dos campos: [NOTAS.md](NOTAS.md). Plano: [PLANO.md](PLANO.md).
 
 ## Rodar na mão
@@ -12,6 +13,7 @@ Coleta diária das estatísticas oficiais de ranqueada do Wild Rift (servidor ch
 ```
 python coletar.py      # baixa para raw/
 python normalizar.py   # gera dados/
+python vigia.py        # mudanças nos itens, notas da atualização e builds para revisar
 python nomes.py        # a cada patch: atualiza os nomes em inglês
 ```
 
