@@ -57,6 +57,7 @@ Um coletor diário que guarda o ranking de campeões e os catálogos, com nomes 
 ### Fase 4: página (1 a 2 dias)
 - Uma página estática que lê `ultimo.json`: filtros de elo e rota, ordenação por win/pick/ban, ícones das URLs da Tencent (ou cópias locais, se o hotlink falhar).
 - Página do item: atributos, preço, receita.
+- **Feito**: `index.html` (sem dependências) com aba Tier list (elo, rota, busca, ordenação por tier/vitória/escolha/ban, link direto como `#pico/selva`) e aba Itens (tipo, busca, atributos, receita). Os ícones vêm direto da Tencent e carregaram todos (557/557). Testado em 375px e em tela larga, nos temas claro e escuro, sem rolagem horizontal e sem nome cortado nas 20 combinações de elo e rota.
 
 ### Fase 5 (decisão, não tarefa): builds por campeão
 Só começa depois da Fase 4. Opções, da mais barata à mais cara:

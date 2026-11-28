@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Rift Stats</title>
+<meta name="description" content="Tier list diária do Wild Rift com win rate, pick rate e ban rate por elo e rota, a partir dos dados oficiais do servidor chinês.">
+<style>
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --text: #16181d; --muted: #5d6470; --line: #e2e5ea;
+  --accent: #0b7a75; --accent-text: #ffffff; --chip: #eceff3;
+  --t0: #b52a1c; --t1: #b04500; --t2: #876b00; --t3: #1f7a42; --t4: #2563a8; --t5: #5d6470;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --card: #171b21; --text: #e8eaed; --muted: #98a1ad; --line: #262c35;
+    --accent: #2ec4b6; --accent-text: #06201e; --chip: #1f252d;
+    --t0: #ff6b5b; --t1: #ff9f43; --t2: #f4d03f; --t3: #4cd281; --t4: #5dade2; --t5: #8a929c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+header h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); font-size: 13px; }
+nav.abas { display: flex; gap: 8px; margin: 16px 0 12px; border-bottom: 1px solid var(--line); }
+nav.abas button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-weight: 600; padding: 8px 4px; cursor: pointer; }
+nav.abas button[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--chip); color: var(--text); border: 0; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; min-height: 34px; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+input[type=search] { flex: 1 1 180px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; }
+.tabela { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.linha { display: grid; grid-template-columns: 30px minmax(0, 1fr) 46px 62px 62px 62px; align-items: center; gap: 6px; padding: 6px 10px; border-top: 1px solid var(--line); }
+.linha:first-child { border-top: 0; }
+.cab { font-size: 12px; color: var(--muted); font-weight: 600; }
+.cab button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px 0; text-align: right; width: 100%; }
+.cab button.ativo { color: var(--text); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pos { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.camp { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.camp img { width: 36px; height: 36px; border-radius: 8px; flex: none; background: var(--chip); }
+.camp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tier { font-weight: 700; font-size: 13px; text-align: center; border-radius: 6px; padding: 2px 0; color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
+.vazio { padding: 24px; text-align: center; color: var(--muted); }
+.itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.item-topo { display: flex; gap: 10px; align-items: center; }
+.item-topo img { width: 44px; height: 44px; border-radius: 8px; background: var(--chip); flex: none; }
+.item h3 { font-size: 15px; margin: 0; }
+.item .preco { color: var(--muted); font-size: 13px; }
+.item ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.item li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px dashed var(--line); padding: 3px 0; }
+.item li b { font-variant-numeric: tabular-nums; }
+.comp { display: flex; gap: 4px; margin-top: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.comp img { width: 24px; height: 24px; border-radius: 4px; }
+footer { color: var(--muted); font-size: 12px; margin: 20px 0 8px; }
+footer a { color: inherit; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  /* sem a coluna de posição: a ordem da lista já mostra a posição */
+  .linha { grid-template-columns: minmax(0, 1fr) 34px 48px 46px 46px; gap: 4px; padding: 6px 8px; }
+  .linha > :first-child { display: none; }
+  .camp img { width: 28px; height: 28px; }
+  .camp { gap: 6px; }
+  .camp span { font-size: 13px; }
+  .num { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Wild Rift Stats</h1>
+    <p id="info">Carregando…</p>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-aba="campeoes">Tier list</button>
+    <button role="tab" aria-selected="false" data-aba="itens">Itens</button>
+  </nav>
+
+  <section id="campeoes">
+    <div class="filtros">
+      <div class="grupo" id="elos" aria-label="Elo"></div>
+      <div class="grupo" id="rotas" aria-label="Rota"></div>
+      <input type="search" id="busca-c" placeholder="Buscar campeão" aria-label="Buscar campeão">
+    </div>
+    <div class="tabela" id="tabela"></div>
+  </section>
+
+  <section id="itens" hidden>
+    <div class="filtros">
+      <div class="grupo" id="tipos" aria-label="Tipo"></div>
+      <input type="search" id="busca-i" placeholder="Buscar item" aria-label="Buscar item">
+    </div>
+    <div class="itens" id="lista-itens"></div>
+  </section>
+
+  <footer>
+    Dados oficiais de ranqueada do servidor chinês (Tencent), atualizados todo dia. O meta global pode ser diferente.
+    Tier e posição vêm da própria Tencent; o critério exato não é publicado.
+    <a href="https://github.com/igorbueno-dev/wildrift-stats">Código e dados</a>.
+  </footer>
+</main>
+
+<script>
+const ELOS = [["diamante", "Diamante+"], ["mestre", "Mestre+"], ["desafiante", "Desafiante"], ["pico", "Pico do Rift"]];
+const ROTAS = [["topo", "Topo"], ["selva", "Selva"], ["meio", "Meio"], ["atirador", "Atirador"], ["suporte", "Suporte"]];
+const TIPOS = [["", "Todos"], ["Attack", "Ataque"], ["Spell", "Magia"], ["Defence", "Defesa"], ["Support", "Suporte"], ["Active", "Botas"], ["Recommend", "Especial"]];
+const ATRIB = {
+  ad: "Dano de ataque", magicAttack: "Poder de habilidade", hp: "Vida", mp: "Mana", armor: "Armadura",
+  magicBlock: "Resistência mágica", haste: "Aceleração de habilidade", attackSpeed: "% Vel. de ataque",
+  critRate: "% Chance de crítico", armorPene: "Pen. de armadura", armorPeneRate: "% Pen. de armadura",
+  magicPene: "Pen. mágica", magicPeneRate: "% Pen. mágica", moveSpeed: "Vel. de movimento",
+  moveRate: "% Vel. de movimento", hpRegen: "% Regen. de vida base", mpRegen: "% Regen. de mana base",
+};
+const COLUNAS = [["tier", "Tier"], ["win", "Vitória"], ["pick", "Escolha"], ["ban", "Ban"]];
+
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "" };
+let dia, itens, itemPorId;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => n.toFixed(1).replace(".", ",") + "%";
+
+function chips(el, opcoes, chave, aoMudar) {
+  el.innerHTML = opcoes.map(([v, r]) => `<button class="chip" data-v="${v}" aria-pressed="${est[chave] === v}">${r}</button>`).join("");
+  el.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    est[chave] = b.dataset.v;
+    el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    aoMudar();
+  };
+}
+
+function lerHash() {
+  const [elo, rota] = location.hash.slice(1).split("/");
+  if (ELOS.some(([v]) => v === elo)) est.elo = elo;
+  if (ROTAS.some(([v]) => v === rota)) est.rota = rota;
+}
+
+function desenharTabela() {
+  history.replaceState(null, "", `#${est.elo}/${est.rota}`);
+  const termo = est.busca.trim().toLowerCase();
+  let linhas = dia.ranking.filter((l) => l.elo === est.elo && l.rota === est.rota);
+  if (termo) linhas = linhas.filter((l) => dia.campeoes[l.id].nome.toLowerCase().includes(termo));
+  const k = est.ordem, s = est.desc ? -1 : 1;
+  linhas.sort((a, b) => (a[k] - b[k]) * s || a.posicao - b.posicao);
+
+  const cab = COLUNAS.map(([c, r]) => {
+    const seta = est.ordem === c ? (est.desc ? " ↓" : " ↑") : "";
+    return `<button data-c="${c}" class="${est.ordem === c ? "ativo" : ""}" style="${c === "tier" ? "text-align:center" : ""}">${r}${seta}</button>`;
+  }).join("");
+  const posAtiva = est.ordem === "posicao" ? "ativo" : "";
+  const html = [`<div class="linha cab"><button data-c="posicao" class="${posAtiva}">#</button><span>Campeão</span>${cab}</div>`];
+  for (const l of linhas) {
+    const c = dia.campeoes[l.id];
+    html.push(`<div class="linha">
+      <span class="pos">${l.posicao}</span>
+      <span class="camp"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(c.nome)}</span></span>
+      <span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
+      <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
+    </div>`);
+  }
+  if (!linhas.length) html.push(`<div class="vazio">Nenhum campeão encontrado.</div>`);
+  $("#tabela").innerHTML = html.join("");
+}
+
+$("#tabela").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-c]");
+  if (!b) return;
+  const c = b.dataset.c;
+  // Tier e posição: menor é melhor, então crescente por padrão; taxas: maior primeiro.
+  est.desc = est.ordem === c ? !est.desc : !["tier", "posicao"].includes(c);
+  est.ordem = c;
+  desenharTabela();
+});
+
+function desenharItens() {
+  const termo = est.buscaItem.trim().toLowerCase();
+  const lista = itens.filter((x) => (!est.tipo || x.tipo === est.tipo) &&
+    (!termo || x.nome.toLowerCase().includes(termo) || x.nome_cn.includes(termo)));
+  $("#lista-itens").innerHTML = lista.map((x) => {
+    const atr = Object.entries(x.atributos).map(([k, v]) => {
+      const pct = ATRIB[k]?.startsWith("%");
+      return `<li><span>${ATRIB[k]?.replace(/^% /, "") ?? k}</span><b>+${String(v).replace(".", ",")}${pct ? "%" : ""}</b></li>`;
+    }).join("");
+    const comp = x.componentes.map((id) => itemPorId[id]).filter(Boolean)
+      .map((c) => `<img src="${esc(c.icone)}" alt="${esc(c.nome)}" title="${esc(c.nome)}" loading="lazy">`).join("");
+    return `<article class="item">
+      <div class="item-topo"><img src="${esc(x.icone)}" alt="" loading="lazy"><div><h3>${esc(x.nome)}</h3><span class="preco">${x.preco} de ouro</span></div></div>
+      ${atr ? `<ul>${atr}</ul>` : ""}
+      ${comp ? `<div class="comp">Receita: ${comp}</div>` : ""}
+    </article>`;
+  }).join("") || `<div class="vazio">Nenhum item encontrado.</div>`;
+}
+
+document.querySelector("nav.abas").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("nav.abas button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  $("#campeoes").hidden = b.dataset.aba !== "campeoes";
+  $("#itens").hidden = b.dataset.aba !== "itens";
+};
+
+async function iniciar() {
+  try {
+    const [r1, r2] = await Promise.all([fetch("dados/ultimo.json"), fetch("dados/itens.json")]);
+    if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
+    dia = await r1.json();
+    itens = (await r2.json()).itens;
+  } catch (e) {
+    $("#info").textContent = `Não consegui carregar os dados (${e.message}).`;
+    return;
+  }
+  itemPorId = Object.fromEntries(itens.map((x) => [x.id, x]));
+  const [a, m, d] = dia.data.split("-");
+  $("#info").textContent = `Dados de ${d}/${m}/${a} · servidor chinês · ${Object.keys(dia.campeoes).length} campeões`;
+  const porHash = () => {
+    lerHash();
+    chips($("#elos"), ELOS, "elo", desenharTabela);
+    chips($("#rotas"), ROTAS, "rota", desenharTabela);
+    desenharTabela();
+  };
+  window.addEventListener("hashchange", porHash);
+  porHash();
+  chips($("#tipos"), TIPOS, "tipo", desenharItens);
+  $("#busca-c").oninput = (e) => { est.busca = e.target.value; desenharTabela(); };
+  $("#busca-i").oninput = (e) => { est.buscaItem = e.target.value; desenharItens(); };
+  desenharTabela();
+  desenharItens();
+}
+iniciar();
+</script>
+</body>
+</html>
