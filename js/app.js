@@ -7,6 +7,7 @@ function mostrarLista() {
   lerHash();
   chips($("#elos"), ELOS, "elo", desenharTabela);
   chips($("#rotas"), ROTAS, "rota", desenharTabela);
+  chips($("#visao"), VISOES, "visao", trocarVisao);
   desenharTabela();
   window.scrollTo(0, est.rolagem);
   est.rolagem = 0;

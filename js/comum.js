@@ -9,8 +9,25 @@ const ATRIB = {
   moveRate: "% Vel. de movimento", hpRegen: "% Regen. de vida base", mpRegen: "% Regen. de mana base",
 };
 const COLUNAS = [["tier", "Tier"], ["win", "Vitória"], ["pick", "Escolha"], ["ban", "Ban"]];
+// nível de força da Tencent (0 = melhor) em letras; o critério exato não é publicado (proposta, S6)
+const TIERS = ["S+", "S", "A", "B", "C", "D"];
 
-const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0 };
+// Ícones próprios de rota e elo (desenhados aqui, nada copiado). Rotas: o mapa com o caminho da rota em destaque.
+const svg = (corpo) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${corpo}</svg>`;
+const MAPA = `<rect x="3" y="3" width="18" height="18" rx="3" stroke-width="1.2" opacity=".45"/>`;
+const ICONE = {
+  topo: svg(`${MAPA}<path d="M6 18V6h12" stroke-width="3"/>`),
+  selva: svg(`${MAPA}<path d="M12 18c-4-1.5-5.5-5-4.5-9.5C11 9 13 12 12 18zm0 0c1.5-3.5 3.5-5.5 5-6"/>`),
+  meio: svg(`${MAPA}<path d="M6.5 17.5l11-11" stroke-width="3"/>`),
+  atirador: svg(`${MAPA}<path d="M6 18h12V6" stroke-width="3"/>`),
+  suporte: svg(`<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v7M8.5 11.5h7"/>`),
+  diamante: svg(`<path d="M12 3l7 9-7 9-7-9z"/><path d="M5 12h14" opacity=".55"/>`),
+  mestre: svg(`<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>`),
+  desafiante: svg(`<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>`),
+  pico: svg(`<path d="M2.5 20l7-12 4 6.5 2.5-4 5.5 9.5z"/><path d="M9.5 8V3.5l4 1.5-4 1.5"/>`),
+};
+
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0, visao: "grade" };
 let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
 const ABAS = ["campeoes", "itens", "patch"];
 // "Kai'Sa" -> "kaisa"; campeão ainda sem nome em inglês (nome em chinês) usa o id, senão dois deles dividiriam o mesmo endereço
@@ -42,7 +59,7 @@ const buscavel = (x) => [x.nome_pt, x.nome, x.nome_cn].filter(Boolean).join(" ")
 
 function seloTier(t, estilo = "") {
   return t == null ? `<span class="tier" style="--tc:var(--t5);${estilo}" title="Tier não informado pela Tencent">–</span>`
-    : `<span class="tier" style="--tc:var(--t${t});${estilo}">T${t}</span>`;
+    : `<span class="tier" style="--tc:var(--t${t});${estilo}" title="Tier ${TIERS[t]} (nível ${t} da Tencent)">${TIERS[t] ?? "–"}</span>`;
 }
 
 function seloRecente(id) {

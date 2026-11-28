@@ -36,6 +36,21 @@ nav.abas button[aria-selected="true"] { color: var(--text); border-color: var(--
 .grupo { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { background: var(--chip); color: var(--text); border: 0; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; min-height: 34px; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.chip:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--accent) 14%, var(--chip)); }
+.ico { width: 18px; height: 18px; flex: none; }
+.visao { margin-left: auto; }
+/* tier list em grade: uma faixa por letra, retratos na ordem da posição */
+.grade-tier { display: grid; gap: 8px; }
+.faixa { display: grid; grid-template-columns: 52px minmax(0, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.faixa-letra { display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
+.faixa-retratos { list-style: none; margin: 0; padding: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px 4px; }
+.retrato { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 2px; border-radius: 8px; color: inherit; text-decoration: none; min-height: 44px; }
+.retrato:hover { background: var(--chip); }
+.ret-img { position: relative; display: block; }
+.ret-img img { display: block; width: 52px; height: 52px; border-radius: 10px; background: var(--chip); }
+.ret-img .var { position: absolute; right: -8px; bottom: -6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 4px; line-height: 1.35; }
+.ret-nome { max-width: 100%; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
 input[type=search] { flex: 1 1 180px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; }
 .tabela { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .linha { display: grid; grid-template-columns: 30px minmax(0, 1fr) 46px 62px 62px 62px; align-items: center; gap: 6px; padding: 6px 10px; border-top: 1px solid var(--line); }
@@ -115,6 +130,15 @@ footer a { color: inherit; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
   .busca { flex-basis: 100%; }
+  .chip { min-height: 44px; }
+  /* elo e rota em colunas iguais, ícone sobre o nome: uma linha só, sem quebrar como antes */
+  .seletor { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; width: 100%; }
+  .seletor .chip { flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: 10px; font-size: 11px; line-height: 1.15; text-align: center; }
+  .faixa { grid-template-columns: 38px minmax(0, 1fr); }
+  .faixa-letra { font-size: 18px; }
+  .faixa-retratos { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); padding: 6px; }
+  .ret-img img { width: 46px; height: 46px; }
+  .ret-nome { font-size: 11px; }
   /* coluna de posição estreita (ela leva a seta desde ontem); medidas para "▲12" e "34,3%" a 12px sem cortar nomes em 375px */
   .linha { grid-template-columns: 22px minmax(0, 1fr) 30px 44px 42px 42px; gap: 3px; padding: 6px 6px 6px 2px; }
   .camp img { width: 28px; height: 28px; }
