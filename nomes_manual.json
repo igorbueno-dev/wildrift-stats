@@ -1,15 +1,20 @@
 {
   "_notas": [
     "Nomes que o Data Dragon não resolve (itens exclusivos do Wild Rift, nomes chineses diferentes do PC ou ambíguos).",
-    "Fontes: tier list de itens do wildriftfire (patch 7.3g) e Liquipedia Wild Rift. Casados pelo nome chinês, preço e efeito.",
-    "Confiança média: 2170 Oceanid's Trident (海灵之戟, reduz escudos) e 2410 Boots of Dynamism (爆发之靴, única bota de AD restante).",
+    "Inglês: tier list de itens do wildriftfire (patch 7.3g), Liquipedia Wild Rift e notas oficiais da atualização 7.2. Casados pelo nome chinês, preço e efeito.",
+    "Português (itens_pt): notas oficiais da atualização do Wild Rift em pt-BR (5.2, 6.3, 7.2 e 7.3), comparadas com as mesmas notas em inglês. O resto vem do Data Dragon pt_BR.",
+    "2963: o PC chama de 'Maldição Sanguessuga'; as notas do Wild Rift usam 'Maldição Sanguinária'.",
+    "Conferido: 163 dos 178 nomes em português aparecem nas notas do Wild Rift. Os 15 restantes não são citados nas notas e ficam com o nome do PC.",
+    "Confiança média: 2170 Oceanid's Trident (海灵之戟, reduz escudos).",
+    "2113 Ring of Revelation (天启戒指), 2416 Immortal Treads e 2418 Armorcrusher Boots: nomes das notas 7.2 (botas de tier 3 novas); casados pelo nome chinês e pela bota de origem.",
     "2242 e 2278: o Data Dragon traz a grafia do PC ('Blade of The Ruined King', 'Lord Dominik's Regards'); aqui fica a do Wild Rift.",
-    "Ainda sem nome (aparecem em chinês): 2113, 2221, 2416, 2418 e as poções 2906-2913, que parecem ser de modo especial."
+    "Ainda sem nome (aparecem em chinês): 2221 e as poções 2906-2913, que parecem ser de modo especial."
   ],
   "campeoes": {
     "10166": "Norra"
   },
   "itens": {
+    "2113": "Ring of Revelation",
     "2129": "Void Amethyst",
     "2141": "Liandry's Torment",
     "2145": "Rabadon's Deathcap",
@@ -34,6 +39,26 @@
     "2374": "Yordle Trap",
     "2408": "Gluttonous Greaves",
     "2409": "Boots of Mana",
-    "2410": "Boots of Dynamism"
+    "2410": "Boots of Dynamism",
+    "2416": "Immortal Treads",
+    "2418": "Armorcrusher Boots"
+  },
+  "itens_pt": {
+    "2113": "Anel da Revelação",
+    "2129": "Ametista do Vazio",
+    "2155": "Eco Harmônico",
+    "2158": "Orbe do Infinito",
+    "2170": "Tridente da Oceânide",
+    "2271": "Adagas Rápidas Navori",
+    "2326": "Punho de Jaurim",
+    "2361": "Manto da Aurora",
+    "2362": "Duplaguarda de Amaranto",
+    "2363": "Manto da Meia-noite",
+    "2374": "Armadilha de Yordle",
+    "2409": "Botas de Mana",
+    "2410": "Botas do Dinamismo",
+    "2416": "Passos Imortais",
+    "2418": "Botas Esmaga-armaduras",
+    "2963": "Maldição Sanguinária"
   }
 }

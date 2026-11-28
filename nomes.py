@@ -60,6 +60,30 @@ def nomes_itens(equips, cn2en, manual):
     return nomes, pendentes
 
 
+def nomes_itens_pt(equips, en_por_id, zh, en, pt, manual):
+    """Nome oficial em português (tradução da Riot). Devolve ({equipId: nome}, [equips pendentes]).
+
+    Acha o item no Data Dragon pelo nome chinês e, se não der, pelo nome em inglês já resolvido.
+    Com vários ids candidatos (ex.: versão do modo Arena), fica com o menor, que é o de Summoner's Rift.
+    """
+    ids_cn, ids_en = {}, {}
+    for i, v in zh.items():
+        ids_cn.setdefault(v["name"], []).append(i)
+    for i, v in en.items():
+        ids_en.setdefault(v["name"], []).append(i)
+    nomes, pendentes = {}, []
+    for x in equips:
+        i = x["equipId"]
+        candidatos = [k for k in ids_cn.get(x["name"], []) + ids_en.get(en_por_id.get(i), []) if k in pt]
+        if i in manual:
+            nomes[i] = manual[i]
+        elif candidatos:
+            nomes[i] = pt[min(candidatos, key=int)]["name"]
+        else:
+            pendentes.append(x)
+    return nomes, pendentes
+
+
 def chave_poster(poster):
     m = re.search(r"/Posters/([^/]+?)_\d+\.jpg", poster)
     return m.group(1) if m else None
@@ -84,24 +108,33 @@ def main(pasta):
     versao = baixar_json(f"{DDRAGON}/api/versions.json")[0]
     base = f"{DDRAGON}/cdn/{versao}/data"
     champ_en = baixar_json(f"{base}/en_US/champion.json")["data"]
+    champ_pt = baixar_json(f"{base}/pt_BR/champion.json")["data"]
     item_zh = baixar_json(f"{base}/zh_CN/item.json")["data"]
     item_en = baixar_json(f"{base}/en_US/item.json")["data"]
+    item_pt = baixar_json(f"{base}/pt_BR/item.json")["data"]
     print(f"Data Dragon {versao}, snapshot {pasta.name}")
 
-    id_para_nome = {v["id"].lower(): v["name"] for v in champ_en.values()}
-    campeoes, pend_c = {}, []
+    id_en = {v["id"].lower(): v["name"] for v in champ_en.values()}
+    id_pt = {v["id"].lower(): v["name"] for v in champ_pt.values()}
+    campeoes, campeoes_pt, pend_c = {}, {}, []
     for h in herois.values():
-        nome = nome_campeao(h, id_para_nome, manual["campeoes"])
+        nome = nome_campeao(h, id_en, manual["campeoes"])
         if nome:
             campeoes[h["heroId"]] = nome
+            campeoes_pt[h["heroId"]] = nome_campeao(h, id_pt, manual["campeoes"]) or nome
         else:
             pend_c.append(h)
 
     itens, pend_i = nomes_itens(equips, mapa_cn_para_en(item_zh, item_en), manual["itens"])
+    itens_pt, pend_pt = nomes_itens_pt(equips, itens, item_zh, item_en, item_pt, manual["itens_pt"])
 
     gravar(RAIZ / "nomes_campeoes.json", campeoes)
+    gravar(RAIZ / "nomes_campeoes_pt.json", campeoes_pt)
     gravar(RAIZ / "nomes_itens.json", itens)
-    print(f"campeões: {len(campeoes)}/{len(herois)}   itens: {len(itens)}/{len(equips)}")
+    gravar(RAIZ / "nomes_itens_pt.json", itens_pt)
+    print(f"campeões: {len(campeoes)}/{len(herois)}   itens: {len(itens)}/{len(equips)}   itens em português: {len(itens_pt)}/{len(equips)}")
+    for x in pend_pt:
+        print(f"  [pendente pt] item {x['equipId']} {itens.get(x['equipId'], x['name'])}")
     for h in pend_c:
         print(f"  [pendente] campeão {h['heroId']} {h['name']} pôster={chave_poster(h['poster'])}")
     for x in pend_i:
@@ -126,6 +159,21 @@ def teste():
     nomes, pend = nomes_itens(equips, cn2en, {"12": "Bloodthirster", "14": "Corrigido"})
     assert nomes == {"10": "Infinity Edge", "12": "Bloodthirster", "14": "Corrigido"}, nomes
     assert [x["equipId"] for x in pend] == ["11", "13"]
+
+    zh = {"1": {"name": "饮血剑"}, "3": {"name": "无尽之刃"}}
+    en = {"1": {"name": "Bloodthirster"}, "3": {"name": "Infinity Edge"}, "223031": {"name": "Infinity Edge"},
+          "5": {"name": "Riftmaker"}}
+    pt = {"1": {"name": "Sedenta por Sangue"}, "3": {"name": "Gume do Infinito"}, "223031": {"name": "Gume Arena"},
+          "5": {"name": "Criafendas"}}
+    equips = [
+        {"equipId": "10", "name": "无尽之刃"},  # pelo chinês; o id menor vence o da Arena
+        {"equipId": "11", "name": "nome cn diferente"},  # pelo inglês resolvido
+        {"equipId": "12", "name": "só no wild rift"},  # manual
+        {"equipId": "13", "name": "nada"},
+    ]
+    nomes, pend = nomes_itens_pt(equips, {"11": "Riftmaker"}, zh, en, pt, {"12": "Eco Harmônico"})
+    assert nomes == {"10": "Gume do Infinito", "11": "Criafendas", "12": "Eco Harmônico"}, nomes
+    assert [x["equipId"] for x in pend] == ["13"]
 
     ids = {"monkeyking": "Wukong", "chogath": "Cho'Gath"}
     poster = "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/{}_0.jpg"

@@ -4,570 +4,712 @@
  "campeoes": {
   "10001": {
    "nome": "Garen",
+   "nome_pt": "Garen",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10001.png"
   },
   "10002": {
    "nome": "Aatrox",
+   "nome_pt": "Aatrox",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10002.png"
   },
   "10003": {
    "nome": "Lux",
+   "nome_pt": "Lux",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10003.png"
   },
   "10004": {
    "nome": "Amumu",
+   "nome_pt": "Amumu",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10004.png"
   },
   "10005": {
    "nome": "Kayn",
+   "nome_pt": "Kayn",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png"
   },
   "10006": {
    "nome": "Rengar",
+   "nome_pt": "Rengar",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10006.png"
   },
   "10007": {
    "nome": "Karma",
+   "nome_pt": "Karma",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10007.png"
   },
   "10008": {
    "nome": "Nunu & Willump",
+   "nome_pt": "Nunu e Willump",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10008.png"
   },
   "10009": {
    "nome": "Wukong",
+   "nome_pt": "Wukong",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10009.png"
   },
   "10010": {
    "nome": "Vayne",
+   "nome_pt": "Vayne",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10010.png"
   },
   "10011": {
    "nome": "Ekko",
+   "nome_pt": "Ekko",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10011.png"
   },
   "10012": {
    "nome": "Orianna",
+   "nome_pt": "Orianna",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10012.png"
   },
   "10013": {
    "nome": "Diana",
+   "nome_pt": "Diana",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10013.png"
   },
   "10014": {
    "nome": "Zoe",
+   "nome_pt": "Zoe",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10014.png"
   },
   "10015": {
    "nome": "Tryndamere",
+   "nome_pt": "Tryndamere",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10015.png"
   },
   "10016": {
    "nome": "Xin Zhao",
+   "nome_pt": "Xin Zhao",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10016.png"
   },
   "10017": {
    "nome": "Kha'Zix",
+   "nome_pt": "Kha'Zix",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10017.png"
   },
   "10018": {
    "nome": "Jinx",
+   "nome_pt": "Jinx",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10018.png"
   },
   "10019": {
    "nome": "Hecarim",
+   "nome_pt": "Hecarim",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10019.png"
   },
   "10020": {
    "nome": "Yuumi",
+   "nome_pt": "Yuumi",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10020.png"
   },
   "10021": {
    "nome": "Braum",
+   "nome_pt": "Braum",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10021.png"
   },
   "10022": {
    "nome": "Jhin",
+   "nome_pt": "Jhin",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10022.png"
   },
   "10023": {
    "nome": "Aurelion Sol",
+   "nome_pt": "Aurelion Sol",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10023.png"
   },
   "10024": {
    "nome": "Syndra",
+   "nome_pt": "Syndra",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10024.png"
   },
   "10025": {
    "nome": "Twisted Fate",
+   "nome_pt": "Twisted Fate",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10025.png"
   },
   "10026": {
    "nome": "Kai'Sa",
+   "nome_pt": "Kai'Sa",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10026.png"
   },
   "10028": {
    "nome": "Morgana",
+   "nome_pt": "Morgana",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10028.png"
   },
   "10029": {
    "nome": "Evelynn",
+   "nome_pt": "Evelynn",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10029.png"
   },
   "10030": {
    "nome": "Pantheon",
+   "nome_pt": "Pantheon",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10030.png"
   },
   "10031": {
    "nome": "Akali",
+   "nome_pt": "Akali",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10031.png"
   },
   "10032": {
    "nome": "Fiora",
+   "nome_pt": "Fiora",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10032.png"
   },
   "10033": {
    "nome": "Blitzcrank",
+   "nome_pt": "Blitzcrank",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10033.png"
   },
   "10034": {
    "nome": "Seraphine",
+   "nome_pt": "Seraphine",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10034.png"
   },
   "10035": {
    "nome": "Mordekaiser",
+   "nome_pt": "Mordekaiser",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10035.png"
   },
   "10036": {
    "nome": "Annie",
+   "nome_pt": "Annie",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10036.png"
   },
   "10037": {
    "nome": "Yasuo",
+   "nome_pt": "Yasuo",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10037.png"
   },
   "10038": {
    "nome": "Ahri",
+   "nome_pt": "Ahri",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png"
   },
   "10039": {
    "nome": "Zed",
+   "nome_pt": "Zed",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10039.png"
   },
   "10040": {
    "nome": "Jax",
+   "nome_pt": "Jax",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10040.png"
   },
   "10041": {
    "nome": "Kayle",
+   "nome_pt": "Kayle",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10041.png"
   },
   "10042": {
    "nome": "Lucian",
+   "nome_pt": "Lucian",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10042.png"
   },
   "10044": {
    "nome": "Leona",
+   "nome_pt": "Leona",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10044.png"
   },
   "10045": {
    "nome": "Tristana",
+   "nome_pt": "Tristana",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10045.png"
   },
   "10046": {
    "nome": "Teemo",
+   "nome_pt": "Teemo",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10046.png"
   },
   "10047": {
    "nome": "Sona",
+   "nome_pt": "Sona",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10047.png"
   },
   "10048": {
    "nome": "Lulu",
+   "nome_pt": "Lulu",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10048.png"
   },
   "10049": {
    "nome": "Shyvana",
+   "nome_pt": "Shyvana",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10049.png"
   },
   "10050": {
    "nome": "Vi",
+   "nome_pt": "Vi",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10050.png"
   },
   "10051": {
    "nome": "Xayah",
+   "nome_pt": "Xayah",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10051.png"
   },
   "10052": {
    "nome": "Rakan",
+   "nome_pt": "Rakan",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10052.png"
   },
   "10053": {
    "nome": "Twitch",
+   "nome_pt": "Twitch",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10053.png"
   },
   "10054": {
    "nome": "Gwen",
+   "nome_pt": "Gwen",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10054.png"
   },
   "10055": {
    "nome": "Camille",
+   "nome_pt": "Camille",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10055.png"
   },
   "10056": {
    "nome": "Jarvan IV",
+   "nome_pt": "Jarvan IV",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10056.png"
   },
   "10057": {
    "nome": "Viego",
+   "nome_pt": "Viego",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10057.png"
   },
   "10058": {
    "nome": "Volibear",
+   "nome_pt": "Volibear",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10058.png"
   },
   "10059": {
    "nome": "Lee Sin",
+   "nome_pt": "Lee Sin",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png"
   },
   "10060": {
    "nome": "Corki",
+   "nome_pt": "Corki",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10060.png"
   },
   "10061": {
    "nome": "Kennen",
+   "nome_pt": "Kennen",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10061.png"
   },
   "10062": {
    "nome": "Dr. Mundo",
+   "nome_pt": "Dr. Mundo",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10062.png"
   },
   "10063": {
    "nome": "Zyra",
+   "nome_pt": "Zyra",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10063.png"
   },
   "10064": {
    "nome": "Rammus",
+   "nome_pt": "Rammus",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10064.png"
   },
   "10065": {
    "nome": "Nasus",
+   "nome_pt": "Nasus",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10065.png"
   },
   "10066": {
    "nome": "Miss Fortune",
+   "nome_pt": "Miss Fortune",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10066.png"
   },
   "10067": {
    "nome": "Zeri",
+   "nome_pt": "Zeri",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10067.png"
   },
   "10068": {
    "nome": "Sett",
+   "nome_pt": "Sett",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10068.png"
   },
   "10069": {
    "nome": "Yone",
+   "nome_pt": "Yone",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10069.png"
   },
   "10070": {
    "nome": "Master Yi",
+   "nome_pt": "Master Yi",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10070.png"
   },
   "10071": {
    "nome": "Darius",
+   "nome_pt": "Darius",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10071.png"
   },
   "10072": {
    "nome": "Graves",
+   "nome_pt": "Graves",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10072.png"
   },
   "10073": {
    "nome": "Kindred",
+   "nome_pt": "Kindred",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10073.png"
   },
   "10074": {
    "nome": "Maokai",
+   "nome_pt": "Maokai",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10074.png"
   },
   "10075": {
    "nome": "Janna",
+   "nome_pt": "Janna",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10075.png"
   },
   "10076": {
    "nome": "Poppy",
+   "nome_pt": "Poppy",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10076.png"
   },
   "10077": {
    "nome": "Draven",
+   "nome_pt": "Draven",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10077.png"
   },
   "10078": {
    "nome": "Gnar",
+   "nome_pt": "Gnar",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10078.png"
   },
   "10079": {
    "nome": "Ashe",
+   "nome_pt": "Ashe",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10079.png"
   },
   "10080": {
    "nome": "Zilean",
+   "nome_pt": "Zilean",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10080.png"
   },
   "10081": {
    "nome": "Alistar",
+   "nome_pt": "Alistar",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10081.png"
   },
   "10082": {
    "nome": "Ambessa",
+   "nome_pt": "Ambessa",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10082.png"
   },
   "10083": {
    "nome": "Malphite",
+   "nome_pt": "Malphite",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10083.png"
   },
   "10084": {
    "nome": "Nidalee",
+   "nome_pt": "Nidalee",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10084.png"
   },
   "10085": {
    "nome": "Aurora",
+   "nome_pt": "Aurora",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10085.png"
   },
   "10086": {
    "nome": "Fizz",
+   "nome_pt": "Fizz",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10086.png"
   },
   "10087": {
    "nome": "Ziggs",
+   "nome_pt": "Ziggs",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10087.png"
   },
   "10088": {
    "nome": "Cho'Gath",
+   "nome_pt": "Cho'Gath",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10088.png"
   },
   "10089": {
    "nome": "Gragas",
+   "nome_pt": "Gragas",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10089.png"
   },
   "10090": {
    "nome": "Vladimir",
+   "nome_pt": "Vladimir",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10090.png"
   },
   "10091": {
    "nome": "Nami",
+   "nome_pt": "Nami",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png"
   },
   "10092": {
    "nome": "Riven",
+   "nome_pt": "Riven",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10092.png"
   },
   "10093": {
    "nome": "Varus",
+   "nome_pt": "Varus",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10093.png"
   },
   "10094": {
    "nome": "Irelia",
+   "nome_pt": "Irelia",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10094.png"
   },
   "10095": {
    "nome": "Katarina",
+   "nome_pt": "Katarina",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10095.png"
   },
   "10096": {
    "nome": "Singed",
+   "nome_pt": "Singed",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10096.png"
   },
   "10097": {
    "nome": "Soraka",
+   "nome_pt": "Soraka",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10097.png"
   },
   "10098": {
    "nome": "Ezreal",
+   "nome_pt": "Ezreal",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10098.png"
   },
   "10099": {
    "nome": "Galio",
+   "nome_pt": "Galio",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10099.png"
   },
   "10100": {
    "nome": "Akshan",
+   "nome_pt": "Akshan",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10100.png"
   },
   "10101": {
    "nome": "Jayce",
+   "nome_pt": "Jayce",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png"
   },
   "10102": {
    "nome": "Urgot",
+   "nome_pt": "Urgot",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10102.png"
   },
   "10103": {
    "nome": "Kassadin",
+   "nome_pt": "Kassadin",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10103.png"
   },
   "10104": {
    "nome": "Samira",
+   "nome_pt": "Samira",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10104.png"
   },
   "10105": {
    "nome": "Bard",
+   "nome_pt": "Bardo",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10105.png"
   },
   "10106": {
    "nome": "Olaf",
+   "nome_pt": "Olaf",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10106.png"
   },
   "10107": {
    "nome": "Sivir",
+   "nome_pt": "Sivir",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10107.png"
   },
   "10108": {
    "nome": "Milio",
+   "nome_pt": "Milio",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10108.png"
   },
   "10109": {
    "nome": "Lissandra",
+   "nome_pt": "Lissandra",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10109.png"
   },
   "10110": {
    "nome": "Kog'Maw",
+   "nome_pt": "Kog'Maw",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10110.png"
   },
   "10112": {
    "nome": "Caitlyn",
+   "nome_pt": "Caitlyn",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10112.png"
   },
   "10116": {
    "nome": "Rell",
+   "nome_pt": "Rell",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10116.png"
   },
   "10117": {
    "nome": "Skarner",
+   "nome_pt": "Skarner",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10117.png"
   },
   "10118": {
    "nome": "Shen",
+   "nome_pt": "Shen",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10118.png"
   },
   "10119": {
    "nome": "Brand",
+   "nome_pt": "Brand",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10119.png"
   },
   "10120": {
    "nome": "Sylas",
+   "nome_pt": "Sylas",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10120.png"
   },
   "10121": {
    "nome": "Renekton",
+   "nome_pt": "Renekton",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png"
   },
   "10122": {
    "nome": "Veigar",
+   "nome_pt": "Veigar",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10122.png"
   },
   "10123": {
    "nome": "Senna",
+   "nome_pt": "Senna",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10123.png"
   },
   "10124": {
    "nome": "Pyke",
+   "nome_pt": "Pyke",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10124.png"
   },
   "10125": {
    "nome": "Sion",
+   "nome_pt": "Sion",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10125.png"
   },
   "10126": {
    "nome": "Swain",
+   "nome_pt": "Swain",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10126.png"
   },
   "10127": {
    "nome": "Heimerdinger",
+   "nome_pt": "Heimerdinger",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10127.png"
   },
   "10128": {
    "nome": "Talon",
+   "nome_pt": "Talon",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10128.png"
   },
   "10129": {
    "nome": "Vel'Koz",
+   "nome_pt": "Vel'Koz",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png"
   },
   "10130": {
    "nome": "Thresh",
+   "nome_pt": "Thresh",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10130.png"
   },
   "10131": {
    "nome": "Warwick",
+   "nome_pt": "Warwick",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10131.png"
   },
   "10132": {
    "nome": "Nautilus",
+   "nome_pt": "Nautilus",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10132.png"
   },
   "10133": {
    "nome": "Fiddlesticks",
+   "nome_pt": "Fiddlesticks",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10133.png"
   },
   "10134": {
    "nome": "Kalista",
+   "nome_pt": "Kalista",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10134.png"
   },
   "10135": {
    "nome": "Lillia",
+   "nome_pt": "Lillia",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10135.png"
   },
   "10136": {
    "nome": "Ornn",
+   "nome_pt": "Ornn",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10136.png"
   },
   "10137": {
    "nome": "Ryze",
+   "nome_pt": "Ryze",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10137.png"
   },
   "10138": {
    "nome": "Smolder",
+   "nome_pt": "Smolder",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10138.png"
   },
   "10139": {
    "nome": "Mel",
+   "nome_pt": "Mel",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10139.png"
   },
   "10140": {
    "nome": "Rumble",
+   "nome_pt": "Rumble",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10140.png"
   },
   "10141": {
    "nome": "Vex",
+   "nome_pt": "Vex",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10141.png"
   },
   "10144": {
    "nome": "Viktor",
+   "nome_pt": "Viktor",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10144.png"
   },
   "10146": {
    "nome": "Taliyah",
+   "nome_pt": "Taliyah",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10146.png"
   },
   "10147": {
    "nome": "Hwei",
+   "nome_pt": "Hwei",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10147.png"
   },
   "10148": {
    "nome": "Yunara",
+   "nome_pt": "Yunara",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10148.png"
   },
   "10151": {
    "nome": "Nocturne",
+   "nome_pt": "Nocturne",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10151.png"
   },
   "10152": {
    "nome": "K'Sante",
+   "nome_pt": "K'Sante",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10152.png"
   },
   "10166": {
    "nome": "Norra",
+   "nome_pt": "Norra",
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10166.png"
   }
  },

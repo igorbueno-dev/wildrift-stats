@@ -43,7 +43,7 @@ def pct(fracao):
     return round(float(fracao) * 100, 2)
 
 
-def ranking(bruto, herois, nomes):
+def ranking(bruto, herois, nomes, nomes_pt=None):
     """Devolve (data ISO, {id: campeão}, [linhas], [ids sem nome em inglês])."""
     linhas, datas = [], set()
     for elo, rotulo_elo in ELOS.items():
@@ -65,7 +65,8 @@ def ranking(bruto, herois, nomes):
     campeoes = {}
     for i in usados:
         h = herois.get(i, {})
-        campeoes[i] = {"nome": nomes.get(i) or h.get("name", i), "icone": h.get("avatar", "")}
+        nome = nomes.get(i) or h.get("name", i)
+        campeoes[i] = {"nome": nome, "nome_pt": (nomes_pt or {}).get(i, nome), "icone": h.get("avatar", "")}
     sem_nome = [i for i in usados if i not in nomes]
     return f"{d[:4]}-{d[4:6]}-{d[6:]}", campeoes, linhas, sem_nome
 
@@ -78,12 +79,14 @@ def atributos(item):
     return {k: int(v) if float(v).is_integer() else v for k, v in a.items()}
 
 
-def catalogo(equips, nomes):
+def catalogo(equips, nomes, nomes_pt=None):
     itens = []
     for x in equips:
+        nome = nomes.get(x["equipId"], x["name"])
         itens.append({
             "id": x["equipId"],
-            "nome": nomes.get(x["equipId"], x["name"]),
+            "nome": nome,
+            "nome_pt": (nomes_pt or {}).get(x["equipId"], nome),
             "nome_cn": x["name"],
             "tipo": x["type"],
             "preco": int(x["price"]),
@@ -121,8 +124,8 @@ def main(pasta):
     nomes_c = ler(RAIZ / "nomes_campeoes.json")
     nomes_i = ler(RAIZ / "nomes_itens.json")
 
-    data, campeoes, linhas, sem_nome_c = ranking(bruto, herois, nomes_c)
-    itens, sem_nome_i = catalogo(equips, nomes_i)
+    data, campeoes, linhas, sem_nome_c = ranking(bruto, herois, nomes_c, ler(RAIZ / "nomes_campeoes_pt.json"))
+    itens, sem_nome_i = catalogo(equips, nomes_i, ler(RAIZ / "nomes_itens_pt.json"))
     dia = {"data": data, "fonte": "Tencent, servidor CN (lolm.qq.com)", "campeoes": campeoes, "ranking": linhas}
 
     saida = RAIZ / "dados"
@@ -156,9 +159,15 @@ def teste():
     assert len(linhas) == 20 and {l["id"] for l in linhas} == {"1"}
     assert linhas[0] == {"elo": "diamante", "rota": "topo", "id": "1", "win": 51.09, "pick": 10.27,
                          "ban": 3.5, "tier": 3, "posicao": 12}, linhas[0]
-    assert campeoes == {"1": {"nome": "盖伦", "icone": "a.png"}} and sem_nome == ["1"]
+    assert campeoes == {"1": {"nome": "盖伦", "nome_pt": "盖伦", "icone": "a.png"}} and sem_nome == ["1"]
     _, campeoes, _, sem_nome = ranking(bruto, {}, {"1": "Garen"})
-    assert campeoes["1"]["nome"] == "Garen" and sem_nome == []
+    assert campeoes["1"]["nome"] == "Garen" and campeoes["1"]["nome_pt"] == "Garen" and sem_nome == []
+    _, campeoes, _, _ = ranking(bruto, {}, {"1": "Bard"}, {"1": "Bardo"})
+    assert campeoes["1"]["nome"] == "Bard" and campeoes["1"]["nome_pt"] == "Bardo"
+    eq = [{"equipId": "1", "name": "cn", "type": "Attack", "price": "100", "from": [], "iconPath": "i.png"},
+          {"equipId": "2", "name": "só cn", "type": "Attack", "price": "100", "from": [], "iconPath": "j.png"}]
+    cat, _ = catalogo(eq, {"1": "Infinity Edge"}, {"1": "Gume do Infinito"})
+    assert [(x["nome"], x["nome_pt"]) for x in cat] == [("Infinity Edge", "Gume do Infinito"), ("só cn", "só cn")]
 
     item = {"ad": "750000", "critRate": "2500", "moveSpeed": "4500", "hp": "0", "cd": "0",
             "description": ["攻击力 +75 攻击力 冷却 +15 技能急速"]}

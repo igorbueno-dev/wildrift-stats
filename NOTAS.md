@@ -62,6 +62,7 @@ Os atributos vêm em escala interna. Conferido contra a descrição de todos os 
 - **Campeões**: o pôster traz o id do Data Dragon (`MonkeyKing`, `Chogath`), que vira o nome oficial (`Wukong`, `Cho'Gath`). Só a Norra (exclusiva do Wild Rift) precisa de entrada manual.
 - **Itens**: 151 casam automaticamente porque o nome chinês do Wild Rift é igual ao do PC. Os outros vêm de `nomes_manual.json`, que sempre tem prioridade.
 - Conferido contra o tier list de itens do wildriftfire (patch 7.3g): todos os itens finais batem, menos os transformados (Seraph's Embrace, Muramana, Fimbulwinter), que não entram em tier list.
+- **Português**: `nomes_itens_pt.json` e `nomes_campeoes_pt.json` usam a tradução oficial da Riot. A maioria vem do Data Dragon `pt_BR` (mesmo item do PC). Os itens exclusivos do Wild Rift vêm das notas oficiais da atualização em pt-BR, comparadas com as mesmas notas em inglês (ex.: Manto da Meia-noite, Duplaguarda de Amaranto, Eco Harmônico). Resultado: 177/186. 163 dos nomes aparecem nas notas do Wild Rift. Só um diferia do PC (Maldição Sanguinária) e foi corrigido.
 - Itens do tier list do wildriftfire que não achei no catálogo chinês: **Magnetic Blaster** e **Soul Transfer**. Pode ser que o servidor CN não tenha esses itens ou que estejam com nome diferente.
 - Sem nome em inglês: `2113` 天启戒指 (300 ouro, +5 aceleração), `2221` 掠魂节杖 (1200, +20 AD), `2416` 不朽战靴 e `2418` 碎甲者之靴 (botas de segundo nível), e as poções `2906`-`2913` (100 ouro, efeitos de modo especial).
 

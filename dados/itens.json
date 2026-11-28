@@ -3,6 +3,7 @@
   {
    "id": "2104",
    "nome": "Amplifying Tome",
+   "nome_pt": "Tomo Amplificador",
    "nome_cn": "增幅典籍",
    "tipo": "Spell",
    "preco": 500,
@@ -15,6 +16,7 @@
   {
    "id": "2105",
    "nome": "Aether Wisp",
+   "nome_pt": "Cintilação Etérea",
    "nome_cn": "以太精魂",
    "tipo": "Spell",
    "preco": 950,
@@ -30,6 +32,7 @@
   {
    "id": "2107",
    "nome": "Relic Shield",
+   "nome_pt": "Escudo Relicário",
    "nome_cn": "圣物之盾",
    "tipo": "Support",
    "preco": 500,
@@ -42,6 +45,7 @@
   {
    "id": "2108",
    "nome": "Fiendish Codex",
+   "nome_pt": "Códex Demoníaco",
    "nome_cn": "恶魔法典",
    "tipo": "Spell",
    "preco": 900,
@@ -57,6 +61,7 @@
   {
    "id": "2111",
    "nome": "Spectral Sickle",
+   "nome_pt": "Foice Espectral",
    "nome_cn": "幽魂镰刀",
    "tipo": "Support",
    "preco": 500,
@@ -66,7 +71,8 @@
   },
   {
    "id": "2113",
-   "nome": "天启戒指",
+   "nome": "Ring of Revelation",
+   "nome_pt": "Anel da Revelação",
    "nome_cn": "天启戒指",
    "tipo": "Spell",
    "preco": 300,
@@ -79,6 +85,7 @@
   {
    "id": "2118",
    "nome": "Whispering Circlet",
+   "nome_pt": "Tiara Sussurrante",
    "nome_cn": "耳语头环",
    "tipo": "Spell",
    "preco": 2400,
@@ -97,6 +104,7 @@
   {
    "id": "2119",
    "nome": "Diadem of Songs",
+   "nome_pt": "Diadema de Canções",
    "nome_cn": "歌之权冠",
    "tipo": "Spell",
    "preco": 2400,
@@ -113,6 +121,7 @@
   {
    "id": "2120",
    "nome": "Forbidden Idol",
+   "nome_pt": "Ídolo Proibido",
    "nome_cn": "禁忌雕像",
    "tipo": "Spell",
    "preco": 700,
@@ -125,6 +134,7 @@
   {
    "id": "2121",
    "nome": "Tear of the Goddess",
+   "nome_pt": "Lágrima da Deusa",
    "nome_cn": "女神之泪",
    "tipo": "Attack",
    "preco": 400,
@@ -137,6 +147,7 @@
   {
    "id": "2122",
    "nome": "Sheen",
+   "nome_pt": "Fulgor",
    "nome_cn": "耀光",
    "tipo": "Attack",
    "preco": 800,
@@ -151,6 +162,7 @@
   {
    "id": "2123",
    "nome": "Haunting Guise",
+   "nome_pt": "Máscara Assustadora",
    "nome_cn": "幽魂面具",
    "tipo": "Spell",
    "preco": 1300,
@@ -167,6 +179,7 @@
   {
    "id": "2124",
    "nome": "Needlessly Large Rod",
+   "nome_pt": "Bastão Desnecessariamente Grande",
    "nome_cn": "无用大棒",
    "tipo": "Spell",
    "preco": 1400,
@@ -181,6 +194,7 @@
   {
    "id": "2125",
    "nome": "Blasting Wand",
+   "nome_pt": "Varinha Explosiva",
    "nome_cn": "爆裂魔杖",
    "tipo": "Spell",
    "preco": 800,
@@ -195,6 +209,7 @@
   {
    "id": "2126",
    "nome": "Catalyst of Aeons",
+   "nome_pt": "Catalisador das Eras",
    "nome_cn": "万世催化石",
    "tipo": "Spell",
    "preco": 1100,
@@ -210,6 +225,7 @@
   {
    "id": "2127",
    "nome": "Lost Chapter",
+   "nome_pt": "Capítulo Perdido",
    "nome_cn": "遗失的章节",
    "tipo": "Spell",
    "preco": 1200,
@@ -227,6 +243,7 @@
   {
    "id": "2128",
    "nome": "Glacial Shroud",
+   "nome_pt": "Proteção Glacial",
    "nome_cn": "冰川护甲",
    "tipo": "Defence",
    "preco": 1000,
@@ -243,6 +260,7 @@
   {
    "id": "2129",
    "nome": "Void Amethyst",
+   "nome_pt": "Ametista do Vazio",
    "nome_cn": "虚空紫晶",
    "tipo": "Spell",
    "preco": 1000,
@@ -258,6 +276,7 @@
   {
    "id": "2130",
    "nome": "Seeker's Armguard",
+   "nome_pt": "Armaguarda da Caçadora",
    "nome_cn": "探索者的护臂",
    "tipo": "Spell",
    "preco": 1400,
@@ -274,6 +293,7 @@
   {
    "id": "2136",
    "nome": "Hextech Alternator",
+   "nome_pt": "Alternador Hextec",
    "nome_cn": "海克斯科技发电机",
    "tipo": "Spell",
    "preco": 1100,
@@ -288,6 +308,7 @@
   {
    "id": "2138",
    "nome": "Fated Ashes",
+   "nome_pt": "Cinzas do Destino",
    "nome_cn": "命定灰烬",
    "tipo": "Spell",
    "preco": 900,
@@ -302,6 +323,7 @@
   {
    "id": "2140",
    "nome": "Verdant Barrier",
+   "nome_pt": "Barreira Verdejante",
    "nome_cn": "翠绿屏障",
    "tipo": "Spell",
    "preco": 1600,
@@ -318,6 +340,7 @@
   {
    "id": "2141",
    "nome": "Liandry's Torment",
+   "nome_pt": "Tormento de Liandry",
    "nome_cn": "兰德里的苦痛面具",
    "tipo": "Spell",
    "preco": 3000,
@@ -334,6 +357,7 @@
   {
    "id": "2142",
    "nome": "Archangel's Staff",
+   "nome_pt": "Cajado do Arcanjo",
    "nome_cn": "大天使之杖",
    "tipo": "Spell",
    "preco": 3000,
@@ -352,6 +376,7 @@
   {
    "id": "2143",
    "nome": "Lich Bane",
+   "nome_pt": "Perdição de Lich",
    "nome_cn": "巫妖之祸",
    "tipo": "Spell",
    "preco": 2800,
@@ -370,6 +395,7 @@
   {
    "id": "2144",
    "nome": "Void Staff",
+   "nome_pt": "Cajado do Vazio",
    "nome_cn": "虚空之杖",
    "tipo": "Spell",
    "preco": 3000,
@@ -386,6 +412,7 @@
   {
    "id": "2145",
    "nome": "Rabadon's Deathcap",
+   "nome_pt": "Capuz da Morte de Rabadon",
    "nome_cn": "灭世者之帽",
    "tipo": "Spell",
    "preco": 3400,
@@ -401,6 +428,7 @@
   {
    "id": "2146",
    "nome": "Rylai's Crystal Scepter",
+   "nome_pt": "Cetro de Cristal de Rylai",
    "nome_cn": "瑞莱的冰晶节杖",
    "tipo": "Spell",
    "preco": 2700,
@@ -418,6 +446,7 @@
   {
    "id": "2147",
    "nome": "Rod of Ages",
+   "nome_pt": "Bastão das Eras",
    "nome_cn": "时光之杖",
    "tipo": "Spell",
    "preco": 2700,
@@ -435,6 +464,7 @@
   {
    "id": "2148",
    "nome": "Luden's Echo",
+   "nome_pt": "Eco de Luden",
    "nome_cn": "卢登的回声",
    "tipo": "Spell",
    "preco": 2800,
@@ -452,6 +482,7 @@
   {
    "id": "2149",
    "nome": "Morellonomicon",
+   "nome_pt": "Morellonomicon",
    "nome_cn": "莫雷洛秘典",
    "tipo": "Spell",
    "preco": 2650,
@@ -470,6 +501,7 @@
   {
    "id": "2150",
    "nome": "Iceborn Gauntlet",
+   "nome_pt": "Manopla dos Glacinatas",
    "nome_cn": "冰脉护手",
    "tipo": "Defence",
    "preco": 3000,
@@ -489,6 +521,7 @@
   {
    "id": "2151",
    "nome": "Nashor's Tooth",
+   "nome_pt": "Dente de Na'Shor",
    "nome_cn": "纳什之牙",
    "tipo": "Spell",
    "preco": 2900,
@@ -507,6 +540,7 @@
   {
    "id": "2153",
    "nome": "Oblivion Orb",
+   "nome_pt": "Orbe do Oblívio",
    "nome_cn": "湮灭宝珠",
    "tipo": "Spell",
    "preco": 900,
@@ -521,6 +555,7 @@
   {
    "id": "2154",
    "nome": "Seraph's Embrace",
+   "nome_pt": "Abraço de Seraph",
    "nome_cn": "炽天使之拥",
    "tipo": "Spell",
    "preco": 3000,
@@ -537,6 +572,7 @@
   {
    "id": "2155",
    "nome": "Harmonic Echo",
+   "nome_pt": "Eco Harmônico",
    "nome_cn": "和音之律",
    "tipo": "Support",
    "preco": 2500,
@@ -555,6 +591,7 @@
   {
    "id": "2158",
    "nome": "Infinity Orb",
+   "nome_pt": "Orbe do Infinito",
    "nome_cn": "无限法球",
    "tipo": "Spell",
    "preco": 3100,
@@ -571,6 +608,7 @@
   {
    "id": "2160",
    "nome": "Staff of Flowing Water",
+   "nome_pt": "Cajado Aquafluxo",
    "nome_cn": "流水法杖",
    "tipo": "Support",
    "preco": 2400,
@@ -588,6 +626,7 @@
   {
    "id": "2161",
    "nome": "Edge of Night",
+   "nome_pt": "Limiar da Noite",
    "nome_cn": "夜之锋刃",
    "tipo": "Attack",
    "preco": 3000,
@@ -606,6 +645,7 @@
   {
    "id": "2163",
    "nome": "Imperial Mandate",
+   "nome_pt": "Mandato Imperial",
    "nome_cn": "帝国指令",
    "tipo": "Spell",
    "preco": 2600,
@@ -623,6 +663,7 @@
   {
    "id": "2164",
    "nome": "Black Mist Scythe",
+   "nome_pt": "Foice da Névoa Negra",
    "nome_cn": "黑雾巨镰",
    "tipo": "Support",
    "preco": 500,
@@ -637,6 +678,7 @@
   {
    "id": "2165",
    "nome": "Bulwark of the Mountain",
+   "nome_pt": "Bastião da Montanha",
    "nome_cn": "山脉壁垒",
    "tipo": "Support",
    "preco": 500,
@@ -652,6 +694,7 @@
   {
    "id": "2167",
    "nome": "Cosmic Drive",
+   "nome_pt": "Ímpeto Cósmico",
    "nome_cn": "星界驱驰",
    "tipo": "Spell",
    "preco": 3000,
@@ -671,6 +714,7 @@
   {
    "id": "2168",
    "nome": "Riftmaker",
+   "nome_pt": "Criafendas",
    "nome_cn": "峡谷制造者",
    "tipo": "Spell",
    "preco": 3100,
@@ -688,6 +732,7 @@
   {
    "id": "2170",
    "nome": "Oceanid's Trident",
+   "nome_pt": "Tridente da Oceânide",
    "nome_cn": "海灵之戟",
    "tipo": "Spell",
    "preco": 2600,
@@ -706,6 +751,7 @@
   {
    "id": "2171",
    "nome": "Mejai's Soulstealer",
+   "nome_pt": "Ladrão de Almas de Mejai",
    "nome_cn": "梅贾的窃魂卷",
    "tipo": "Spell",
    "preco": 1800,
@@ -721,6 +767,7 @@
   {
    "id": "2172",
    "nome": "Horizon Focus",
+   "nome_pt": "Foco do Horizonte",
    "nome_cn": "视界专注",
    "tipo": "Spell",
    "preco": 2700,
@@ -738,6 +785,7 @@
   {
    "id": "2179",
    "nome": "Redemption",
+   "nome_pt": "Redenção",
    "nome_cn": "救赎",
    "tipo": "Defence",
    "preco": 2600,
@@ -755,6 +803,7 @@
   {
    "id": "2180",
    "nome": "Malignance",
+   "nome_pt": "Malevolência",
    "nome_cn": "残疫",
    "tipo": "Spell",
    "preco": 2700,
@@ -772,6 +821,7 @@
   {
    "id": "2183",
    "nome": "Hollow Radiance",
+   "nome_pt": "Resplendor Vazio",
    "nome_cn": "璀璨回响",
    "tipo": "Defence",
    "preco": 2800,
@@ -789,6 +839,7 @@
   {
    "id": "2185",
    "nome": "Dusk and Dawn",
+   "nome_pt": "Aurora e Crepúsculo",
    "nome_cn": "黄昏与黎明",
    "tipo": "Spell",
    "preco": 3100,
@@ -808,6 +859,7 @@
   {
    "id": "2186",
    "nome": "Banshee's Veil",
+   "nome_pt": "Véu da Banshee",
    "nome_cn": "女妖面纱",
    "tipo": "Spell",
    "preco": 3000,
@@ -824,6 +876,7 @@
   {
    "id": "2187",
    "nome": "Cryptbloom",
+   "nome_pt": "Criptoflora",
    "nome_cn": "蜕生",
    "tipo": "Spell",
    "preco": 3000,
@@ -842,6 +895,7 @@
   {
    "id": "2188",
    "nome": "Echoes of Helia",
+   "nome_pt": "Ecos de Helia",
    "nome_cn": "海力亚的回响",
    "tipo": "Attack",
    "preco": 2400,
@@ -860,6 +914,7 @@
   {
    "id": "2189",
    "nome": "Bandleglass Mirror",
+   "nome_pt": "Espelho de Bandópolis",
    "nome_cn": "班德尔玻璃镜",
    "tipo": "Spell",
    "preco": 900,
@@ -877,6 +932,7 @@
   {
    "id": "2201",
    "nome": "Long Sword",
+   "nome_pt": "Espada Longa",
    "nome_cn": "长剑",
    "tipo": "Attack",
    "preco": 500,
@@ -889,6 +945,7 @@
   {
    "id": "2202",
    "nome": "Brawler's Gloves",
+   "nome_pt": "Luvas da Pancadaria",
    "nome_cn": "格斗手套",
    "tipo": "Attack",
    "preco": 500,
@@ -901,6 +958,7 @@
   {
    "id": "2204",
    "nome": "Dagger",
+   "nome_pt": "Adaga",
    "nome_cn": "短剑",
    "tipo": "Attack",
    "preco": 400,
@@ -913,6 +971,7 @@
   {
    "id": "2206",
    "nome": "Recurve Bow",
+   "nome_pt": "Arco Recurvo",
    "nome_cn": "反曲之弓",
    "tipo": "Attack",
    "preco": 900,
@@ -927,6 +986,7 @@
   {
    "id": "2207",
    "nome": "Caulfield's Warhammer",
+   "nome_pt": "Martelo de Guerra de Caulfield",
    "nome_cn": "考尔菲德的战锤",
    "tipo": "Attack",
    "preco": 1200,
@@ -943,6 +1003,7 @@
   {
    "id": "2209",
    "nome": "Serrated Dirk",
+   "nome_pt": "Punhal Serrilhado",
    "nome_cn": "锯齿短匕",
    "tipo": "Attack",
    "preco": 1000,
@@ -958,6 +1019,7 @@
   {
    "id": "2210",
    "nome": "Hearthbound Axe",
+   "nome_pt": "Machado Termestre",
    "nome_cn": "缚炉之斧",
    "tipo": "Attack",
    "preco": 1200,
@@ -974,6 +1036,7 @@
   {
    "id": "2221",
    "nome": "掠魂节杖",
+   "nome_pt": "掠魂节杖",
    "nome_cn": "掠魂节杖",
    "tipo": "Attack",
    "preco": 1200,
@@ -988,6 +1051,7 @@
   {
    "id": "2222",
    "nome": "Zeal",
+   "nome_pt": "Zelo",
    "nome_cn": "狂热",
    "tipo": "Attack",
    "preco": 1400,
@@ -1005,6 +1069,7 @@
   {
    "id": "2224",
    "nome": "B. F. Sword",
+   "nome_pt": "Espada G. p. C.",
    "nome_cn": "暴风之剑",
    "tipo": "Attack",
    "preco": 1500,
@@ -1020,6 +1085,7 @@
   {
    "id": "2225",
    "nome": "Last Whisper",
+   "nome_pt": "Último Sussurro",
    "nome_cn": "最后的轻语",
    "tipo": "Attack",
    "preco": 1200,
@@ -1035,6 +1101,7 @@
   {
    "id": "2226",
    "nome": "Hexdrinker",
+   "nome_pt": "Hexdrinker",
    "nome_cn": "海克斯饮魔刀",
    "tipo": "Attack",
    "preco": 1200,
@@ -1051,6 +1118,7 @@
   {
    "id": "2227",
    "nome": "Phage",
+   "nome_pt": "Fago",
    "nome_cn": "净蚀",
    "tipo": "Attack",
    "preco": 1000,
@@ -1066,6 +1134,7 @@
   {
    "id": "2229",
    "nome": "Executioner's Calling",
+   "nome_pt": "Chamado do Carrasco",
    "nome_cn": "绝境制裁",
    "tipo": "Attack",
    "preco": 800,
@@ -1080,6 +1149,7 @@
   {
    "id": "2231",
    "nome": "Kircheis Shard",
+   "nome_pt": "Estilhaço de Kircheis",
    "nome_cn": "基舍艾斯碎片",
    "tipo": "Attack",
    "preco": 800,
@@ -1094,6 +1164,7 @@
   {
    "id": "2233",
    "nome": "Noonquiver",
+   "nome_pt": "Aljava Vespertina",
    "nome_cn": "正午箭袋",
    "tipo": "Attack",
    "preco": 1300,
@@ -1110,6 +1181,7 @@
   {
    "id": "2235",
    "nome": "Pickaxe",
+   "nome_pt": "Picareta",
    "nome_cn": "十字镐",
    "tipo": "Attack",
    "preco": 800,
@@ -1124,6 +1196,7 @@
   {
    "id": "2237",
    "nome": "Hexoptics C44",
+   "nome_pt": "Hexótica C44",
    "nome_cn": "海克斯镜片 C44",
    "tipo": "Attack",
    "preco": 2900,
@@ -1141,6 +1214,7 @@
   {
    "id": "2238",
    "nome": "Yun Tal Wildarrows",
+   "nome_pt": "Flechatroz de Yun Tal",
    "nome_cn": "育恩塔尔荒野箭",
    "tipo": "Attack",
    "preco": 3000,
@@ -1157,6 +1231,7 @@
   {
    "id": "2239",
    "nome": "Fiendhunter Bolts",
+   "nome_pt": "Dardos de Caça-Demônios",
    "nome_cn": "猎魔人弩箭",
    "tipo": "Attack",
    "preco": 2650,
@@ -1174,6 +1249,7 @@
   {
    "id": "2240",
    "nome": "Statikk Shiv",
+   "nome_pt": "Faca de Statikk",
    "nome_cn": "斯塔缇克电刃",
    "tipo": "Attack",
    "preco": 2900,
@@ -1193,6 +1269,7 @@
   {
    "id": "2242",
    "nome": "Blade of the Ruined King",
+   "nome_pt": "Espada do Rei Destruído",
    "nome_cn": "破败王者之刃",
    "tipo": "Attack",
    "preco": 3100,
@@ -1210,6 +1287,7 @@
   {
    "id": "2243",
    "nome": "Bloodthirster",
+   "nome_pt": "Sedenta por Sangue",
    "nome_cn": "饮血剑",
    "tipo": "Attack",
    "preco": 3200,
@@ -1225,6 +1303,7 @@
   {
    "id": "2244",
    "nome": "Trinity Force",
+   "nome_pt": "Força da Trindade",
    "nome_cn": "三相之力",
    "tipo": "Attack",
    "preco": 3333,
@@ -1244,6 +1323,7 @@
   {
    "id": "2245",
    "nome": "Infinity Edge",
+   "nome_pt": "Gume do Infinito",
    "nome_cn": "无尽之刃",
    "tipo": "Attack",
    "preco": 3400,
@@ -1261,6 +1341,7 @@
   {
    "id": "2246",
    "nome": "Maw of Malmortius",
+   "nome_pt": "Mandíbula de Malmortius",
    "nome_cn": "玛莫提乌斯之噬",
    "tipo": "Attack",
    "preco": 3000,
@@ -1278,6 +1359,7 @@
   {
    "id": "2249",
    "nome": "Mortal Reminder",
+   "nome_pt": "Lembrete Mortal",
    "nome_cn": "凡性的提醒",
    "tipo": "Attack",
    "preco": 3000,
@@ -1296,6 +1378,7 @@
   {
    "id": "2250",
    "nome": "Rapid Firecannon",
+   "nome_pt": "Canhão Fumegante",
    "nome_cn": "疾射火炮",
    "tipo": "Attack",
    "preco": 2650,
@@ -1313,6 +1396,7 @@
   {
    "id": "2251",
    "nome": "Runaan's Hurricane",
+   "nome_pt": "Furacão de Runaan",
    "nome_cn": "卢安娜的飓风",
    "tipo": "Attack",
    "preco": 2650,
@@ -1330,6 +1414,7 @@
   {
    "id": "2252",
    "nome": "Chempunk Chainsword",
+   "nome_pt": "Serrespada Quimiopunk",
    "nome_cn": "炼金朋克链锯剑",
    "tipo": "Attack",
    "preco": 2800,
@@ -1347,6 +1432,7 @@
   {
    "id": "2255",
    "nome": "Youmuu's Ghostblade",
+   "nome_pt": "Lâmina Fantasma de Youmuu",
    "nome_cn": "幽梦之魂",
    "tipo": "Attack",
    "preco": 2900,
@@ -1365,6 +1451,7 @@
   {
    "id": "2256",
    "nome": "Duskblade of Draktharr",
+   "nome_pt": "Crepúsculo de Draktharr",
    "nome_cn": "德拉克萨的暮刃",
    "tipo": "Attack",
    "preco": 3000,
@@ -1382,6 +1469,7 @@
   {
    "id": "2257",
    "nome": "Death's Dance",
+   "nome_pt": "Dança da Morte",
    "nome_cn": "死亡之舞",
    "tipo": "Attack",
    "preco": 3300,
@@ -1400,6 +1488,7 @@
   {
    "id": "2259",
    "nome": "Guardian Angel",
+   "nome_pt": "Anjo Guardião",
    "nome_cn": "守护天使",
    "tipo": "Attack",
    "preco": 3200,
@@ -1416,6 +1505,7 @@
   {
    "id": "2260",
    "nome": "Phantom Dancer",
+   "nome_pt": "Dançarina Fantasma",
    "nome_cn": "幻影之舞",
    "tipo": "Attack",
    "preco": 2650,
@@ -1434,6 +1524,7 @@
   {
    "id": "2262",
    "nome": "Manamune",
+   "nome_pt": "Manamune",
    "nome_cn": "魔宗",
    "tipo": "Attack",
    "preco": 2900,
@@ -1452,6 +1543,7 @@
   {
    "id": "2263",
    "nome": "Muramana",
+   "nome_pt": "Muramana",
    "nome_cn": "魔切",
    "tipo": "Attack",
    "preco": 2900,
@@ -1468,6 +1560,7 @@
   {
    "id": "2266",
    "nome": "Wit's End",
+   "nome_pt": "Limite da Razão",
    "nome_cn": "智慧末刃",
    "tipo": "Attack",
    "preco": 2800,
@@ -1485,6 +1578,7 @@
   {
    "id": "2267",
    "nome": "Essence Reaver",
+   "nome_pt": "Colhedor de Essência",
    "nome_cn": "夺萃之镰",
    "tipo": "Attack",
    "preco": 3000,
@@ -1503,6 +1597,7 @@
   {
    "id": "2269",
    "nome": "Serylda's Grudge",
+   "nome_pt": "Rancor de Serylda",
    "nome_cn": "赛瑞尔达的怨恨",
    "tipo": "Attack",
    "preco": 3100,
@@ -1520,6 +1615,7 @@
   {
    "id": "2271",
    "nome": "Navori Quickblades",
+   "nome_pt": "Adagas Rápidas Navori",
    "nome_cn": "纳沃利迅刃",
    "tipo": "Attack",
    "preco": 2650,
@@ -1538,6 +1634,7 @@
   {
    "id": "2272",
    "nome": "Divine Sunderer",
+   "nome_pt": "Ruptor Divino",
    "nome_cn": "神圣分离者",
    "tipo": "Attack",
    "preco": 3300,
@@ -1556,6 +1653,7 @@
   {
    "id": "2274",
    "nome": "Serpent's Fang",
+   "nome_pt": "Presa da Serpente",
    "nome_cn": "巨蛇之牙",
    "tipo": "Attack",
    "preco": 2800,
@@ -1573,6 +1671,7 @@
   {
    "id": "2278",
    "nome": "Lord Dominik's Regard",
+   "nome_pt": "Lembranças do Lorde Dominik",
    "nome_cn": "多米尼克领主的致意",
    "tipo": "Attack",
    "preco": 3300,
@@ -1590,6 +1689,7 @@
   {
    "id": "2279",
    "nome": "Immortal Shieldbow",
+   "nome_pt": "Arco-escudo Imortal",
    "nome_cn": "不朽盾弓",
    "tipo": "Attack",
    "preco": 3000,
@@ -1607,6 +1707,7 @@
   {
    "id": "2280",
    "nome": "The Collector",
+   "nome_pt": "A Coletora",
    "nome_cn": "收集者",
    "tipo": "Attack",
    "preco": 3000,
@@ -1624,6 +1725,7 @@
   {
    "id": "2281",
    "nome": "Spear of Shojin",
+   "nome_pt": "Lança de Shojin",
    "nome_cn": "朔极之矛",
    "tipo": "Attack",
    "preco": 3100,
@@ -1640,6 +1742,7 @@
   {
    "id": "2285",
    "nome": "Terminus",
+   "nome_pt": "Terminus",
    "nome_cn": "界弓",
    "tipo": "Attack",
    "preco": 3000,
@@ -1656,6 +1759,7 @@
   {
    "id": "2286",
    "nome": "Eclipse",
+   "nome_pt": "Eclipse",
    "nome_cn": "星蚀",
    "tipo": "Attack",
    "preco": 2900,
@@ -1672,6 +1776,7 @@
   {
    "id": "2287",
    "nome": "Sundered Sky",
+   "nome_pt": "Céu Dividido",
    "nome_cn": "焚天",
    "tipo": "Attack",
    "preco": 2900,
@@ -1689,6 +1794,7 @@
   {
    "id": "2288",
    "nome": "Stormrazor",
+   "nome_pt": "Chuva de Canivete",
    "nome_cn": "岚切",
    "tipo": "Attack",
    "preco": 3000,
@@ -1707,6 +1813,7 @@
   {
    "id": "2289",
    "nome": "Black Cleaver",
+   "nome_pt": "Cutelo Negro",
    "nome_cn": "黑色切割者",
    "tipo": "Attack",
    "preco": 3000,
@@ -1725,6 +1832,7 @@
   {
    "id": "2291",
    "nome": "Guinsoo's Rageblade",
+   "nome_pt": "Lâmina da Fúria de Guinsoo",
    "nome_cn": "鬼索的狂暴之刃",
    "tipo": "Attack",
    "preco": 3000,
@@ -1743,6 +1851,7 @@
   {
    "id": "2292",
    "nome": "Kraken Slayer",
+   "nome_pt": "Mata-Cráquens",
    "nome_cn": "海妖杀手",
    "tipo": "Attack",
    "preco": 2900,
@@ -1761,6 +1870,7 @@
   {
    "id": "2293",
    "nome": "Stridebreaker",
+   "nome_pt": "Quebrapassos",
    "nome_cn": "挺进破坏者",
    "tipo": "Attack",
    "preco": 3100,
@@ -1779,6 +1889,7 @@
   {
    "id": "2294",
    "nome": "Goredrinker",
+   "nome_pt": "Hemodrenário",
    "nome_cn": "渴血战斧",
    "tipo": "Attack",
    "preco": 3100,
@@ -1797,6 +1908,7 @@
   {
    "id": "2295",
    "nome": "Quicksilver Sash",
+   "nome_pt": "Bandana de Mercúrio",
    "nome_cn": "水银饰带",
    "tipo": "Attack",
    "preco": 1100,
@@ -1811,6 +1923,7 @@
   {
    "id": "2296",
    "nome": "Galeforce",
+   "nome_pt": "Força do Vendaval",
    "nome_cn": "狂风之力",
    "tipo": "Attack",
    "preco": 3100,
@@ -1829,6 +1942,7 @@
   {
    "id": "2297",
    "nome": "Mercurial Scimitar",
+   "nome_pt": "Cimitarra Mercurial",
    "nome_cn": "水银弯刀",
    "tipo": "Attack",
    "preco": 3100,
@@ -1846,6 +1960,7 @@
   {
    "id": "2301",
    "nome": "Cloth Armor",
+   "nome_pt": "Couraça de Pano",
    "nome_cn": "布甲",
    "tipo": "Defence",
    "preco": 500,
@@ -1858,6 +1973,7 @@
   {
    "id": "2302",
    "nome": "Ruby Crystal",
+   "nome_pt": "Cristal de Rubi",
    "nome_cn": "红水晶",
    "tipo": "Spell",
    "preco": 500,
@@ -1870,6 +1986,7 @@
   {
    "id": "2304",
    "nome": "Null-Magic Mantle",
+   "nome_pt": "Manto Anula-Magia",
    "nome_cn": "抗魔斗篷",
    "tipo": "Defence",
    "preco": 500,
@@ -1882,6 +1999,7 @@
   {
    "id": "2305",
    "nome": "Chain Vest",
+   "nome_pt": "Cota de Malha",
    "nome_cn": "锁子甲",
    "tipo": "Defence",
    "preco": 900,
@@ -1896,6 +2014,7 @@
   {
    "id": "2306",
    "nome": "Kindlegem",
+   "nome_pt": "Gema Ardente",
    "nome_cn": "燃烧宝石",
    "tipo": "Attack",
    "preco": 1000,
@@ -1911,6 +2030,7 @@
   {
    "id": "2307",
    "nome": "Bami's Cinder",
+   "nome_pt": "Brasa de Bami",
    "nome_cn": "斑比的熔渣",
    "tipo": "Defence",
    "preco": 1200,
@@ -1927,6 +2047,7 @@
   {
    "id": "2309",
    "nome": "Negatron Cloak",
+   "nome_pt": "Capa Negatron",
    "nome_cn": "负极斗篷",
    "tipo": "Defence",
    "preco": 900,
@@ -1941,6 +2062,7 @@
   {
    "id": "2322",
    "nome": "Giant's Belt",
+   "nome_pt": "Cinto do Gigante",
    "nome_cn": "巨人腰带",
    "tipo": "Defence",
    "preco": 1000,
@@ -1955,6 +2077,7 @@
   {
    "id": "2323",
    "nome": "Warden's Mail",
+   "nome_pt": "Carapaça do Vigia",
    "nome_cn": "守望者铠甲",
    "tipo": "Defence",
    "preco": 1050,
@@ -1969,6 +2092,7 @@
   {
    "id": "2324",
    "nome": "Spectre's Cowl",
+   "nome_pt": "Capuz do Espectro",
    "nome_cn": "幽魂斗篷",
    "tipo": "Defence",
    "preco": 1100,
@@ -1984,6 +2108,7 @@
   {
    "id": "2325",
    "nome": "Bramble Vest",
+   "nome_pt": "Colete Espinhoso",
    "nome_cn": "棘刺背心",
    "tipo": "Defence",
    "preco": 1000,
@@ -1998,6 +2123,7 @@
   {
    "id": "2326",
    "nome": "Jaurim's Fist",
+   "nome_pt": "Punho de Jaurim",
    "nome_cn": "紫雨林之拳",
    "tipo": "Attack",
    "preco": 1200,
@@ -2014,6 +2140,7 @@
   {
    "id": "2327",
    "nome": "Winged Moonplate",
+   "nome_pt": "Couraça Lunar Alada",
    "nome_cn": "带翼的月板甲",
    "tipo": "Defence",
    "preco": 900,
@@ -2029,6 +2156,7 @@
   {
    "id": "2341",
    "nome": "Sunfire Aegis",
+   "nome_pt": "Égide de Fogo Solar",
    "nome_cn": "日炎圣盾",
    "tipo": "Defence",
    "preco": 2900,
@@ -2046,6 +2174,7 @@
   {
    "id": "2344",
    "nome": "Warmog's Armor",
+   "nome_pt": "Armadura de Warmog",
    "nome_cn": "狂徒铠甲",
    "tipo": "Defence",
    "preco": 2850,
@@ -2063,6 +2192,7 @@
   {
    "id": "2345",
    "nome": "Randuin's Omen",
+   "nome_pt": "Presságio de Randuin",
    "nome_cn": "兰顿之兆",
    "tipo": "Defence",
    "preco": 2800,
@@ -2079,6 +2209,7 @@
   {
    "id": "2346",
    "nome": "Dead Man's Plate",
+   "nome_pt": "Couraça do Defunto",
    "nome_cn": "亡者的板甲",
    "tipo": "Defence",
    "preco": 2800,
@@ -2097,6 +2228,7 @@
   {
    "id": "2348",
    "nome": "Thornmail",
+   "nome_pt": "Armadura de Espinhos",
    "nome_cn": "荆棘之甲",
    "tipo": "Defence",
    "preco": 2850,
@@ -2113,6 +2245,7 @@
   {
    "id": "2350",
    "nome": "Sterak's Gage",
+   "nome_pt": "Sinal de Sterak",
    "nome_cn": "斯特拉克的挑战护手",
    "tipo": "Attack",
    "preco": 3200,
@@ -2128,6 +2261,7 @@
   {
    "id": "2352",
    "nome": "Ardent Censer",
+   "nome_pt": "Turíbulo Ardente",
    "nome_cn": "炽热香炉",
    "tipo": "Support",
    "preco": 2400,
@@ -2145,6 +2279,7 @@
   {
    "id": "2355",
    "nome": "Winter's Approach",
+   "nome_pt": "Aproximação Invernal",
    "nome_cn": "冬之降临",
    "tipo": "Defence",
    "preco": 2600,
@@ -2163,6 +2298,7 @@
   {
    "id": "2356",
    "nome": "Fimbulwinter",
+   "nome_pt": "Fimbulwinter",
    "nome_cn": "芬布尔之冬",
    "tipo": "Defence",
    "preco": 2600,
@@ -2179,6 +2315,7 @@
   {
    "id": "2357",
    "nome": "Frozen Heart",
+   "nome_pt": "Coração Congelado",
    "nome_cn": "冰霜之心",
    "tipo": "Defence",
    "preco": 2550,
@@ -2196,6 +2333,7 @@
   {
    "id": "2358",
    "nome": "Force of Nature",
+   "nome_pt": "Força da Natureza",
    "nome_cn": "自然之力",
    "tipo": "Defence",
    "preco": 2800,
@@ -2214,6 +2352,7 @@
   {
    "id": "2361",
    "nome": "Dawnshroud",
+   "nome_pt": "Manto da Aurora",
    "nome_cn": "炽阳法袍",
    "tipo": "Defence",
    "preco": 2700,
@@ -2231,6 +2370,7 @@
   {
    "id": "2362",
    "nome": "Amaranth's Twinguard",
+   "nome_pt": "Duplaguarda de Amaranto",
    "nome_cn": "永生花的双生守护",
    "tipo": "Defence",
    "preco": 3200,
@@ -2249,6 +2389,7 @@
   {
    "id": "2363",
    "nome": "Mantle of the Twelfth Hour",
+   "nome_pt": "Manto da Meia-noite",
    "nome_cn": "午时斗篷",
    "tipo": "Defence",
    "preco": 2550,
@@ -2265,6 +2406,7 @@
   {
    "id": "2366",
    "nome": "Heartsteel",
+   "nome_pt": "Coração de Aço",
    "nome_cn": "心之钢",
    "tipo": "Defence",
    "preco": 2800,
@@ -2283,6 +2425,7 @@
   {
    "id": "2367",
    "nome": "Titanic Hydra",
+   "nome_pt": "Hidra Titânica",
    "nome_cn": "巨型九头蛇",
    "tipo": "Attack",
    "preco": 3000,
@@ -2300,6 +2443,7 @@
   {
    "id": "2372",
    "nome": "Zeke's Convergence",
+   "nome_pt": "Convergência de Zeke",
    "nome_cn": "基克的聚合",
    "tipo": "Defence",
    "preco": 2400,
@@ -2319,6 +2463,7 @@
   {
    "id": "2373",
    "nome": "Kaenic Rookern",
+   "nome_pt": "Rookern Lamúrico",
    "nome_cn": "败魔",
    "tipo": "Defence",
    "preco": 2800,
@@ -2336,6 +2481,7 @@
   {
    "id": "2374",
    "nome": "Yordle Trap",
+   "nome_pt": "Armadilha de Yordle",
    "nome_cn": "约德尔诱捕装置",
    "tipo": "Defence",
    "preco": 2400,
@@ -2355,6 +2501,7 @@
   {
    "id": "2375",
    "nome": "Hullbreaker",
+   "nome_pt": "Quebracascos",
    "nome_cn": "破舰者",
    "tipo": "Attack",
    "preco": 3100,
@@ -2372,6 +2519,7 @@
   {
    "id": "2377",
    "nome": "Radiant Virtue",
+   "nome_pt": "Virtude Radiante",
    "nome_cn": "辉耀美德",
    "tipo": "Defence",
    "preco": 2650,
@@ -2391,6 +2539,7 @@
   {
    "id": "2378",
    "nome": "Overlord's Bloodmail",
+   "nome_pt": "Armadura Sangrenta do Suserano",
    "nome_cn": "霸王血铠",
    "tipo": "Attack",
    "preco": 3200,
@@ -2407,6 +2556,7 @@
   {
    "id": "2379",
    "nome": "Knight's Vow",
+   "nome_pt": "Juramento do Cavaleiro",
    "nome_cn": "骑士之誓",
    "tipo": "Defence",
    "preco": 2450,
@@ -2425,6 +2575,7 @@
   {
    "id": "2380",
    "nome": "Locket of the Iron Solari",
+   "nome_pt": "Medalhão dos Solari de Ferro",
    "nome_cn": "钢铁烈阳之匣",
    "tipo": "Defence",
    "preco": 2500,
@@ -2444,6 +2595,7 @@
   {
    "id": "2381",
    "nome": "Shurelya's Battlesong",
+   "nome_pt": "Hino Bélico de Shurelya",
    "nome_cn": "舒瑞娅的战歌",
    "tipo": "Support",
    "preco": 2500,
@@ -2462,6 +2614,7 @@
   {
    "id": "2383",
    "nome": "Gargoyle Stoneplate",
+   "nome_pt": "Placa Gargolítica",
    "nome_cn": "石像鬼石板甲",
    "tipo": "Defence",
    "preco": 2900,
@@ -2481,6 +2634,7 @@
   {
    "id": "2385",
    "nome": "Hextech Rocketbelt",
+   "nome_pt": "Explocinturão Hextec",
    "nome_cn": "海克斯科技火箭腰带",
    "tipo": "Spell",
    "preco": 2700,
@@ -2499,6 +2653,7 @@
   {
    "id": "2386",
    "nome": "Zhonya's Hourglass",
+   "nome_pt": "Ampulheta de Zhonya",
    "nome_cn": "中娅沙漏",
    "tipo": "Spell",
    "preco": 3300,
@@ -2515,6 +2670,7 @@
   {
    "id": "2387",
    "nome": "Mikael's Blessing",
+   "nome_pt": "Bênção de Mikael",
    "nome_cn": "米凯尔的祝福",
    "tipo": "Support",
    "preco": 2500,
@@ -2532,6 +2688,7 @@
   {
    "id": "2403",
    "nome": "Berserker's Greaves",
+   "nome_pt": "Grevas do Berserker",
    "nome_cn": "狂战士胫甲",
    "tipo": "Active",
    "preco": 1200,
@@ -2548,6 +2705,7 @@
   {
    "id": "2405",
    "nome": "Mercury's Treads",
+   "nome_pt": "Passos de Mercúrio",
    "nome_cn": "水银之靴",
    "tipo": "Active",
    "preco": 1200,
@@ -2565,6 +2723,7 @@
   {
    "id": "2406",
    "nome": "Plated Steelcaps",
+   "nome_pt": "Botas Galvanizadas de Aço",
    "nome_cn": "铁板靴",
    "tipo": "Active",
    "preco": 1200,
@@ -2582,6 +2741,7 @@
   {
    "id": "2407",
    "nome": "Ionian Boots of Lucidity",
+   "nome_pt": "Botas Ionianas da Lucidez",
    "nome_cn": "明朗之靴",
    "tipo": "Active",
    "preco": 1000,
@@ -2599,6 +2759,7 @@
   {
    "id": "2408",
    "nome": "Gluttonous Greaves",
+   "nome_pt": "Grevas Vorazes",
    "nome_cn": "贪婪之靴",
    "tipo": "Active",
    "preco": 1000,
@@ -2613,6 +2774,7 @@
   {
    "id": "2409",
    "nome": "Boots of Mana",
+   "nome_pt": "Botas de Mana",
    "nome_cn": "法力之靴",
    "tipo": "Active",
    "preco": 1200,
@@ -2631,6 +2793,7 @@
   {
    "id": "2410",
    "nome": "Boots of Dynamism",
+   "nome_pt": "Botas do Dinamismo",
    "nome_cn": "爆发之靴",
    "tipo": "Active",
    "preco": 1200,
@@ -2648,6 +2811,7 @@
   {
    "id": "2412",
    "nome": "Gunmetal Greaves",
+   "nome_pt": "Grevas Bélicas",
    "nome_cn": "炮铜胫甲",
    "tipo": "Active",
    "preco": 2200,
@@ -2663,6 +2827,7 @@
   {
    "id": "2413",
    "nome": "Chainlaced Crushers",
+   "nome_pt": "Esmagadores Acorrentados",
    "nome_cn": "带链碾碎者",
    "tipo": "Active",
    "preco": 2200,
@@ -2679,6 +2844,7 @@
   {
    "id": "2414",
    "nome": "Armored Advance",
+   "nome_pt": "Mobilização Blindada",
    "nome_cn": "装甲战靴",
    "tipo": "Active",
    "preco": 2200,
@@ -2695,6 +2861,7 @@
   {
    "id": "2415",
    "nome": "Crimson Lucidity",
+   "nome_pt": "Lucidez Escarlate",
    "nome_cn": "猩红明朗",
    "tipo": "Active",
    "preco": 2000,
@@ -2710,7 +2877,8 @@
   },
   {
    "id": "2416",
-   "nome": "不朽战靴",
+   "nome": "Immortal Treads",
+   "nome_pt": "Passos Imortais",
    "nome_cn": "不朽战靴",
    "tipo": "Active",
    "preco": 2000,
@@ -2725,6 +2893,7 @@
   {
    "id": "2417",
    "nome": "Spellslinger's Shoes",
+   "nome_pt": "Sapatos Enfeitiçados",
    "nome_cn": "灵能使之靴",
    "tipo": "Active",
    "preco": 2200,
@@ -2742,7 +2911,8 @@
   },
   {
    "id": "2418",
-   "nome": "碎甲者之靴",
+   "nome": "Armorcrusher Boots",
+   "nome_pt": "Botas Esmaga-armaduras",
    "nome_cn": "碎甲者之靴",
    "tipo": "Active",
    "preco": 2200,
@@ -2760,6 +2930,7 @@
   {
    "id": "2601",
    "nome": "Boots of Speed",
+   "nome_pt": "Botas da Velocidade",
    "nome_cn": "速度之靴",
    "tipo": "Active",
    "preco": 400,
@@ -2772,6 +2943,7 @@
   {
    "id": "2611",
    "nome": "Redemption",
+   "nome_pt": "Redenção",
    "nome_cn": "救赎",
    "tipo": "Spell",
    "preco": 2450,
@@ -2789,6 +2961,7 @@
   {
    "id": "2701",
    "nome": "Stormsurge",
+   "nome_pt": "Ápice da Tempestade",
    "nome_cn": "风暴狂涌",
    "tipo": "Spell",
    "preco": 2800,
@@ -2806,6 +2979,7 @@
   {
    "id": "2704",
    "nome": "Abyssal Mask",
+   "nome_pt": "Máscara Abissal",
    "nome_cn": "深渊面具",
    "tipo": "Defence",
    "preco": 2400,
@@ -2823,6 +2997,7 @@
   {
    "id": "2803",
    "nome": "Unending Despair",
+   "nome_pt": "Desespero Eterno",
    "nome_cn": "无终恨意",
    "tipo": "Defence",
    "preco": 3000,
@@ -2842,6 +3017,7 @@
   {
    "id": "2804",
    "nome": "Blackfire Torch",
+   "nome_pt": "Tocha de Chamas Negras",
    "nome_cn": "黯炎火炬",
    "tipo": "Spell",
    "preco": 2800,
@@ -2859,6 +3035,7 @@
   {
    "id": "2806",
    "nome": "Experimental Hexplate",
+   "nome_pt": "Hexoplaca Experimental",
    "nome_cn": "海克斯注力刚壁",
    "tipo": "Attack",
    "preco": 3000,
@@ -2877,6 +3054,7 @@
   {
    "id": "2906",
    "nome": "潜行药剂",
+   "nome_pt": "潜行药剂",
    "nome_cn": "潜行药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2887,6 +3065,7 @@
   {
    "id": "2907",
    "nome": "军团药剂",
+   "nome_pt": "军团药剂",
    "nome_cn": "军团药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2897,6 +3076,7 @@
   {
    "id": "2908",
    "nome": "水银药剂",
+   "nome_pt": "水银药剂",
    "nome_cn": "水银药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2907,6 +3087,7 @@
   {
    "id": "2909",
    "nome": "闪现药剂",
+   "nome_pt": "闪现药剂",
    "nome_cn": "闪现药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2917,6 +3098,7 @@
   {
    "id": "2910",
    "nome": "重生药剂",
+   "nome_pt": "重生药剂",
    "nome_cn": "重生药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2927,6 +3109,7 @@
   {
    "id": "2911",
    "nome": "驱散药剂",
+   "nome_pt": "驱散药剂",
    "nome_cn": "驱散药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2937,6 +3120,7 @@
   {
    "id": "2912",
    "nome": "龙魂药剂",
+   "nome_pt": "龙魂药剂",
    "nome_cn": "龙魂药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2947,6 +3131,7 @@
   {
    "id": "2913",
    "nome": "祖安药剂",
+   "nome_pt": "祖安药剂",
    "nome_cn": "祖安药剂",
    "tipo": "Recommend",
    "preco": 100,
@@ -2957,6 +3142,7 @@
   {
    "id": "2963",
    "nome": "Bloodletter's Curse",
+   "nome_pt": "Maldição Sanguinária",
    "nome_cn": "放血者的诅咒",
    "tipo": "Spell",
    "preco": 2900,
