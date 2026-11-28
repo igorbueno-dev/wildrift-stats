@@ -77,7 +77,54 @@ Também extrai as mudanças de campeão de cada nota (732 em 76 notas). O vigia 
 Proposta aceita em 28/11/2026, com as cinco escolhas recomendadas. Pesquisa, telas e decisões em `docs/product/proposal.html`. O site passa a explicar o meta com números, em português, grátis e sem anúncio.
 - **Fase 1:** fundamentos que os concorrentes já resolvem (destaque no topo do campeão, abas de rota e elo, setas de mudança desde ontem, patch e data em todas as telas, tier list em grade de retratos, busca no cabeçalho, build em ordem com preço), tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados e contagem de visitas sem cookies.
 - **Fase 2:** tela Efeito do patch, gráfico diário na página do campeão e tela de quem mais sobe e cai, quando houver dias de coleta suficientes.
-- **Status:** falta o plano de construção, que começa pelas suposições que o dono precisa revisar.
+- **Status:** plano de construção abaixo (28/11/2026). As suposições S1–S8 e as escolhas P1–P3 estão na seção "O plano" de `docs/product/proposal.html`, para o dono revisar antes da construção.
+
+### Plano de construção (para quem constrói)
+
+Origem de cada requisito: **[visto]** em uso pelos concorrentes, **[pedido]** pelo dono, **[suposto]** por mim. Horas são estimativas de construção.
+
+**Arquitetura (decisão do agente, [suposto]):** os insights são calculados em Python, no workflow (`normalizar.py` ou um `insights.py` novo), e gravados em `dados/*.json`; a página só desenha. Assim cada regra tem teste no `--teste` e a página continua sem dependências. `index.html` passa a carregar `css/site.css` e `js/*.js` (sem etapa de build), porque vai crescer bem além das 457 linhas de hoje.
+
+**Fase 1a: fundamentos (16–20 h).** Começa logo, com os dados que já existem.
+| Etapa | O que | Arquivos | Horas | Origem |
+|---|---|---|---|---|
+| 1 | Separar CSS e JS do `index.html`, sem mudar o visual | `index.html`, `css/site.css`, `js/` | 2 | [suposto] |
+| 2 | Cabeçalho com marca, patch (última nota da Riot + versão do catálogo) e data dos dados em todas as telas; busca com retrato | `js/`, `normalizar.py` (campo `patch` em `ultimo.json`) | 3–4 | [visto] |
+| 3 | Variação desde o dia anterior (posição e tier) calculada em Python e mostrada como seta na tier list | `normalizar.py` (`variacao` por linha, comparando com o arquivo do dia anterior), `js/` | 3 | [visto] |
+| 4 | Tier list em grade de retratos por tier (S+ a D), alternável com a tabela; ícones próprios de rota e elo em SVG | `js/`, `css/` | 4–5 | [visto] |
+| 5 | Página do campeão: destaque (retrato grande, tier, selo do último patch, blocos de vitória/escolha/ban com posição e seta), abas de rota e seletor de elo, build em ordem com preço por item e total, notas de patch recolhidas | `js/`, `css/` | 4–5 | [visto] + [pedido] |
+
+**Fase 1b: insights e medição (10–14 h).**
+| Etapa | O que | Arquivos | Horas | Origem |
+|---|---|---|---|---|
+| 6 | Radar calculado em Python: rende mais no alto elo, banido sem precisar, joia escondida, flexível; marca de amostra pequena | `insights.py` → `dados/radar.json`, workflow | 4 | [suposto], lacuna E5/E16 |
+| 7 | Tela Radar | `js/` | 3–4 | [suposto] |
+| 8 | "Leitura rápida" na página do campeão (insights dele + último patch) | `js/` | 2–3 | [suposto] |
+| 9 | Contagem de visitas sem cookies + linha de privacidade no rodapé | `index.html` | 1–2 | [pedido] (D3) |
+
+**Fase 2: tempo (16–24 h).** Começa quando houver pelo menos 10 dias de coleta e um patch depois deles.
+| Etapa | O que | Horas | Origem |
+|---|---|---|---|
+| 10 | Efeito do patch calculado em Python (média 5 dias antes e depois, "sem efeito claro" abaixo da oscilação normal) → `dados/efeito_patch.json` | 5–7 | [suposto], lacuna E5 |
+| 11 | Tela Efeito do patch | 3–4 | [suposto] |
+| 12 | Gráfico diário na página do campeão, com patches marcados | 4–6 | [visto] |
+| 13 | Tela de quem mais sobe e cai | 4–6 | [visto] |
+
+**Total:** 42–58 h (fase 1a 16–20, fase 1b 10–14, fase 2 16–24).
+
+**Verificação e revisões**
+- Cada etapa: `--teste` dos scripts tocados (regra nova = caso novo) e conferência no navegador. As medidas são: largura 375 px e de computador, temas claro e escuro, nenhum nome cortado nas 20 combinações de elo e rota, nenhuma rolagem lateral, console sem erro.
+- Etapas ficam em commit local. **Cada fase fecha com uma rodada de revisão independente sobre todos os commits da fase**, rodadas até ficar limpa, e só então o push (que publica o site).
+- Depois do push de cada fase: o dono confere o site publicado (roteiro de 15 minutos com o que olhar).
+
+**Primeiro uso real:** fim da fase 1a, para o dono. Fim da fase 1b, para chamar jogadores e criadores e começar o teste de H1 (`docs/product/proposal.html` § 9).
+
+**Testes que tocam o mundo real (só com o "vai" do dono):** criar a conta do serviço de contagem de visitas (P1); divulgar o link para criadores e comunidades. Nenhum teste escreve em produção além do próprio push.
+
+**Critérios de aceite**
+- Fase 1a: todas as telas mostram patch e data. A tier list mostra a seta desde ontem a partir do segundo dia de dados e tem a visão em grade. A página do campeão abre com o destaque e as abas de rota/elo, e mostra a build em ordem com preço. Tudo isso passando nas medidas de navegador acima, com revisão limpa.
+- Fase 1b: `dados/radar.json` gerado no workflow, com um teste para cada regra. A tela Radar e a "Leitura rápida" leem esse arquivo. Visitas contadas sem cookies, e o rodapé diz isso.
+- Fase 2: o efeito do patch aparece para o primeiro patch com 5 dias de dados antes e depois. Campeão com mudança menor que a oscilação normal aparece como "sem efeito claro". O gráfico diário marca os patches.
 
 ## Riscos
 

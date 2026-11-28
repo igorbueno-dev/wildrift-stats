@@ -122,7 +122,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--linh
 button.copiar { font: 600 14px var(--f-texto); background: var(--rift); color: var(--papel); border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
 button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro); outline-offset: 2px; }
 #texto-escolhas { width: 100%; min-height: 90px; font: 13px var(--f-num); border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); padding: 8px; }
-#aviso-copia { font-size: 13px; color: var(--suave); }
+.aviso-copia { font-size: 13px; color: var(--suave); }
 @media (max-width: 560px) {
   .grade { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); font-size: 12px; }
   .grade .cel { min-height: 70px; padding: 6px; }
@@ -134,7 +134,7 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
 <div class="pagina">
   <div class="eyebrow">Proposta · Wild Rift Stats</div>
   <h1>Radar do Rift: o site que explica o meta, não só lista</h1>
-  <p class="meta">Atualizada em 28/11/2026, com a seção "O que já funciona nos concorrentes". Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
+  <p class="meta">Atualizada em 28/11/2026, com "O que já funciona nos concorrentes" (§ 2) e o plano de construção (§ 10). Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
 
   <div class="resumo leitura">
     <div><b>Recomendação em uma frase.</b> Em vez de competir como "mais uma tier list em português", que o Wild Legends e o Wild Rift Core já fazem, o produto passa a <b>explicar o meta com números</b>: quanto cada patch mexeu em cada campeão, quem rende mais no alto elo do que no seu, quem é banido sem precisar e quem vence muito sendo pouco escolhido. Sem anúncio.</div>
@@ -143,7 +143,8 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
       <ul>
         <li>as três telas principais (§ 7) e se elas respondem perguntas que você faz quando joga;</li>
         <li>as cinco decisões em aberto (§ 8): só elas dependem do seu julgamento;</li>
-        <li>a hipótese mais fraca (H1) e o teste que a derruba (§ 9).</li>
+        <li>a hipótese mais fraca (H1) e o teste que a derruba (§ 9);</li>
+        <li>as suposições do plano e as três escolhas P1 a P3 (§ 10).</li>
       </ul>
     </div>
   </div>
@@ -401,8 +402,8 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
     </div></div>
 
   <div class="acao">
-    <button class="copiar" id="copiar" type="button">Copiar escolhas</button>
-    <span id="aviso-copia" aria-live="polite"></span>
+    <button class="copiar" type="button">Copiar escolhas</button>
+    <span class="aviso-copia" aria-live="polite"></span>
   </div>
   <textarea id="texto-escolhas" readonly aria-label="Escolhas em texto para colar no chat"></textarea>
 
@@ -431,6 +432,51 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
 
   <h3>Limites desta pesquisa</h3>
   <p class="leitura fonte">O Reddit, o X e o fórum da Mobafire ficaram inacessíveis; as citações vêm de avaliações em lojas de apps, algumas de 2022 e 2023. A existência de builds recomendadas dentro do jogo não foi confirmada. Notas de segmento e da curva de valor são inferência minha.</p>
+
+  <h2><span class="n">10</span>O plano</h2>
+  <p class="leitura">Plano de construção de 28/11/2026. A parte de quem constrói (etapas, arquivos, testes) está no <code>PLANO.md</code> do repositório. Aqui ficam só o que precisa do seu olhar: as suposições e três escolhas.</p>
+  <h3>Suposições para você revisar</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>O que estou supondo</th><th>Se estiver errado</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td>"Insights que os concorrentes não trazem" = efeito do patch medido, diferença entre elos, ban sem precisar e joia escondida. Tendência e "quem sobe e cai" já existem no Wild Rift Core e no WR-META: entram porque o site está bruto, não como diferencial.</td><td>Se você esperava que a tendência fosse o diferencial, a evidência (E3, E4) diz que não é.</td></tr>
+      <tr><td>S2</td><td>"Amostra pequena" = escolha abaixo de 2%. A Tencent não informa o número de partidas; a taxa de escolha é o substituto.</td><td>O aviso aparece de menos ou de mais; o corte muda num lugar só.</td></tr>
+      <tr><td>S3</td><td>"Rende mais no alto elo" = diferença de 3 pontos ou mais entre Pico do Rift e Diamante+, mesma rota, com escolha de 1% ou mais nos dois.</td><td>Lista longa demais ou vazia.</td></tr>
+      <tr><td>S4</td><td>"Banido sem precisar" = ban de 20% ou mais e vitória abaixo de 50% na rota mais jogada.</td><td>Idem.</td></tr>
+      <tr><td>S5</td><td>"Joia escondida" = vitória de 52,5% ou mais com escolha abaixo de 2,5%.</td><td>Idem.</td></tr>
+      <tr><td>S6</td><td>Os níveis 0 a 5 da Tencent viram as letras S+, S, A, B, C e D. O significado exato do nível não é publicado (NOTAS.md).</td><td>Uma letra pode sugerir mais certeza do que o dado tem.</td></tr>
+      <tr><td>S7</td><td>"Patch atual" = a última nota oficial da Riot (hoje 7.3g); o catálogo chinês só diz "7.3". O patch chinês pode chegar alguns dias antes ou depois.</td><td>O selo de patch pode ficar alguns dias à frente ou atrás dos números.</td></tr>
+      <tr><td>S8</td><td>A ordem dos itens no <code>builds.json</code> é a ordem de compra. Ícones de rota e elo são desenhados por nós, não copiados de ninguém.</td><td>A seta de ordem na build mostraria uma ordem errada.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="destaque leitura"><b>Número que mudou:</b> com os fundamentos, a estimativa total passou de 16–24 h para <b>42–58 h</b>: fase 1a (fundamentos) 16–20 h, fase 1b (Radar, leitura rápida, contagem de visitas) 10–14 h e fase 2 (efeito do patch, gráfico diário, quem sobe e cai) 16–24 h. A fase 2 só começa com pelo menos 10 dias de coleta e um patch depois deles.</div>
+  <h3>Quando você usa e o que confere</h3>
+  <ul class="leitura">
+    <li><b>Fim da fase 1a:</b> você usa o site novo; eu passo um roteiro de 15 minutos com o que olhar.</li>
+    <li><b>Fim da fase 1b:</b> é a hora de chamar jogadores e criadores e começar o teste da H1.</li>
+    <li>Cada fase fecha com uma revisão independente limpa antes de ir para o ar. Criar a conta de contagem de visitas e divulgar o link são passos seus, só com o seu "vai".</li>
+  </ul>
+  <h3>Três escolhas</h3>
+  <div class="decisao" data-id="P1"><h3>P1 · Serviço de contagem de visitas (D3)</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="P1" value="GoatCounter" checked><div><b>GoatCounter</b><span class="rec">recomendado</span><div class="custo">1–2 h; grátis para uso pessoal, sem cookies, conta criada por você. Mantém um serviço externo. Por quê: o mais simples que responde "quantos voltam".</div></div></label>
+      <label class="opcao"><input type="radio" name="P1" value="Cloudflare Web Analytics"><div><b>Cloudflare Web Analytics</b><div class="custo">1–2 h; grátis, sem cookies, exige conta na Cloudflare. Mostra menos sobre retorno de visitantes.</div></div></label>
+      <label class="opcao"><input type="radio" name="P1" value="Nenhum por enquanto"><div><b>Nenhum por enquanto</b><div class="custo">0 h. A H1 fica sem teste até escolher um.</div></div></label>
+    </div></div>
+  <div class="decisao" data-id="P2"><h3>P2 · Cortes dos insights (S2 a S5)</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="P2" value="Aceitar os cortes sugeridos" checked><div><b>Aceitar os cortes sugeridos e ajustar depois de ver as listas</b><span class="rec">recomendado</span><div class="custo">0 h agora; cada corte é um número num lugar só. Por quê: é mais fácil julgar com as listas na tela.</div></div></label>
+      <label class="opcao"><input type="radio" name="P2" value="Ajustar antes (diga quais)"><div><b>Ajustar antes de construir</b><div class="custo">Diga no chat quais cortes mudar.</div></div></label>
+    </div></div>
+  <div class="decisao" data-id="P3"><h3>P3 · Como mostrar o tier (S6)</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="P3" value="Letras S+ a D" checked><div><b>Letras S+, S, A, B, C, D</b><span class="rec">recomendado</span><div class="custo">0 h a mais. Por quê: é o que todos os concorrentes e jogadores usam.</div></div></label>
+      <label class="opcao"><input type="radio" name="P3" value="Manter T0 a T5"><div><b>Manter T0 a T5</b><div class="custo">0 h. Mais fiel ao dado, menos familiar.</div></div></label>
+    </div></div>
+  <div class="acao">
+    <button class="copiar" type="button">Copiar escolhas</button>
+    <span class="aviso-copia" aria-live="polite"></span>
+  </div>
 </div>
 
 <script>
@@ -455,7 +501,7 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
   tabela.innerHTML = cab + "<tbody>" + corpo + "</tbody>";
 
   // decisões: texto para colar no chat
-  var area = document.getElementById("texto-escolhas"), aviso = document.getElementById("aviso-copia");
+  var area = document.getElementById("texto-escolhas");
   function texto() {
     return Array.prototype.map.call(document.querySelectorAll(".decisao"), function (d) {
       var marcado = d.querySelector("input:checked");
@@ -465,12 +511,15 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
   function atualizar() { area.value = texto(); }
   document.addEventListener("change", function (e) { if (e.target.matches(".decisao input")) atualizar(); });
   atualizar();
-  document.getElementById("copiar").addEventListener("click", function () {
-    var t = texto();
-    function fallback() { area.focus(); area.select(); aviso.textContent = "Selecionei o texto abaixo: copie com Ctrl+C."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(function () { aviso.textContent = "Copiado. Cole no chat."; }, fallback);
-    } else { fallback(); }
+  Array.prototype.forEach.call(document.querySelectorAll("button.copiar"), function (botao) {
+    var aviso = botao.nextElementSibling;
+    botao.addEventListener("click", function () {
+      var t = texto();
+      function fallback() { area.focus(); area.select(); aviso.textContent = "Selecionei o texto na seção 8: copie com Ctrl+C."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { aviso.textContent = "Copiado. Cole no chat."; }, fallback);
+      } else { fallback(); }
+    });
   });
 })();
 </script>
