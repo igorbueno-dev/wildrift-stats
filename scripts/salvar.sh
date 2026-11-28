@@ -19,6 +19,7 @@ for tentativa in 1 2 3; do
     echo "salvo: $mensagem"
     exit 0
   fi
+  git rebase --abort 2>/dev/null || true  # um rebase com conflito fica pela metade e faria as tentativas seguintes falharem na hora
   echo "::warning::push recusado (tentativa $tentativa), tentando de novo"
   sleep $((tentativa * 10))
 done

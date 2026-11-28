@@ -21,7 +21,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from normalizar import atributos, gravar, ler, ler_builds
+from normalizar import atributos, gravar, ler, ler_builds, pastas_brutas
 
 LEITOR = 1  # versão do leitor de notas: suba ao mudar itens_da_nota/campeoes_da_nota para reler as notas guardadas
 
@@ -65,7 +65,7 @@ def diferencas(antes, depois, data):
 def mudancas_catalogo():
     # shortcut: relê todos os dias a cada execução (~200 KB por dia); se ficar lento, guardar o último catálogo visto.
     eventos, anterior = [], None
-    for pasta in sorted(p for p in (RAIZ / "raw").iterdir() if (p / "itens.json").exists()):
+    for pasta in pastas_brutas():
         try:
             atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
         except (ValueError, KeyError, TypeError) as e:

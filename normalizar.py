@@ -31,6 +31,13 @@ ESCALA = {
 HASTE = re.compile(r"冷却 \+(\d+) 技能急速")  # o campo "cd" vem sempre 0; a aceleração só aparece na descrição
 
 
+def pastas_brutas():
+    """Pastas raw/AAAA-MM-DD com os três arquivos, em ordem; ignora raw/_rejeitado e dias incompletos."""
+    raw = RAIZ / "raw"
+    return sorted(p for p in raw.iterdir()
+                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name) and all((p / f"{n}.json").exists() for n in ("ranking", "campeoes", "itens")))
+
+
 def ler(caminho):
     return json.loads(Path(caminho).read_text(encoding="utf-8"))
 
@@ -47,7 +54,15 @@ def ler_builds(caminho=None):
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"  [aviso] builds.json ilegível, builds ignoradas: {e}")
         return []
-    ok = [b for b in bruto if isinstance(b, dict) and b.get("campeao") and b.get("rota") and isinstance(b.get("itens"), list)]
+    if not isinstance(bruto, list):
+        print("  [aviso] builds.json: 'builds' não é uma lista, builds ignoradas")
+        return []
+
+    def valida(b):
+        return (isinstance(b, dict) and all(isinstance(b.get(k), str) and b.get(k) for k in ("campeao", "rota"))
+                and isinstance(b.get("revisado", ""), str) and isinstance(b.get("nota", ""), str)
+                and isinstance(b.get("itens"), list) and all(isinstance(i, str) for i in b["itens"]))
+    ok = [b for b in bruto if valida(b)]
     if len(ok) < len(bruto):
         print(f"  [aviso] builds.json: {len(bruto) - len(ok)} entradas sem campeao, rota ou itens foram ignoradas")
     return ok
@@ -201,6 +216,12 @@ def teste():
         assert ler_builds(quebrado) == []
         quebrado.write_text('{"builds": [{"campeao": "Garen", "rota": "topo", "itens": []}, {"campeao": "X"}]}', encoding="utf-8")
         assert [b["campeao"] for b in ler_builds(quebrado)] == ["Garen"]
+        quebrado.write_text('{"builds": [{"campeao": ["Garen"], "rota": "topo", "itens": []},'
+                            ' {"campeao": "Garen", "rota": "topo", "itens": [["x"]]},'
+                            ' {"campeao": "Garen", "rota": "topo", "itens": [], "revisado": 20261128}]}', encoding="utf-8")
+        assert ler_builds(quebrado) == []
+        quebrado.write_text('{"builds": null}', encoding="utf-8")
+        assert ler_builds(quebrado) == []
         try:
             gravar(Path(tmp) / "x.json", {"win": float("nan")})
             raise AssertionError("NaN deveria ser recusado")
@@ -215,5 +236,5 @@ if __name__ == "__main__":
     if "--teste" in sys.argv:
         sys.exit(teste())
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pasta = Path(args[0]) if args else max((RAIZ / "raw").iterdir())
+    pasta = Path(args[0]) if args else pastas_brutas()[-1]
     sys.exit(main(pasta.resolve()))

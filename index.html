@@ -182,7 +182,7 @@ let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
 const ABAS = ["campeoes", "itens", "patch"];
 // "Kai'Sa" -> "kaisa"; campeão ainda sem nome em inglês (nome em chinês) usa o id, senão dois deles dividiriam o mesmo endereço
 const slug = (id) => (dia.campeoes[id]?.nome ?? "").toLowerCase().replace(/[^a-z]/g, "") || id;
-const linkCamp = (id, conteudo) => dia.campeoes[id] ? `<a href="#campeao/${slug(id)}">${conteudo}</a>` : conteudo;
+const linkCamp = (id, conteudo) => dia.campeoes[id] ? `<a href="#campeao/${esc(slug(id))}">${conteudo}</a>` : conteudo;
 let vigia = { mudancas: [], notas: [], alertas: {} };
 const ROTULO = { ...ATRIB, preco: "Preço", componentes: "Receita", nome_cn: "Nome (CN)" };
 const dataBR = (d) => d ? d.split("-").reverse().join("/") : "?";
@@ -246,7 +246,7 @@ function desenharTabela() {
     const marca = !b ? "" : vigia.alertas[chave] ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
     html.push(`<div class="linha">
       <span class="pos">${l.posicao}</span>
-      <a class="camp" href="#campeao/${slug(l.id)}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
+      <a class="camp" href="#campeao/${esc(slug(l.id))}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
       <span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
     </div>`);

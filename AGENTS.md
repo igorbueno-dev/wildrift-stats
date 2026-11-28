@@ -14,7 +14,7 @@ Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py
 
 ## 1.2 Testes e entrega
 
-- **Cada script tem `--teste` (autoverificação com `assert`).** Toda lógica nova ou bug corrigido ganha um caso ali, que falha antes da correção. O workflow roda os três `--teste` antes de coletar.
+- **Cada script tem `--teste` (autoverificação com `assert`).** Lógica nova ou bug corrigido ganha um caso ali, que falha antes da correção. O workflow roda os três `--teste` após salvar o bruto.
 - **Leia o código de saída no log, não a notificação.**
 - **Todo push no `main` publica no ar** (Pages). Por isso vale a linha "publicar" do § 1.5.
 - O vigia nunca derruba a coleta: falha de rede vira aviso e mantém o que já tinha.

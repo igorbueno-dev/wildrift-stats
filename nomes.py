@@ -18,6 +18,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from normalizar import pastas_brutas
+
 RAIZ = Path(__file__).resolve().parent
 DDRAGON = "https://ddragon.leagueoflegends.com"
 
@@ -190,5 +192,5 @@ if __name__ == "__main__":
     if "--teste" in sys.argv:
         sys.exit(teste())
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pasta = Path(args[0]) if args else max((RAIZ / "raw").iterdir())
+    pasta = Path(args[0]) if args else pastas_brutas()[-1]
     sys.exit(main(pasta.resolve()))

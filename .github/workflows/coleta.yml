@@ -4,7 +4,7 @@ on:
   schedule:
     # minuto fora da hora cheia: o GitHub atrasa e às vezes descarta agendamentos na hora cheia
     - cron: "17 3 * * *" # depois da atualização da Tencent (~02h UTC)
-    - cron: "17 9 * * *" # reserva: só completa o dia se a primeira não rodou (raw/ nunca é reescrito)
+    - cron: "17 9 * * *" # reserva: pega o dia se a Tencent atualizou tarde ou a primeira falhou (raw/ nunca é reescrito)
   workflow_dispatch: # botão "Run workflow" para rodar na mão
 
 permissions:
@@ -39,18 +39,22 @@ jobs:
       - name: normalizar
         if: steps.coleta.outcome == 'success'
         run: python normalizar.py
-      - name: vigia de patch (nunca derruba a coleta)
-        if: steps.coleta.outcome == 'success'
-        continue-on-error: true
-        run: python vigia.py
-      - name: orçamento de palavras do AGENTS.md (só aviso)
-        if: steps.coleta.outcome == 'success'
-        run: python scripts/check_budgets.py --root . || echo "::warning::AGENTS.md acima do orçamento de budgets.json"
       - name: salvar os dados processados
         if: steps.coleta.outcome == 'success'
         run: bash scripts/salvar.sh "dados $(date -u +%F)" dados
+      - name: vigia de patch (nunca derruba a coleta; roda depois de salvar os dados)
+        if: steps.coleta.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python vigia.py
+      - name: salvar o vigia
+        if: steps.coleta.outcome == 'success'
+        run: bash scripts/salvar.sh "vigia $(date -u +%F)" dados/vigia.json
+      - name: orçamento de palavras do AGENTS.md (só aviso)
+        if: steps.coleta.outcome == 'success'
+        run: python scripts/check_budgets.py --root . || echo "::warning::AGENTS.md acima do orçamento de budgets.json"
       - name: marcar a execução como falha quando a coleta falhou (o GitHub manda e-mail)
         if: steps.coleta.outcome != 'success'
         run: |
-          echo "::error::a coleta falhou; os bytes brutos do dia foram salvos em raw/ para reprocessar"
+          echo "::error::a coleta falhou; a resposta recusada está em raw/_rejeitado/ e a próxima execução tenta de novo"
           exit 1
