@@ -36,13 +36,16 @@ SECAO_ITENS = re.compile(r"\b(ite(ms?|ns)|boots|botas)\b", re.I)
 # ---------- catálogo ----------
 
 def resumo_item(x):
-    return {"preco": int(x["price"]), "atributos": atributos(x), "componentes": sorted(x["from"]), "nome_cn": x["name"]}
+    componentes = x.get("from") or []
+    return {"preco": int(x["price"]), "atributos": atributos(x),
+            "componentes": sorted(str(c) for c in componentes) if isinstance(componentes, list) else [], "nome_cn": x["name"]}
 
 
 def diferencas(antes, depois, data):
     """Compara dois catálogos ({id: resumo}) e devolve a lista de mudanças daquele dia."""
     eventos = []
-    for i in sorted(set(antes) | set(depois), key=int):
+    # ordem numérica quando o id é número; um id estranho vai para o fim em vez de derrubar o vigia
+    for i in sorted(set(antes) | set(depois), key=lambda i: (not str(i).isdigit(), int(i) if str(i).isdigit() else 0, str(i))):
         if i not in antes:
             eventos.append({"data": data, "id": i, "tipo": "novo"})
         elif i not in depois:
@@ -67,7 +70,12 @@ def mudancas_catalogo(raw=None):
     eventos, anterior = [], None
     for pasta in pastas_brutas(raw):
         try:
-            atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
+            atual = {}
+            for x in ler(pasta / "itens.json")["equipList"]:
+                try:  # item com campo estranho fica de fora da comparação, como no normalizar.py
+                    atual[str(x["equipId"])] = resumo_item(x)
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    pass
         except (ValueError, KeyError, TypeError) as e:
             # um dia com formato novo fica guardado em raw/; pular aqui evita que ele derrube o vigia para sempre
             print(f"::warning::catálogo de {pasta.name} ilegível, dia pulado: {e}")
@@ -308,6 +316,8 @@ def teste():
         {"data": "2026-12-01", "id": "12", "tipo": "novo"},
     ], ev
     assert diferencas(a, a, "x") == []
+    assert [e["id"] for e in diferencas({"10": a["10"]}, {"10": a["10"], "": a["10"], "2104a": a["10"]}, "x")] == ["", "2104a"]
+    assert resumo_item(dict(item, **{"from": None}))["componentes"] == []
 
     assert normalizar_nome("Luden&#x27;s Echo") == "luden's echo"
     assert normalizar_nome("Luden’s Echo") == "luden's echo"

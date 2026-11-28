@@ -98,23 +98,46 @@ def pct(fracao):
     return round(float(fracao) * 100, 2)
 
 
+def linhas_validas(bruto):
+    """(elo, rota, linha) que podem ser publicadas: mesma data do Diamante+ e sem erro (coletar.problema_linha).
+
+    Fora do Diamante+, a coleta aceita elos ausentes, linhas velhas ou ruins (reinício de temporada) só com aviso;
+    aqui elas são descartadas para nunca publicar número errado nem derrubar a normalização.
+    """
+    from coletar import ELO_BASE, problema_linha
+    blocos = {e: (bruto["data"].get(e) if isinstance(bruto["data"].get(e), dict) else {}) for e in ELOS}
+    base = {str(x["dtstatdate"]) for r in ROTAS for x in (blocos[ELO_BASE].get(r) or []) if isinstance(x, dict) and "dtstatdate" in x}
+    data = max(base)
+    descartadas = 0
+    for elo in ELOS:
+        for rota in ROTAS:
+            lista = blocos[elo].get(rota)
+            for x in lista if isinstance(lista, list) else []:
+                p = problema_linha(x)
+                if (p and p[0] == "erro") or str(x.get("dtstatdate")) != data:
+                    descartadas += 1
+                    continue
+                yield elo, rota, x
+    if descartadas:
+        print(f"  [aviso] {descartadas} linhas do ranking descartadas (data diferente do Diamante+ ou valor inválido)")
+
+
 def ranking(bruto, herois, nomes, nomes_pt=None):
     """Devolve (data ISO, {id: campeão}, [linhas], [ids sem nome em inglês])."""
     linhas, datas = [], set()
-    for elo, rotulo_elo in ELOS.items():
-        for rota, rotulo_rota in ROTAS.items():
-            for x in (bruto["data"].get(elo) or {}).get(rota) or []:  # elo ou rota ausente no reinício de temporada
-                datas.add(str(x["dtstatdate"]))
-                linhas.append({
-                    "elo": rotulo_elo,
-                    "rota": rotulo_rota,
-                    "id": str(x["hero_id"]),
-                    "win": pct(x["win_rate"]),
-                    "pick": pct(x["appear_rate"]),
-                    "ban": pct(x["forbid_rate"]),
-                    "tier": inteiro(x["strength_level"]),
-                    "posicao": inteiro(x["strength"]),
-                })
+    for elo, rota, x in linhas_validas(bruto):
+        rotulo_elo, rotulo_rota = ELOS[elo], ROTAS[rota]
+        datas.add(str(x["dtstatdate"]))
+        linhas.append({
+            "elo": rotulo_elo,
+            "rota": rotulo_rota,
+            "id": str(x["hero_id"]),
+            "win": pct(x["win_rate"]),
+            "pick": pct(x["appear_rate"]),
+            "ban": pct(x["forbid_rate"]),
+            "tier": inteiro(x["strength_level"]),
+            "posicao": inteiro(x["strength"]),
+        })
     d = max(datas)
     usados = sorted({l["id"] for l in linhas})
     campeoes = {}
@@ -135,21 +158,27 @@ def atributos(item):
 
 
 def catalogo(equips, nomes, nomes_pt=None):
-    itens = []
+    itens, ruins = [], 0
     for x in equips:
-        nome = nomes.get(x["equipId"], x["name"])
-        itens.append({
-            "id": x["equipId"],
-            "nome": nome,
-            "nome_pt": (nomes_pt or {}).get(x["equipId"], nome),
-            "nome_cn": x["name"],
-            "tipo": x["type"],
-            "preco": int(x["price"]),
-            "componentes": x["from"],
-            "icone": x["iconPath"],
-            "atributos": atributos(x),
-        })
-    return itens, [x["equipId"] for x in equips if x["equipId"] not in nomes]
+        try:  # um item com campo estranho é descartado com aviso, em vez de travar a publicação do dia
+            nome = nomes.get(x["equipId"], x["name"])
+            componentes = x.get("from") or []
+            itens.append({
+                "id": str(x["equipId"]),
+                "nome": nome,
+                "nome_pt": (nomes_pt or {}).get(x["equipId"], nome),
+                "nome_cn": x["name"],
+                "tipo": x["type"],
+                "preco": int(x["price"]),
+                "componentes": [str(c) for c in componentes] if isinstance(componentes, list) else [],
+                "icone": x["iconPath"],
+                "atributos": atributos(x),
+            })
+        except (KeyError, TypeError, ValueError, AttributeError):
+            ruins += 1
+    if ruins:
+        print(f"  [aviso] {ruins} itens do catálogo com campo inválido foram descartados")
+    return itens, [x["id"] for x in itens if x["id"] not in nomes]
 
 
 def validar_builds(builds, nomes_campeoes, itens):
@@ -254,6 +283,18 @@ def teste():
         except ValueError:
             pass
     assert inteiro("3") == 3 and inteiro("") is None and inteiro(None) is None
+    # elos altos com linha velha, linha inválida e bloco em formato estranho: descartados, Diamante+ intacto
+    base = {"hero_id": "1", "win_rate": "0.5", "appear_rate": "0.1", "forbid_rate": "0", "strength_level": "1",
+            "strength": "2", "dtstatdate": "20261127"}
+    bruto2 = {"data": {"1": {r: [base] for r in ROTAS}, "2": [], "3": {"1": None},
+                       "4": {"1": [dict(base, dtstatdate="20261001"), dict(base, win_rate=""), dict(base, hero_id="2")]}}}
+    data2, _, linhas2, _ = ranking(bruto2, {}, {})
+    assert data2 == "2026-11-27" and len(linhas2) == 6, linhas2
+    assert [l["id"] for l in linhas2 if l["elo"] == "pico"] == ["2"]
+    # catálogo: item com preço vazio é descartado; "from" nulo vira lista vazia
+    cat, _ = catalogo([{"equipId": "1", "name": "a", "type": "Attack", "price": "", "from": [], "iconPath": "i"},
+                       {"equipId": "2", "name": "b", "type": "Attack", "price": "300", "from": None, "iconPath": "j"}], {})
+    assert [(x["id"], x["componentes"]) for x in cat] == [("2", [])], cat
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:

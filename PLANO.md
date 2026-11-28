@@ -136,7 +136,7 @@ Achados de gravidade baixa, registrados com o motivo de esperar e o que os traz 
 | 004 | Endereço ou formato novo do catálogo deixa a coleta vermelha todo dia até mudar o código | É barulhento (e-mail todo dia); a correção natural é ajustar o código | a primeira vez que acontecer |
 | 004 | Posição vazia aparece como "null" na tabela | Entra na fase 1a, que reescreve a página | merge da fase 1a |
 | 005 | Resposta parcial dos elos 2–4 (Diamante+ completo) às 03h17 vira o registro permanente do dia | Exige uma falha parcial da Tencent justo no horário da coleta | a primeira vez que um dia guardado tiver elos altos vazios e o dia seguinte não |
-| 005 | (revisor discorda da gravidade da linha de catálogo acima: para ele é sério, porque congela a tier list) | Mantido baixo: a falha é visível todo dia e exige mudar o endereço no código de qualquer jeito | idem |
+| 005 | (revisor discorda da gravidade da linha de catálogo acima: para ele é sério, porque congela a tier list) | Mantido baixo: a falha é visível todo dia e exige mudar o endereço no código de qualquer jeito | a primeira vez que o catálogo mudar de endereço ou formato |
 
 ## Riscos
 

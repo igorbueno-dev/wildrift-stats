@@ -45,13 +45,13 @@ jobs:
       - name: salvar os dados processados
         if: steps.coleta.outcome == 'success'
         run: bash scripts/salvar.sh "dados $(date -u +%F)" dados
-      - name: vigia de patch (nunca derruba a coleta; roda depois de salvar os dados)
-        if: steps.coleta.outcome == 'success'
+      - name: vigia de patch (nunca derruba a coleta; roda mesmo se a coleta falhou, para as notas continuarem chegando)
+        if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 5
         run: python vigia.py
       - name: salvar o vigia
-        if: steps.coleta.outcome == 'success'
+        if: ${{ !cancelled() }}
         run: bash scripts/salvar.sh "vigia $(date -u +%F)" dados/vigia.json
       - name: orçamento de palavras do AGENTS.md (só aviso)
         if: steps.coleta.outcome == 'success'

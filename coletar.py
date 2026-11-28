@@ -72,7 +72,8 @@ def problema_linha(x):
 
 def data_dos_dados(j):
     """Data mais recente (AAAA-MM-DD) das linhas do ranking já decodificado."""
-    datas = {str(x["dtstatdate"]) for elo in ELOS for r in ROTAS for x in ((j["data"].get(elo) or {}).get(r) or [])}
+    # a data do dia é a do Diamante+; elos altos podem trazer linhas velhas no reinício de temporada (descartadas)
+    datas = {str(x["dtstatdate"]) for r in ROTAS for x in (j["data"][ELO_BASE].get(r) or [])}
     return dt.datetime.strptime(max(datas), "%Y%m%d").date().isoformat()
 
 
@@ -89,25 +90,25 @@ def _validar(nome, dados, hoje):
             # (reinício de temporada) e só geram aviso
             falta = erros if elo == ELO_BASE else avisos
             if not isinstance(d.get(elo), dict):
-                if d.get(elo) is not None or elo == ELO_BASE:
-                    falta.append(f"elo {elo} ausente ou em formato inesperado")
-                else:
-                    avisos.append(f"elo {elo} ausente")
+                falta.append(f"elo {elo} ausente ou em formato inesperado")
                 continue
             for rota in ROTAS:
                 lista = d[elo].get(rota)
                 if lista is None:
                     lista = []
                 if not isinstance(lista, list):
-                    erros.append(f"elo {elo} rota {rota} em formato inesperado")
+                    falta.append(f"elo {elo} rota {rota} em formato inesperado")
                     continue
                 if not lista:
                     falta.append(f"elo {elo} rota {rota} vazio" + (": resposta incompleta" if elo == ELO_BASE else ""))
                 for x in lista:
                     problema = problema_linha(x)
                     if problema:
-                        (erros if problema[0] == "erro" else avisos).append(f"elo {elo} rota {rota}: {problema[1]}")
-                    if isinstance(x, dict) and "dtstatdate" in x:
+                        # fora do Diamante+ uma linha ruim é descartada pelo normalizar.py, não recusa o dia
+                        grave = problema[0] == "erro" and elo == ELO_BASE
+                        (erros if grave else avisos).append(f"elo {elo} rota {rota}: {problema[1]}"
+                                                            + ("" if grave or problema[0] == "aviso" else " (linha descartada)"))
+                    if elo == ELO_BASE and isinstance(x, dict) and "dtstatdate" in x:
                         datas.add(str(x["dtstatdate"]))
                     linhas += 1
         if len(datas) > 1:
@@ -229,7 +230,7 @@ def teste():
     bom = {"result": 0, "data": {e: {r: [linha] for r in ROTAS} for e in ELOS}}
     assert validar("ranking", json.dumps(bom), hoje) == ([], [])  # sem elo 0: não é exigido
 
-    def com(alteracao, elo="2", rota="3"):
+    def com(alteracao, elo="1", rota="3"):
         j = json.loads(json.dumps(bom))
         j["data"][elo][rota] = [dict(linha, **alteracao)] if isinstance(alteracao, dict) else alteracao
         return validar("ranking", json.dumps(j), hoje)
@@ -249,12 +250,17 @@ def teste():
     del reinicio["data"]["2"]
     erros, avisos = validar("ranking", json.dumps(reinicio), hoje)
     assert not erros and len(avisos) == 11, (erros, avisos)
+    alto = json.loads(json.dumps(bom))  # reinício: linha velha e linha ruim no Pico, elo Desafiante em formato estranho
+    alto["data"]["4"]["1"] = [dict(linha, dtstatdate="20261001"), dict(linha, win_rate="")]
+    alto["data"]["3"] = []
+    erros, avisos = validar("ranking", json.dumps(alto), hoje)
+    assert not erros and any("descartada" in a for a in avisos), (erros, avisos)
     incompleto = json.loads(json.dumps(bom))
     incompleto["data"]["1"]["5"] = []  # rota do Diamante+ vazia: recusa
     assert any("resposta incompleta" in e for e in validar("ranking", json.dumps(incompleto), hoje)[0])
     erros, avisos = com({"strength_level": "9"})  # tier estranho numa linha: aviso, não bloqueia
     assert not erros and any("tier/posição" in a for a in avisos)
-    erros, avisos = com([])  # rota vazia: aviso
+    erros, avisos = com([], elo="2")  # rota vazia fora do Diamante+: aviso
     assert not erros and any("vazio" in a for a in avisos)
     for resposta in ["não é json", "null", "[]", json.dumps({"result": -1})]:
         assert validar("ranking", resposta, hoje)[0], resposta  # nunca levanta exceção
