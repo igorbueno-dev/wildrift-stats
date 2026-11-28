@@ -169,7 +169,9 @@ def coletar(agora=None):
         # se o dia mais recente dessa resposta já está guardado completo, uma resposta estranha na reserva não é falha
         try:
             ja = RAIZ / data_dos_dados(json.loads(ranking))
-            if all((ja / f"{n}.json").exists() for n in URLS):
+            recente = (hoje - dt.date.fromisoformat(ja.name)).days <= MAX_ATRASO_DIAS
+            # só se o dia guardado é recente: senão "dados velhos" (Tencent congelada) ficaria verde e sem e-mail
+            if recente and all((ja / f"{n}.json").exists() for n in URLS):
                 print(f"::warning::resposta estranha, mas os dados de {ja.name} já estão guardados; nada a fazer")
                 return 0
         except Exception:
@@ -294,6 +296,9 @@ def teste():
             respostas["ranking"] = json.dumps(estranha).encode()
             assert coletar(dt.datetime(2026, 11, 28, 9, 17, tzinfo=dt.timezone.utc)) == 0
             assert not (RAIZ / "_rejeitado").exists()
+            # Tencent congelada: mesmo dia guardado, mas 4 dias depois tem que falhar (e mandar e-mail)
+            respostas["ranking"] = json.dumps(bom).encode()
+            assert coletar(dt.datetime(2026, 12, 1, 3, 17, tzinfo=dt.timezone.utc)) == 1
             # resposta ruim: vai para _rejeitado com os catálogos do momento e não toca na pasta do dia
             respostas["ranking"] = b'{"result": -1}'
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 1
