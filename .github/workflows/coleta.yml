@@ -39,9 +39,14 @@ jobs:
           python coletar.py --teste
           python normalizar.py --teste
           python vigia.py --teste
+          python insights.py --teste
       - name: normalizar
         if: steps.coleta.outcome == 'success'
         run: python normalizar.py
+      - name: radar (falha aqui não impede salvar os dados normalizados)
+        if: steps.coleta.outcome == 'success'
+        continue-on-error: true
+        run: python insights.py
       - name: salvar os dados processados
         if: steps.coleta.outcome == 'success'
         run: bash scripts/salvar.sh "dados $(date -u +%F)" dados

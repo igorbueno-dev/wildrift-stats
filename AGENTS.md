@@ -10,11 +10,11 @@ Duas seções. **A seção 1 é como construímos** (mecânica reaproveitável).
 
 ## 1.1 Stack
 
-Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`) · página estática sem dependências (`index.html`, `css/`, `js/`) · GitHub Actions (coleta 03h17 UTC, reservas 09h17/15h17/21h17) · GitHub Pages servindo o `main`. Sem banco, login ou servidor.
+Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`, `insights.py`) · página estática sem dependências (`index.html`, `css/`, `js/`) · GitHub Actions (coleta 03h17 UTC, reservas 09h17/15h17/21h17) · GitHub Pages servindo o `main`. Sem banco, login ou servidor.
 
 ## 1.2 Testes e entrega
 
-- **Cada script tem `--teste` (autoverificação com `assert`).** Lógica nova ou bug corrigido ganha um caso ali, que falha antes da correção. O workflow roda os três `--teste` após salvar o bruto.
+- **Cada script tem `--teste` (autoverificação com `assert`).** Lógica nova ou bug corrigido ganha um caso ali, que falha antes da correção. O workflow roda os `--teste` após salvar o bruto.
 - **Leia o código de saída no log, não a notificação.**
 - **Todo push no `main` publica no ar** (Pages). Por isso vale a linha "publicar" do § 1.5.
 - O vigia nunca derruba a coleta: falha de rede vira aviso e mantém o que já tinha.
@@ -46,7 +46,7 @@ Pacotes instalados (Claude Code, `.claude/settings.json`): product, ai-shipping,
 | Quando você está… | A regra fácil de esquecer | Abrir |
 |---|---|---|
 | começando uma sessão ou planejando | `git pull --rebase`; o status está no plano; o porquê do produto, na proposta | `PLANO.md` · `docs/product/proposal.html` |
-| mexendo em `coletar.py`, `normalizar.py`, `vigia.py` ou `nomes.py` | Rode o `--teste` de cada um que tocou; caso novo no `teste()`; o formato dos dados não muda sem atualizar `NOTAS.md` | `NOTAS.md` (campos e escalas) |
+| mexendo num script `.py` | Rode o `--teste` de cada um que tocou; caso novo no `teste()`; o formato dos dados não muda sem atualizar `NOTAS.md` | `NOTAS.md` (campos e escalas) |
 | interpretando um campo da Tencent ou das notas da Riot | Campo marcado "desconhecido" não aparece na página | `NOTAS.md` |
 | patch novo, campeão ou item novo, nome errado | Rode `python nomes.py`; correções vão em `nomes_manual.json` com a fonte na lista `_notas` | `NOTAS.md` § Nomes |
 | editando `builds.json` | Nomes de item em inglês; atualize `revisado` (AAAA-MM-DD); `normalizar.py` avisa nome errado | `builds.json` (`_notas`) |

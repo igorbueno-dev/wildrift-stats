@@ -61,6 +61,18 @@ Os atributos vêm em escala interna. Conferido contra a descrição de todos os 
 
 `itens.json`: `{"data": "AAAA-MM-DD", "itens": [{"id", "nome", "nome_cn", "tipo", "preco", "componentes": [ids], "icone", "atributos": {...}}]}`. `data` é o dia do catálogo; se ele ficou congelado (formato novo), é anterior à data do ranking. `tipo` e `icone` ficam `""` quando a Tencent manda algo que não é texto.
 
+`radar.json` (gerado por `insights.py` a partir de `ultimo.json`, logo depois do `normalizar.py`):
+```json
+{"data": "2026-11-27", "cortes": {"amostra_pequena_pick": 2.0, "alto_elo_dif": 3.0, ...},
+ "alto_elo": [{"id", "elo": "pico", "rota", "dif", "win_diamante", "win_pico", "pick_diamante", "pick_pico", "amostra_pequena"}],
+ "banido":   [{"id", "elo", "rota", "ban", "win", "pick", "amostra_pequena"}],
+ "joia":     [{"id", "elo", "rota", "win", "pick", "amostra_pequena"}],
+ "flexivel": [{"id", "elo", "rota", "rotas": [{"rota", "win", "pick"}], "amostra_pequena": false}]}
+```
+- Cortes (constantes no topo de `insights.py`, proposta § 10 S2–S5): **amostra pequena** = escolha < 2%. **Rende mais no alto elo** = vitória no Pico do Rift − Diamante+ ≥ 3 pontos, mesma rota, escolha ≥ 1% nos dois (amostra pequena se um dos dois < 2%). **Banido sem precisar** = ban ≥ 20% e vitória < 50% na rota mais escolhida (o ban da Tencent é do campeão, igual em todas as rotas). **Joia escondida** = vitória ≥ 52,5% e escolha < 2,5%. **Flexível** (suposição nossa, sem fonte) = escolha ≥ 3% e vitória ≥ 50% em pelo menos duas rotas do mesmo elo.
+- `alto_elo` só compara Pico do Rift com Diamante+; as outras três listas são calculadas em cada elo. `rota` do flexível = a mais escolhida das rotas da lista.
+- A página só usa o radar quando `data` é igual à de `ultimo.json`: se o `insights.py` falhar (o passo tem `continue-on-error`), fica o radar do dia anterior e a página diz que o de hoje não está disponível.
+
 ## Nomes em inglês (Fase 1)
 
 `python nomes.py` gera `nomes_campeoes.json` e `nomes_itens.json` (`{id: nome}`). Rodar a cada patch.
