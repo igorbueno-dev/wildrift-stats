@@ -120,6 +120,62 @@ def itens_da_nota(pagina, nome_para_id):
     return achados
 
 
+def chave_campeao(nome):
+    """'KAI'SA', 'Kai'Sa', 'NUNU & WILLUMP' -> 'kaisa', 'nunuwillump'."""
+    return re.sub(r"[^a-z]", "", nome.lower())
+
+
+def campeoes_da_nota(pagina):
+    """{chave do campeão: {"resumo": [linhas], "mudancas": [{"titulo", "linhas"}]}} dos blocos de campeão."""
+    corpo = pagina.split("__NEXT_DATA__")[0]
+    achados = {}
+    partes = re.split(r'(?=<div data-testid="character-changes-(?!summary)[^"]+")', corpo)
+    for parte in partes[1:]:
+        nome = re.match(r'<div data-testid="character-changes-([^"]+)"', parte).group(1)
+        # termina no próximo bloco que não é de campeão (rodapé, outra seção)
+        parte = re.split(r'data-testid="(?:bladeheader|blade-content)"', parte)[0]
+        parte = re.sub(r'<p[^>]*data-testid="character-name"[^>]*>.*?</p>', "", parte, flags=re.S)
+        trechos = re.split(r'data-testid="character-change-\d+"', parte)
+        mudancas = []
+        for t in trechos[1:]:
+            m = re.search(r'<(\w+)[^>]*data-testid="character-ability-title"[^>]*>(.*?)</\1>', t, re.S)
+            titulo = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip() if m else ""
+            mudancas.append({"titulo": titulo, "linhas": texto(t.replace(m.group(0), "") if m else t)})
+        achados[chave_campeao(html.unescape(nome))] = {"resumo": texto(trechos[0]), "mudancas": mudancas}
+    return achados
+
+
+MENOR_MELHOR = re.compile(r"cooldown|cost|mana|energy|cast time|windup|delay", re.I)
+
+
+def classificar(campeao_en):
+    """'buff', 'nerf' ou 'ajuste' pelos números das linhas 'A → B' (texto em inglês).
+
+    Compara a média dos números antes e depois; em recarga, custo e afins, subir é nerf.
+    Sem números, tenta palavras do resumo. Na dúvida, 'ajuste'.
+    """
+    sinais = []
+    for m in campeao_en["mudancas"]:
+        for linha in m["linhas"]:
+            if "→" not in linha:
+                continue
+            rotulo, _, valores = linha.lstrip("• ").partition(":")
+            antes, _, depois = (valores or rotulo).partition("→")
+            na = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", antes)]
+            nd = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", depois)]
+            if not na or not nd:
+                continue
+            delta = sum(nd) / len(nd) - sum(na) / len(na)
+            if delta:
+                sinais.append((delta > 0) != bool(MENOR_MELHOR.search(rotulo)))
+    if sinais:
+        return "buff" if all(sinais) else "nerf" if not any(sinais) else "ajuste"
+    resumo = " ".join(campeao_en["resumo"]).lower()
+    buff = re.search(r"\b(buff|boost|increas|stronger|improv)", resumo)
+    nerf = re.search(r"\b(nerf|tone|toning|reduc|too strong|overperform|weaken|pull(ing)? back)", resumo)
+    return "buff" if buff and not nerf else "nerf" if nerf and not buff else "ajuste"
+
+
 def patch_do_slug(slug):
     """'wild-rift-patch-notes-5-2a' -> '5.2a'; 'wild-rift-patch-notes-52' -> '5.2'."""
     resto = slug.removeprefix("wild-rift-patch-notes-").strip("-")
@@ -127,7 +183,7 @@ def patch_do_slug(slug):
     return f"{m.group(1)}.{m.group(2)}{m.group(3)}" if m else resto
 
 
-def ler_nota(slug, en_por_nome, pt_por_nome):
+def ler_nota(slug, en_por_nome, pt_por_nome, campeao_por_chave):
     url_en = f"{SITE}/en-us/news/game-updates/{slug}/"
     pagina_en = baixar(url_en)
     titulo = re.search(r'"name":"Wild Rift Patch Notes ([0-9][0-9.]*[a-zA-Z]?)', pagina_en)
@@ -138,16 +194,30 @@ def ler_nota(slug, en_por_nome, pt_por_nome):
         pagina_pt = ""
     en = itens_da_nota(pagina_en, en_por_nome)
     pt = itens_da_nota(pagina_pt, pt_por_nome) if pagina_pt else {}
+    camp_en = campeoes_da_nota(pagina_en)
+    camp_pt = campeoes_da_nota(pagina_pt) if pagina_pt else {}
+    campeoes = {}
+    for chave, c in camp_en.items():
+        if chave not in campeao_por_chave:
+            print(f"  [aviso] {slug}: campeão não reconhecido '{chave}'")
+            continue
+        texto_pt = camp_pt.get(chave)
+        campeoes[campeao_por_chave[chave]] = {
+            "tipo": classificar(c),
+            **(texto_pt or c),
+            "idioma": "pt" if texto_pt else "en",
+        }
     return {
         "slug": slug,
         "patch": titulo.group(1).lower() if titulo else patch_do_slug(slug),
         "data": data.group(1) if data else None,
         "url": f"{SITE}/pt-br/news/game-updates/{slug}/" if pagina_pt else url_en,
         "itens": {i: {"linhas": pt.get(i) or linhas, "idioma": "pt" if pt.get(i) else "en"} for i, linhas in en.items()},
+        "campeoes": campeoes,
     }
 
 
-def notas_atualizadas(cache, en_por_nome, pt_por_nome):
+def notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave):
     """Baixa só as notas novas. Falha de rede vira aviso: o vigia nunca derruba a coleta."""
     notas = {n["slug"]: n for n in cache}
     try:
@@ -156,11 +226,11 @@ def notas_atualizadas(cache, en_por_nome, pt_por_nome):
         print(f"  [aviso] lista de notas indisponível: {e}")
         return cache
     for slug in slugs:
-        if slug in notas:
+        if "campeoes" in notas.get(slug, {}):  # notas antigas do cache, sem campeões, são lidas de novo
             continue
         try:
-            notas[slug] = ler_nota(slug, en_por_nome, pt_por_nome)
-            print(f"  nota {notas[slug]['patch']}: {len(notas[slug]['itens'])} itens")
+            notas[slug] = ler_nota(slug, en_por_nome, pt_por_nome, campeao_por_chave)
+            print(f"  nota {notas[slug]['patch']}: {len(notas[slug]['itens'])} itens, {len(notas[slug]['campeoes'])} campeões")
         except OSError as e:
             print(f"  [aviso] nota {slug} indisponível: {e}")
     return sorted(notas.values(), key=lambda n: n["data"] or "", reverse=True)
@@ -190,8 +260,10 @@ def main():
     arquivo = RAIZ / "dados" / "vigia.json"
     cache = ler(arquivo)["notas"] if arquivo.exists() else []
 
+    campeao_por_chave = {chave_campeao(n): i for i, n in ler(RAIZ / "nomes_campeoes.json").items()}
+
     mudancas = mudancas_catalogo()
-    notas = notas_atualizadas(cache, en_por_nome, pt_por_nome)
+    notas = notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave)
     builds = ler(RAIZ / "builds.json")["builds"]
     sem_data = [f"{b['campeao']} ({b['rota']})" for b in builds if not b.get("revisado")]
     if sem_data:
@@ -233,6 +305,25 @@ def teste():
     pagina = """<div data-testid="rich-text-html"><h2>BOOTS ADJUSTMENTS</h2><h4>Thornmails</h4>
       <ul><li>Preço: 3.000 de ouro ;→ 2.900 de ouro</li></ul></div>"""
     assert itens_da_nota(pagina, nomes) == {"1": ["• Preço: 3.000 de ouro → 2.900 de ouro"]}
+    bloco = """<div data-testid="blade-content"><div data-testid="character-changes-KAI'SA" class="x">
+      <p data-testid="character-name">KAI'SA</p><div data-testid="character-changes-summary"><p>Giving her a boost.</p></div>
+      <div data-testid="character-change-0"><h4 data-testid="character-ability-title">Icathian Rain</h4>
+        <ul><li>Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%</li></ul></div>
+      <div data-testid="character-change-1"><p data-testid="character-ability-title">Killer Instinct</p>
+        <ul><li>Cooldown: 80/70/60 → 70/60/50</li></ul></div></div>
+      <div data-testid="bladeheader">RUNES</div><p>rodapé</p>"""
+    c = campeoes_da_nota(bloco)
+    assert list(c) == ["kaisa"], c
+    assert c["kaisa"]["resumo"] == ["Giving her a boost."]
+    assert c["kaisa"]["mudancas"] == [{"titulo": "Icathian Rain", "linhas": ["• Damage: 6%/7%/8%/9% → 5.5%/7%/8.5%/10%"]},
+                                      {"titulo": "Killer Instinct", "linhas": ["• Cooldown: 80/70/60 → 70/60/50"]}], c
+    assert classificar(c["kaisa"]) == "buff"  # dano médio sobe, recarga cai
+    nerf = {"resumo": [], "mudancas": [{"titulo": "Q", "linhas": ["• Mana Cost: 40 → 50", "• Damage: 100 → 90"]}]}
+    assert classificar(nerf) == "nerf"
+    misto = {"resumo": [], "mudancas": [{"titulo": "Q", "linhas": ["• Damage: 100 → 110", "• Cooldown: 8 → 9"]}]}
+    assert classificar(misto) == "ajuste"
+    assert classificar({"resumo": ["We're toning down her laning."], "mudancas": [{"titulo": "W", "linhas": ["Removed bonus"]}]}) == "nerf"
+    assert chave_campeao("Nunu & Willump") == chave_campeao("NUNU & WILLUMP") == "nunuwillump"
     assert patch_do_slug("wild-rift-patch-notes-5-2a") == "5.2a"
     assert patch_do_slug("wild-rift-patch-notes-52") == "5.2"
     assert patch_do_slug("wild-rift-patch-notes-71d-") == "7.1d"

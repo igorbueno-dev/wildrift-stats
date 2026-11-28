@@ -62,6 +62,16 @@ button.camp { background: none; border: 0; padding: 0; color: inherit; font: inh
 .mud img { width: 32px; height: 32px; border-radius: 6px; flex: none; }
 .mud b { display: block; font-size: 14px; }
 .mud ul { margin: 2px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.selo { flex: none; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 6px; color: var(--sc);
+  background: color-mix(in srgb, var(--sc) 16%, transparent); white-space: nowrap; }
+.selo.buff { --sc: var(--t3); } .selo.nerf { --sc: var(--t0); } .selo.ajuste { --sc: var(--t4); }
+.mud b a { color: inherit; }
+.mud .resumo { color: var(--muted); font-size: 13px; margin: 2px 0 4px; }
+.mud .hab { font-size: 13px; font-weight: 600; margin-top: 4px; }
+.mud .titulo { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.build h3 { font-size: 13px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+.build .mud { padding: 6px 0; border-top: 0; }
+.build .bloco + .bloco { margin-top: 10px; }
 .nota .fonte { padding: 8px 12px; border-top: 1px solid var(--line); font-size: 12px; }
 .nota .fonte a { color: var(--muted); }
 .tier { font-weight: 700; font-size: 13px; text-align: center; border-radius: 6px; padding: 2px 0; color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
@@ -89,6 +99,9 @@ footer a { color: inherit; }
   .camp span { font-size: 13px; }
   /* a etiqueta "build" vira um ponto para não cortar o nome; o texto continua para leitores de tela */
   .marca { font-size: 0; width: 7px; height: 7px; padding: 0; background: currentColor; }
+  .camp .selo .patch-rot { display: none; }
+  /* nome quebra em duas linhas em vez de cortar quando há selo e marca ao lado */
+  .camp > span:not(.selo) { white-space: normal; line-height: 1.15; }
   .num { font-size: 13px; }
 }
 </style>
@@ -129,6 +142,7 @@ footer a { color: inherit; }
     Dados oficiais de ranqueada do servidor chinês (Tencent), atualizados todo dia. O meta global pode ser diferente.
     Tier e posição vêm da própria Tencent; o critério exato não é publicado.
     As builds são escritas à mão (rascunho) e não são estatística.
+    ▲ buff, ▼ nerf e ◆ ajuste marcam mudanças dos últimos 30 dias nas notas oficiais, classificadas automaticamente pelos números.
     <a href="https://github.com/igorbueno-dev/wildrift-stats">Código e dados</a>.
   </footer>
 </main>
@@ -153,6 +167,17 @@ const ROTULO = { ...ATRIB, preco: "Preço", componentes: "Receita", nome_cn: "No
 const dataBR = (d) => d ? d.split("-").reverse().join("/") : "?";
 const nomeItem = (id) => (itemPorId[id] ? pt(itemPorId[id]) : `item ${id}`);
 const iconeItem = (id) => (itemPorId[id] ? `<img src="${esc(itemPorId[id].icone)}" alt="" loading="lazy">` : "");
+const TIPO = { buff: "▲ Buff", nerf: "▼ Nerf", ajuste: "◆ Ajuste" };
+const nomeCamp = (id) => (dia.campeoes[id] ? pt(dia.campeoes[id]) : `campeão ${id}`);
+const iconeCamp = (id) => (dia.campeoes[id] ? `<img src="${esc(dia.campeoes[id].icone)}" alt="" loading="lazy">` : "");
+let mudCamp = {}; // id do campeão -> mudanças nas notas, da mais nova para a mais antiga
+const DIAS_RECENTE = 30;
+
+function blocoCampeao(c, cabecalho) {
+  const habs = c.mudancas.map((m) => `${m.titulo ? `<div class="hab">${esc(m.titulo)}</div>` : ""}<ul>${m.linhas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`).join("");
+  return `<div><div class="titulo">${cabecalho}<span class="selo ${c.tipo}" title="Classificação automática pelos números da nota">${TIPO[c.tipo]}</span></div>
+    ${c.resumo.length ? `<div class="resumo">${esc(c.resumo.join(" "))}</div>` : ""}${habs}</div>`;
+}
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -194,11 +219,15 @@ function desenharTabela() {
   const html = [`<div class="linha cab"><button data-c="posicao" class="${posAtiva}">#</button><span>Campeão</span>${cab}</div>`];
   for (const l of linhas) {
     const c = dia.campeoes[l.id];
-    const chave = `${c.nome}|${est.rota}`, b = buildPor[chave], aberto = b && est.aberto === chave;
+    const chave = `${c.nome}|${est.rota}`, b = buildPor[chave];
+    const historico = mudCamp[l.id] || [];
+    const recente = historico.find((m) => (new Date(dia.data) - new Date(m.data)) / 864e5 <= DIAS_RECENTE);
+    const aberto = (b || historico.length) && est.aberto === chave;
     const alertas = vigia.alertas[chave] || [];
-    const nome = `<img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>`;
-    const marca = alertas.length ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
-    const camp = b
+    const selo = recente ? `<span class="selo ${recente.tipo}" title="${esc(TIPO[recente.tipo])} na atualização ${esc(recente.patch)}">${TIPO[recente.tipo][0]}<span class="patch-rot"> ${esc(recente.patch)}</span></span>` : "";
+    const nome = `<img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}`;
+    const marca = !b ? "" : alertas.length ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
+    const camp = b || historico.length
       ? `<button class="camp" data-build="${esc(chave)}" aria-expanded="${!!aberto}">${nome}${marca}</button>`
       : `<span class="camp">${nome}</span>`;
     html.push(`<div class="linha">
@@ -208,14 +237,22 @@ function desenharTabela() {
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
     </div>`);
     if (aberto) {
-      const lista = b.itens.map((n) => {
-        const it = itemPorNome[n];
-        return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(it ? pt(it) : n)}</span>`;
-      }).join("");
-      const aviso = alertas.length ? `<div class="aviso"><b>Revisar:</b> itens mudaram depois da revisão de ${dataBR(b.revisado)}.<br>` +
-        alertas.map((a) => `${esc(nomeItem(a.id))}: ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>` : esc(a.fonte)} (${dataBR(a.data)})`).join("<br>") +
-        `</div>` : "";
-      html.push(`<div class="build">${aviso}<div class="build-itens">${lista}</div>${b.nota ? `<p>${esc(b.nota)}</p>` : ""}</div>`);
+      const partes = [];
+      if (historico.length) {
+        partes.push(`<div class="bloco"><h3>Últimas mudanças nas notas</h3>${historico.slice(0, 3).map((m) => `<div class="mud">${blocoCampeao(m,
+          `<b><a href="${esc(m.url)}" target="_blank" rel="noopener">Atualização ${esc(m.patch)}</a> · ${dataBR(m.data)}</b>`)}</div>`).join("")}</div>`);
+      }
+      if (b) {
+        const lista = b.itens.map((n) => {
+          const it = itemPorNome[n];
+          return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(it ? pt(it) : n)}</span>`;
+        }).join("");
+        const aviso = alertas.length ? `<div class="aviso"><b>Revisar:</b> itens mudaram depois da revisão de ${dataBR(b.revisado)}.<br>` +
+          alertas.map((a) => `${esc(nomeItem(a.id))}: ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fonte)}</a>` : esc(a.fonte)} (${dataBR(a.data)})`).join("<br>") +
+          `</div>` : "";
+        partes.push(`<div class="bloco"><h3>Build</h3>${aviso}<div class="build-itens">${lista}</div>${b.nota ? `<p>${esc(b.nota)}</p>` : ""}</div>`);
+      }
+      html.push(`<div class="build">${partes.join("")}</div>`);
     }
   }
   if (!linhas.length) html.push(`<div class="vazio">Nenhum campeão encontrado.</div>`);
@@ -268,13 +305,19 @@ function desenharPatch() {
       : Object.entries(m.campos).map(([k, [a, d]]) => `${(ROTULO[k] ?? k).replace(/^% /, "")}: ${esc(valor(k, a))} → ${esc(valor(k, d))}`);
     return `<div class="mud">${iconeItem(m.id)}<div><b>${esc(nomeItem(m.id))} · ${dataBR(m.data)}</b><ul>${linhas.map((l) => `<li>${l}</li>`).join("")}</ul></div></div>`;
   }).join("");
-  const notas = vigia.notas.filter((n) => Object.keys(n.itens).length).map((n, k) => `
-    <details class="nota"${k === 0 ? " open" : ""}>
-      <summary>Atualização ${esc(n.patch)} <span>${dataBR(n.data)} · ${Object.keys(n.itens).length} itens</span></summary>
-      ${Object.entries(n.itens).map(([id, x]) => `<div class="mud">${iconeItem(id)}<div><b>${esc(nomeItem(id))}</b>
+  const notas = vigia.notas.filter((n) => Object.keys(n.itens).length || Object.keys(n.campeoes || {}).length).map((n, k) => {
+    const camps = Object.entries(n.campeoes || {}), its = Object.entries(n.itens);
+    const contagem = [camps.length && `${camps.length} campeões`, its.length && `${its.length} itens`].filter(Boolean).join(" · ");
+    const emIngles = [...camps, ...its].some(([, x]) => x.idioma === "en");
+    return `<details class="nota"${k === 0 ? " open" : ""}>
+      <summary>Atualização ${esc(n.patch)} <span>${dataBR(n.data)} · ${contagem}</span></summary>
+      ${camps.map(([id, c]) => `<div class="mud">${iconeCamp(id)}${blocoCampeao(c, `<b>${esc(nomeCamp(id))}</b>`)}</div>`).join("")}
+      ${its.map(([id, x]) => `<div class="mud">${iconeItem(id)}<div><b>${esc(nomeItem(id))}</b>
         <ul>${x.linhas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div></div>`).join("")}
-      <div class="fonte"><a href="${esc(n.url)}" target="_blank" rel="noopener">Nota oficial completa</a>${Object.values(n.itens).some((x) => x.idioma === "en") ? " · parte do texto só existe em inglês" : ""}</div>
-    </details>`).join("");
+      <div class="fonte"><a href="${esc(n.url)}" target="_blank" rel="noopener">Nota oficial completa</a>${emIngles ? " · parte do texto só existe em inglês" : ""}
+        ${camps.length ? " · buff/nerf classificado automaticamente pelos números" : ""}</div>
+    </details>`;
+  }).join("");
   $("#patch").innerHTML = `
     <h2>Mudanças no catálogo (servidor CN)</h2>
     <div class="nota">${mud || `<div class="vazio">Nenhuma mudança detectada ainda. A comparação diária começou em 28/11/2026.</div>`}</div>
@@ -312,6 +355,8 @@ async function iniciar() {
     const r = await fetch("dados/vigia.json");
     if (r.ok) vigia = await r.json();
   } catch (e) { console.warn("vigia.json:", e); }
+  for (const n of vigia.notas) // notas já vêm da mais nova para a mais antiga
+    for (const [id, c] of Object.entries(n.campeoes || {})) (mudCamp[id] ??= []).push({ ...c, patch: n.patch, data: n.data, url: n.url });
   const [a, m, d] = dia.data.split("-");
   $("#info").textContent = `Dados de ${d}/${m}/${a} · servidor chinês · ${Object.keys(dia.campeoes).length} campeões`;
   const porHash = () => {
