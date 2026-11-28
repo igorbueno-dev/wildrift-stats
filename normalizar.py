@@ -1,0 +1,153 @@
+"""Transforma um snapshot bruto (raw/AAAA-MM-DD/) em JSON limpo para a página.
+
+Gera:
+    dados/AAAA-MM-DD.json  ranking do dia (data = dtstatdate da Tencent, não a data da coleta)
+    dados/ultimo.json      cópia do dia mais recente
+    dados/itens.json       catálogo de itens (muda só por patch, sem histórico)
+
+Uso:
+    python normalizar.py                  # snapshot mais recente em raw/
+    python normalizar.py raw/2026-11-28   # snapshot específico
+    python normalizar.py --teste          # autoverificação
+
+Elo 0 fica de fora: a página oficial não usa e o significado é desconhecido (ver NOTAS.md).
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent
+ELOS = {"1": "diamante", "2": "mestre", "3": "desafiante", "4": "pico"}
+ROTAS = {"2": "topo", "5": "selva", "1": "meio", "3": "atirador", "4": "suporte"}
+# Divisor de cada atributo, conferido contra a descrição de todos os itens (NOTAS.md).
+# Divisor 10000 = valor fixo (+20 AD); divisor 100 = porcentagem (+20% vel. ataque) ou velocidade (+45).
+ESCALA = {
+    "ad": 10000, "hp": 10000, "armor": 10000, "magicBlock": 10000, "magicAttack": 10000, "mp": 10000,
+    "armorPene": 10000, "magicPene": 10000,
+    "attackSpeed": 100, "critRate": 100, "armorPeneRate": 100, "magicPeneRate": 100, "moveRate": 100,
+    "moveSpeed": 100, "hpRegen": 100, "mpRegen": 100,
+}
+HASTE = re.compile(r"冷却 \+(\d+) 技能急速")  # o campo "cd" vem sempre 0; a aceleração só aparece na descrição
+
+
+def ler(caminho):
+    return json.loads(Path(caminho).read_text(encoding="utf-8"))
+
+
+def gravar(caminho, dados):
+    Path(caminho).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def pct(fracao):
+    return round(float(fracao) * 100, 2)
+
+
+def ranking(bruto, herois, nomes):
+    """Devolve (data ISO, {id: campeão}, [linhas], [ids sem nome em inglês])."""
+    linhas, datas = [], set()
+    for elo, rotulo_elo in ELOS.items():
+        for rota, rotulo_rota in ROTAS.items():
+            for x in bruto["data"][elo][rota]:
+                datas.add(x["dtstatdate"])
+                linhas.append({
+                    "elo": rotulo_elo,
+                    "rota": rotulo_rota,
+                    "id": x["hero_id"],
+                    "win": pct(x["win_rate"]),
+                    "pick": pct(x["appear_rate"]),
+                    "ban": pct(x["forbid_rate"]),
+                    "tier": int(x["strength_level"]),
+                    "posicao": int(x["strength"]),
+                })
+    d = max(datas)
+    usados = sorted({l["id"] for l in linhas})
+    campeoes = {}
+    for i in usados:
+        h = herois.get(i, {})
+        campeoes[i] = {"nome": nomes.get(i) or h.get("name", i), "icone": h.get("avatar", "")}
+    sem_nome = [i for i in usados if i not in nomes]
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}", campeoes, linhas, sem_nome
+
+
+def atributos(item):
+    a = {k: int(item[k]) / div for k, div in ESCALA.items() if item.get(k, "0") not in ("0", "")}
+    m = HASTE.search(" ".join(item.get("description", [])))
+    if m:
+        a["haste"] = int(m.group(1))
+    return {k: int(v) if float(v).is_integer() else v for k, v in a.items()}
+
+
+def catalogo(equips, nomes):
+    itens = []
+    for x in equips:
+        itens.append({
+            "id": x["equipId"],
+            "nome": nomes.get(x["equipId"], x["name"]),
+            "nome_cn": x["name"],
+            "tipo": x["type"],
+            "preco": int(x["price"]),
+            "componentes": x["from"],
+            "icone": x["iconPath"],
+            "atributos": atributos(x),
+        })
+    return itens, [x["equipId"] for x in equips if x["equipId"] not in nomes]
+
+
+def main(pasta):
+    bruto = ler(pasta / "ranking.json")
+    herois = ler(pasta / "campeoes.json")["heroList"]
+    equips = ler(pasta / "itens.json")["equipList"]
+    nomes_c = ler(RAIZ / "nomes_campeoes.json")
+    nomes_i = ler(RAIZ / "nomes_itens.json")
+
+    data, campeoes, linhas, sem_nome_c = ranking(bruto, herois, nomes_c)
+    itens, sem_nome_i = catalogo(equips, nomes_i)
+    dia = {"data": data, "fonte": "Tencent, servidor CN (lolm.qq.com)", "campeoes": campeoes, "ranking": linhas}
+
+    saida = RAIZ / "dados"
+    saida.mkdir(exist_ok=True)
+    gravar(saida / f"{data}.json", dia)
+    historico = sorted(p.name for p in saida.glob("????-??-??.json"))
+    if historico[-1] == f"{data}.json":
+        gravar(saida / "ultimo.json", dia)
+    gravar(saida / "itens.json", {"itens": itens})
+
+    print(f"{data}: {len(linhas)} linhas, {len(campeoes)} campeões, {len(itens)} itens -> {saida}")
+    if sem_nome_c:
+        print(f"  [aviso] campeões sem nome em inglês: {sem_nome_c} (rode nomes.py)")
+    if sem_nome_i:
+        print(f"  [aviso] {len(sem_nome_i)} itens sem nome em inglês (aparecem em chinês)")
+    return 0
+
+
+def teste():
+    linha = {"hero_id": "1", "win_rate": "0.510887", "appear_rate": "0.102671", "forbid_rate": "0.035",
+             "strength_level": "3", "strength": "12", "dtstatdate": "20261127"}
+    bruto = {"data": {e: {r: [linha] for r in ROTAS} for e in ["0", *ELOS]}}
+    bruto["data"]["0"]["1"] = [dict(linha, hero_id="99")]  # elo 0 deve ser ignorado
+    data, campeoes, linhas, sem_nome = ranking(bruto, {"1": {"name": "盖伦", "avatar": "a.png"}}, {})
+    assert data == "2026-11-27"
+    assert len(linhas) == 20 and {l["id"] for l in linhas} == {"1"}
+    assert linhas[0] == {"elo": "diamante", "rota": "topo", "id": "1", "win": 51.09, "pick": 10.27,
+                         "ban": 3.5, "tier": 3, "posicao": 12}, linhas[0]
+    assert campeoes == {"1": {"nome": "盖伦", "icone": "a.png"}} and sem_nome == ["1"]
+    _, campeoes, _, sem_nome = ranking(bruto, {}, {"1": "Garen"})
+    assert campeoes["1"]["nome"] == "Garen" and sem_nome == []
+
+    item = {"ad": "750000", "critRate": "2500", "moveSpeed": "4500", "hp": "0", "cd": "0",
+            "description": ["攻击力 +75 攻击力 冷却 +15 技能急速"]}
+    assert atributos(item) == {"ad": 75, "critRate": 25, "moveSpeed": 45, "haste": 15}, atributos(item)
+    assert atributos({"hpRegen": "7500"}) == {"hpRegen": 75}
+    assert atributos({"armorPeneRate": "1250"}) == {"armorPeneRate": 12.5}
+    print("autoverificação ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    if "--teste" in sys.argv:
+        sys.exit(teste())
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    pasta = Path(args[0]) if args else max((RAIZ / "raw").iterdir())
+    sys.exit(main(pasta.resolve()))

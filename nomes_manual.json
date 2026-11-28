@@ -1,0 +1,39 @@
+{
+  "_notas": [
+    "Nomes que o Data Dragon não resolve (itens exclusivos do Wild Rift, nomes chineses diferentes do PC ou ambíguos).",
+    "Fontes: tier list de itens do wildriftfire (patch 7.3g) e Liquipedia Wild Rift. Casados pelo nome chinês, preço e efeito.",
+    "Confiança média: 2170 Oceanid's Trident (海灵之戟, reduz escudos) e 2410 Boots of Dynamism (爆发之靴, única bota de AD restante).",
+    "2242 e 2278: o Data Dragon traz a grafia do PC ('Blade of The Ruined King', 'Lord Dominik's Regards'); aqui fica a do Wild Rift.",
+    "Ainda sem nome (aparecem em chinês): 2113, 2221, 2416, 2418 e as poções 2906-2913, que parecem ser de modo especial."
+  ],
+  "campeoes": {
+    "10166": "Norra"
+  },
+  "itens": {
+    "2129": "Void Amethyst",
+    "2141": "Liandry's Torment",
+    "2145": "Rabadon's Deathcap",
+    "2155": "Harmonic Echo",
+    "2158": "Infinity Orb",
+    "2168": "Riftmaker",
+    "2170": "Oceanid's Trident",
+    "2229": "Executioner's Calling",
+    "2231": "Kircheis Shard",
+    "2242": "Blade of the Ruined King",
+    "2243": "Bloodthirster",
+    "2255": "Youmuu's Ghostblade",
+    "2271": "Navori Quickblades",
+    "2278": "Lord Dominik's Regard",
+    "2289": "Black Cleaver",
+    "2326": "Jaurim's Fist",
+    "2355": "Winter's Approach",
+    "2356": "Fimbulwinter",
+    "2361": "Dawnshroud",
+    "2362": "Amaranth's Twinguard",
+    "2363": "Mantle of the Twelfth Hour",
+    "2374": "Yordle Trap",
+    "2408": "Gluttonous Greaves",
+    "2409": "Boots of Mana",
+    "2410": "Boots of Dynamism"
+  }
+}

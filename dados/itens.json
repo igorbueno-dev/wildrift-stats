@@ -1,0 +1,2975 @@
+{
+ "itens": [
+  {
+   "id": "2104",
+   "nome": "Amplifying Tome",
+   "nome_cn": "增幅典籍",
+   "tipo": "Spell",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zfdj.png",
+   "atributos": {
+    "magicAttack": 20
+   }
+  },
+  {
+   "id": "2105",
+   "nome": "Aether Wisp",
+   "nome_cn": "以太精魂",
+   "tipo": "Spell",
+   "preco": 950,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ytjh.png",
+   "atributos": {
+    "magicAttack": 35,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2107",
+   "nome": "Relic Shield",
+   "nome_cn": "圣物之盾",
+   "tipo": "Support",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzd.png",
+   "atributos": {
+    "hp": 125
+   }
+  },
+  {
+   "id": "2108",
+   "nome": "Fiendish Codex",
+   "nome_cn": "恶魔法典",
+   "tipo": "Spell",
+   "preco": 900,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_emfd.png",
+   "atributos": {
+    "magicAttack": 25,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2111",
+   "nome": "Spectral Sickle",
+   "nome_cn": "幽魂镰刀",
+   "tipo": "Support",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhld.png",
+   "atributos": {}
+  },
+  {
+   "id": "2113",
+   "nome": "天启戒指",
+   "nome_cn": "天启戒指",
+   "tipo": "Spell",
+   "preco": 300,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fcj.png",
+   "atributos": {
+    "haste": 5
+   }
+  },
+  {
+   "id": "2118",
+   "nome": "Whispering Circlet",
+   "nome_cn": "耳语头环",
+   "tipo": "Spell",
+   "preco": 2400,
+   "componentes": [
+    "2120",
+    "2121",
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_eyth.png",
+   "atributos": {
+    "hp": 200,
+    "mp": 500,
+    "mpRegen": 50
+   }
+  },
+  {
+   "id": "2119",
+   "nome": "Diadem of Songs",
+   "nome_cn": "歌之权冠",
+   "tipo": "Spell",
+   "preco": 2400,
+   "componentes": [
+    "2118"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gzqg.png",
+   "atributos": {
+    "hp": 200,
+    "mp": 1200,
+    "mpRegen": 50
+   }
+  },
+  {
+   "id": "2120",
+   "nome": "Forbidden Idol",
+   "nome_cn": "禁忌雕像",
+   "tipo": "Spell",
+   "preco": 700,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjdx.png",
+   "atributos": {
+    "mpRegen": 25
+   }
+  },
+  {
+   "id": "2121",
+   "nome": "Tear of the Goddess",
+   "nome_cn": "女神之泪",
+   "tipo": "Attack",
+   "preco": 400,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszl.png",
+   "atributos": {
+    "mp": 200
+   }
+  },
+  {
+   "id": "2122",
+   "nome": "Sheen",
+   "nome_cn": "耀光",
+   "tipo": "Attack",
+   "preco": 800,
+   "componentes": [
+    "2113"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yg.png",
+   "atributos": {
+    "haste": 10
+   }
+  },
+  {
+   "id": "2123",
+   "nome": "Haunting Guise",
+   "nome_cn": "幽魂面具",
+   "tipo": "Spell",
+   "preco": 1300,
+   "componentes": [
+    "2104",
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhmj.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 30
+   }
+  },
+  {
+   "id": "2124",
+   "nome": "Needlessly Large Rod",
+   "nome_cn": "无用大棒",
+   "tipo": "Spell",
+   "preco": 1400,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wydb.png",
+   "atributos": {
+    "magicAttack": 65
+   }
+  },
+  {
+   "id": "2125",
+   "nome": "Blasting Wand",
+   "nome_cn": "爆裂魔杖",
+   "tipo": "Spell",
+   "preco": 800,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_blmz.png",
+   "atributos": {
+    "magicAttack": 40
+   }
+  },
+  {
+   "id": "2126",
+   "nome": "Catalyst of Aeons",
+   "nome_cn": "万世催化石",
+   "tipo": "Spell",
+   "preco": 1100,
+   "componentes": [
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wschs.png",
+   "atributos": {
+    "hp": 200,
+    "mp": 300
+   }
+  },
+  {
+   "id": "2127",
+   "nome": "Lost Chapter",
+   "nome_cn": "遗失的章节",
+   "tipo": "Spell",
+   "preco": 1200,
+   "componentes": [
+    "2104",
+    "2113"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ysdzj.png",
+   "atributos": {
+    "magicAttack": 35,
+    "mp": 200,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2128",
+   "nome": "Glacial Shroud",
+   "nome_cn": "冰川护甲",
+   "tipo": "Defence",
+   "preco": 1000,
+   "componentes": [
+    "2301"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bchj.png",
+   "atributos": {
+    "armor": 20,
+    "mp": 150,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2129",
+   "nome": "Void Amethyst",
+   "nome_cn": "虚空紫晶",
+   "tipo": "Spell",
+   "preco": 1000,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xksj.png",
+   "atributos": {
+    "magicAttack": 20,
+    "magicPeneRate": 10
+   }
+  },
+  {
+   "id": "2130",
+   "nome": "Seeker's Armguard",
+   "nome_cn": "探索者的护臂",
+   "tipo": "Spell",
+   "preco": 1400,
+   "componentes": [
+    "2104",
+    "2301"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png",
+   "atributos": {
+    "armor": 20,
+    "magicAttack": 35
+   }
+  },
+  {
+   "id": "2136",
+   "nome": "Hextech Alternator",
+   "nome_cn": "海克斯科技发电机",
+   "tipo": "Spell",
+   "preco": 1100,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hkskjfdj.png",
+   "atributos": {
+    "magicAttack": 45
+   }
+  },
+  {
+   "id": "2138",
+   "nome": "Fated Ashes",
+   "nome_cn": "命定灰烬",
+   "tipo": "Spell",
+   "preco": 900,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mdhj.png",
+   "atributos": {
+    "magicAttack": 40
+   }
+  },
+  {
+   "id": "2140",
+   "nome": "Verdant Barrier",
+   "nome_cn": "翠绿屏障",
+   "tipo": "Spell",
+   "preco": 1600,
+   "componentes": [
+    "2104",
+    "2304"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_clpz.png",
+   "atributos": {
+    "magicBlock": 25,
+    "magicAttack": 40
+   }
+  },
+  {
+   "id": "2141",
+   "nome": "Liandry's Torment",
+   "nome_cn": "兰德里的苦痛面具",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2123",
+    "2138"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 70
+   }
+  },
+  {
+   "id": "2142",
+   "nome": "Archangel's Staff",
+   "nome_cn": "大天使之杖",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2108",
+    "2121",
+    "2127"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dtszz.png",
+   "atributos": {
+    "magicAttack": 60,
+    "mp": 500,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2143",
+   "nome": "Lich Bane",
+   "nome_cn": "巫妖之祸",
+   "tipo": "Spell",
+   "preco": 2800,
+   "componentes": [
+    "2104",
+    "2105",
+    "2122"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png",
+   "atributos": {
+    "magicAttack": 100,
+    "moveRate": 5,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2144",
+   "nome": "Void Staff",
+   "nome_cn": "虚空之杖",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2124",
+    "2129"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png",
+   "atributos": {
+    "magicAttack": 95,
+    "magicPeneRate": 40
+   }
+  },
+  {
+   "id": "2145",
+   "nome": "Rabadon's Deathcap",
+   "nome_cn": "灭世者之帽",
+   "tipo": "Spell",
+   "preco": 3400,
+   "componentes": [
+    "2124",
+    "2124"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mszdswzm.png",
+   "atributos": {
+    "magicAttack": 130
+   }
+  },
+  {
+   "id": "2146",
+   "nome": "Rylai's Crystal Scepter",
+   "nome_cn": "瑞莱的冰晶节杖",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2104",
+    "2125",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rldbjjz.png",
+   "atributos": {
+    "hp": 350,
+    "magicAttack": 65
+   }
+  },
+  {
+   "id": "2147",
+   "nome": "Rod of Ages",
+   "nome_cn": "时光之杖",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2125",
+    "2126"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sgzz.png",
+   "atributos": {
+    "hp": 350,
+    "magicAttack": 50,
+    "mp": 400
+   }
+  },
+  {
+   "id": "2148",
+   "nome": "Luden's Echo",
+   "nome_cn": "卢登的回声",
+   "tipo": "Spell",
+   "preco": 2800,
+   "componentes": [
+    "2127",
+    "2136"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldhs.png",
+   "atributos": {
+    "magicAttack": 100,
+    "mp": 500,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2149",
+   "nome": "Morellonomicon",
+   "nome_cn": "莫雷洛秘典",
+   "tipo": "Spell",
+   "preco": 2650,
+   "componentes": [
+    "2104",
+    "2153",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 75,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2150",
+   "nome": "Iceborn Gauntlet",
+   "nome_cn": "冰脉护手",
+   "tipo": "Defence",
+   "preco": 3000,
+   "componentes": [
+    "2122",
+    "2128",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 50,
+    "mp": 250,
+    "haste": 30
+   }
+  },
+  {
+   "id": "2151",
+   "nome": "Nashor's Tooth",
+   "nome_cn": "纳什之牙",
+   "tipo": "Spell",
+   "preco": 2900,
+   "componentes": [
+    "2108",
+    "2125",
+    "2206"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszy.png",
+   "atributos": {
+    "magicAttack": 80,
+    "attackSpeed": 50,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2153",
+   "nome": "Oblivion Orb",
+   "nome_cn": "湮灭宝珠",
+   "tipo": "Spell",
+   "preco": 900,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png",
+   "atributos": {
+    "magicAttack": 35
+   }
+  },
+  {
+   "id": "2154",
+   "nome": "Seraph's Embrace",
+   "nome_cn": "炽天使之拥",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2142"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ctszy.png",
+   "atributos": {
+    "magicAttack": 60,
+    "mp": 1200,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2155",
+   "nome": "Harmonic Echo",
+   "nome_cn": "和音之律",
+   "tipo": "Support",
+   "preco": 2500,
+   "componentes": [
+    "2189",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlld.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 40,
+    "mpRegen": 50,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2158",
+   "nome": "Infinity Orb",
+   "nome_cn": "无限法球",
+   "tipo": "Spell",
+   "preco": 3100,
+   "componentes": [
+    "2124",
+    "2136"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InfinityOrb.png",
+   "atributos": {
+    "magicAttack": 110,
+    "magicPene": 15
+   }
+  },
+  {
+   "id": "2160",
+   "nome": "Staff of Flowing Water",
+   "nome_cn": "流水法杖",
+   "tipo": "Support",
+   "preco": 2400,
+   "componentes": [
+    "2108",
+    "2120"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Staff_Of_Flowing_Waters.png",
+   "atributos": {
+    "magicAttack": 50,
+    "mpRegen": 50,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2161",
+   "nome": "Edge of Night",
+   "nome_cn": "夜之锋刃",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2201",
+    "2209",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png",
+   "atributos": {
+    "ad": 50,
+    "hp": 250,
+    "armorPene": 12
+   }
+  },
+  {
+   "id": "2163",
+   "nome": "Imperial Mandate",
+   "nome_cn": "帝国指令",
+   "tipo": "Spell",
+   "preco": 2600,
+   "componentes": [
+    "2125",
+    "2189"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dgzl.png",
+   "atributos": {
+    "magicAttack": 60,
+    "mpRegen": 50,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2164",
+   "nome": "Black Mist Scythe",
+   "nome_cn": "黑雾巨镰",
+   "tipo": "Support",
+   "preco": 500,
+   "componentes": [
+    "2111"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hwjl.png",
+   "atributos": {
+    "haste": 10
+   }
+  },
+  {
+   "id": "2165",
+   "nome": "Bulwark of the Mountain",
+   "nome_cn": "山脉壁垒",
+   "tipo": "Support",
+   "preco": 500,
+   "componentes": [
+    "2107"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png",
+   "atributos": {
+    "hp": 175,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2167",
+   "nome": "Cosmic Drive",
+   "nome_cn": "星界驱驰",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2105",
+    "2108",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xjqc.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 70,
+    "moveRate": 4,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2168",
+   "nome": "Riftmaker",
+   "nome_cn": "峡谷制造者",
+   "tipo": "Spell",
+   "preco": 3100,
+   "componentes": [
+    "2108",
+    "2123"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xgzzz.png",
+   "atributos": {
+    "hp": 350,
+    "magicAttack": 70,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2170",
+   "nome": "Oceanid's Trident",
+   "nome_cn": "海灵之戟",
+   "tipo": "Spell",
+   "preco": 2600,
+   "componentes": [
+    "2108",
+    "2125",
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fspd.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 80,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2171",
+   "nome": "Mejai's Soulstealer",
+   "nome_cn": "梅贾的窃魂卷",
+   "tipo": "Spell",
+   "preco": 1800,
+   "componentes": [
+    "2104"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mjdqhj.png",
+   "atributos": {
+    "hp": 70,
+    "magicAttack": 25
+   }
+  },
+  {
+   "id": "2172",
+   "nome": "Horizon Focus",
+   "nome_cn": "视界专注",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2104",
+    "2108",
+    "2108"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzz.png",
+   "atributos": {
+    "magicAttack": 80,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2179",
+   "nome": "Redemption",
+   "nome_cn": "救赎",
+   "tipo": "Defence",
+   "preco": 2600,
+   "componentes": [
+    "2126",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_jsss.png",
+   "atributos": {
+    "hp": 400,
+    "mp": 300,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2180",
+   "nome": "Malignance",
+   "nome_cn": "残疫",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2125",
+    "2127"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cy.png",
+   "atributos": {
+    "magicAttack": 90,
+    "mp": 500,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2183",
+   "nome": "Hollow Radiance",
+   "nome_cn": "璀璨回响",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2307",
+    "2309"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cchx.png",
+   "atributos": {
+    "hp": 400,
+    "magicBlock": 40,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2185",
+   "nome": "Dusk and Dawn",
+   "nome_cn": "黄昏与黎明",
+   "tipo": "Spell",
+   "preco": 3100,
+   "componentes": [
+    "2122",
+    "2125",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hhylm.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 60,
+    "attackSpeed": 20,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2186",
+   "nome": "Banshee's Veil",
+   "nome_cn": "女妖面纱",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2125",
+    "2140"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nyms_new.png",
+   "atributos": {
+    "magicBlock": 40,
+    "magicAttack": 105
+   }
+  },
+  {
+   "id": "2187",
+   "nome": "Cryptbloom",
+   "nome_cn": "蜕生",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2104",
+    "2108",
+    "2129"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png",
+   "atributos": {
+    "magicAttack": 75,
+    "magicPeneRate": 30,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2188",
+   "nome": "Echoes of Helia",
+   "nome_cn": "海力亚的回响",
+   "tipo": "Attack",
+   "preco": 2400,
+   "componentes": [
+    "2189",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hlydhx.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 40,
+    "mpRegen": 50,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2189",
+   "nome": "Bandleglass Mirror",
+   "nome_cn": "班德尔玻璃镜",
+   "tipo": "Spell",
+   "preco": 900,
+   "componentes": [
+    "2104",
+    "2113"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bdeblj.png",
+   "atributos": {
+    "magicAttack": 20,
+    "mpRegen": 50,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2201",
+   "nome": "Long Sword",
+   "nome_cn": "长剑",
+   "tipo": "Attack",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png",
+   "atributos": {
+    "ad": 12
+   }
+  },
+  {
+   "id": "2202",
+   "nome": "Brawler's Gloves",
+   "nome_cn": "格斗手套",
+   "tipo": "Attack",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gdst.png",
+   "atributos": {
+    "critRate": 10
+   }
+  },
+  {
+   "id": "2204",
+   "nome": "Dagger",
+   "nome_cn": "短剑",
+   "tipo": "Attack",
+   "preco": 400,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dj.png",
+   "atributos": {
+    "attackSpeed": 12
+   }
+  },
+  {
+   "id": "2206",
+   "nome": "Recurve Bow",
+   "nome_cn": "反曲之弓",
+   "tipo": "Attack",
+   "preco": 900,
+   "componentes": [
+    "2204"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fqzg.png",
+   "atributos": {
+    "attackSpeed": 20
+   }
+  },
+  {
+   "id": "2207",
+   "nome": "Caulfield's Warhammer",
+   "nome_cn": "考尔菲德的战锤",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201",
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kefd.png",
+   "atributos": {
+    "ad": 25,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2209",
+   "nome": "Serrated Dirk",
+   "nome_cn": "锯齿短匕",
+   "tipo": "Attack",
+   "preco": 1000,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcdb.png",
+   "atributos": {
+    "ad": 20,
+    "armorPene": 8
+   }
+  },
+  {
+   "id": "2210",
+   "nome": "Hearthbound Axe",
+   "nome_cn": "缚炉之斧",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201",
+    "2204"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_flzf.png",
+   "atributos": {
+    "ad": 20,
+    "attackSpeed": 15
+   }
+  },
+  {
+   "id": "2221",
+   "nome": "掠魂节杖",
+   "nome_cn": "掠魂节杖",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xxgjz.png",
+   "atributos": {
+    "ad": 20
+   }
+  },
+  {
+   "id": "2222",
+   "nome": "Zeal",
+   "nome_cn": "狂热",
+   "tipo": "Attack",
+   "preco": 1400,
+   "componentes": [
+    "2202",
+    "2204"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kr.png",
+   "atributos": {
+    "attackSpeed": 15,
+    "critRate": 15,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2224",
+   "nome": "B. F. Sword",
+   "nome_cn": "暴风之剑",
+   "tipo": "Attack",
+   "preco": 1500,
+   "componentes": [
+    "2201",
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bfzj.png",
+   "atributos": {
+    "ad": 40
+   }
+  },
+  {
+   "id": "2225",
+   "nome": "Last Whisper",
+   "nome_cn": "最后的轻语",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zhdqy.png",
+   "atributos": {
+    "ad": 15,
+    "armorPeneRate": 15
+   }
+  },
+  {
+   "id": "2226",
+   "nome": "Hexdrinker",
+   "nome_cn": "海克斯饮魔刀",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201",
+    "2304"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksymd.png",
+   "atributos": {
+    "ad": 20,
+    "magicBlock": 20
+   }
+  },
+  {
+   "id": "2227",
+   "nome": "Phage",
+   "nome_cn": "净蚀",
+   "tipo": "Attack",
+   "preco": 1000,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_js.png",
+   "atributos": {
+    "ad": 15,
+    "hp": 150
+   }
+  },
+  {
+   "id": "2229",
+   "nome": "Executioner's Calling",
+   "nome_cn": "绝境制裁",
+   "tipo": "Attack",
+   "preco": 800,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png",
+   "atributos": {
+    "ad": 15
+   }
+  },
+  {
+   "id": "2231",
+   "nome": "Kircheis Shard",
+   "nome_cn": "基舍艾斯碎片",
+   "tipo": "Attack",
+   "preco": 800,
+   "componentes": [
+    "2204"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jsassp.png",
+   "atributos": {
+    "attackSpeed": 20
+   }
+  },
+  {
+   "id": "2233",
+   "nome": "Noonquiver",
+   "nome_cn": "正午箭袋",
+   "tipo": "Attack",
+   "preco": 1300,
+   "componentes": [
+    "2201",
+    "2202"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zwjd.png",
+   "atributos": {
+    "ad": 20,
+    "critRate": 15
+   }
+  },
+  {
+   "id": "2235",
+   "nome": "Pickaxe",
+   "nome_cn": "十字镐",
+   "tipo": "Attack",
+   "preco": 800,
+   "componentes": [
+    "2201"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_szg.png",
+   "atributos": {
+    "ad": 20
+   }
+  },
+  {
+   "id": "2237",
+   "nome": "Hexoptics C44",
+   "nome_cn": "海克斯镜片 C44",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2201",
+    "2233",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksjp.png",
+   "atributos": {
+    "ad": 55,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2238",
+   "nome": "Yun Tal Wildarrows",
+   "nome_cn": "育恩塔尔荒野箭",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2224",
+    "2231"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yetehyj.png",
+   "atributos": {
+    "ad": 50,
+    "attackSpeed": 35
+   }
+  },
+  {
+   "id": "2239",
+   "nome": "Fiendhunter Bolts",
+   "nome_cn": "猎魔人弩箭",
+   "tipo": "Attack",
+   "preco": 2650,
+   "componentes": [
+    "2222",
+    "2231"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmrnj.png",
+   "atributos": {
+    "attackSpeed": 45,
+    "critRate": 25,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2240",
+   "nome": "Statikk Shiv",
+   "nome_cn": "斯塔缇克电刃",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2105",
+    "2231",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sttkdr_new.png",
+   "atributos": {
+    "ad": 40,
+    "magicAttack": 40,
+    "attackSpeed": 30,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2242",
+   "nome": "Blade of the Ruined King",
+   "nome_cn": "破败王者之刃",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2206",
+    "2221",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pbwzzr.png",
+   "atributos": {
+    "ad": 40,
+    "attackSpeed": 30
+   }
+  },
+  {
+   "id": "2243",
+   "nome": "Bloodthirster",
+   "nome_cn": "饮血剑",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2221",
+    "2224"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yxj.png",
+   "atributos": {
+    "ad": 75
+   }
+  },
+  {
+   "id": "2244",
+   "nome": "Trinity Force",
+   "nome_cn": "三相之力",
+   "tipo": "Attack",
+   "preco": 3333,
+   "componentes": [
+    "2122",
+    "2210",
+    "2227"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
+   "atributos": {
+    "ad": 36,
+    "hp": 333,
+    "attackSpeed": 30,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2245",
+   "nome": "Infinity Edge",
+   "nome_cn": "无尽之刃",
+   "tipo": "Attack",
+   "preco": 3400,
+   "componentes": [
+    "2202",
+    "2224",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wjzr.png",
+   "atributos": {
+    "ad": 75,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2246",
+   "nome": "Maw of Malmortius",
+   "nome_cn": "玛莫提乌斯之噬",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2226",
+    "2226"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mmtwszs.png",
+   "atributos": {
+    "ad": 55,
+    "magicBlock": 45,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2249",
+   "nome": "Mortal Reminder",
+   "nome_cn": "凡性的提醒",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2202",
+    "2225",
+    "2229"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png",
+   "atributos": {
+    "ad": 35,
+    "critRate": 25,
+    "armorPeneRate": 30
+   }
+  },
+  {
+   "id": "2250",
+   "nome": "Rapid Firecannon",
+   "nome_cn": "疾射火炮",
+   "tipo": "Attack",
+   "preco": 2650,
+   "componentes": [
+    "2222",
+    "2231"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jshp.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "critRate": 25,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2251",
+   "nome": "Runaan's Hurricane",
+   "nome_cn": "卢安娜的飓风",
+   "tipo": "Attack",
+   "preco": 2650,
+   "componentes": [
+    "2222",
+    "2231"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lanj.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "critRate": 25,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2252",
+   "nome": "Chempunk Chainsword",
+   "nome_cn": "炼金朋克链锯剑",
+   "tipo": "Attack",
+   "preco": 2800,
+   "componentes": [
+    "2207",
+    "2229"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png",
+   "atributos": {
+    "ad": 45,
+    "hp": 400,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2255",
+   "nome": "Youmuu's Ghostblade",
+   "nome_cn": "幽梦之魂",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png",
+   "atributos": {
+    "ad": 55,
+    "armorPene": 15,
+    "moveRate": 4,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2256",
+   "nome": "Duskblade of Draktharr",
+   "nome_cn": "德拉克萨的暮刃",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dlks.png",
+   "atributos": {
+    "ad": 55,
+    "armorPene": 18,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2257",
+   "nome": "Death's Dance",
+   "nome_cn": "死亡之舞",
+   "tipo": "Attack",
+   "preco": 3300,
+   "componentes": [
+    "2207",
+    "2235",
+    "2305"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png",
+   "atributos": {
+    "ad": 50,
+    "armor": 45,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2259",
+   "nome": "Guardian Angel",
+   "nome_cn": "守护天使",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2224",
+    "2305"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_shts.png",
+   "atributos": {
+    "ad": 45,
+    "armor": 40
+   }
+  },
+  {
+   "id": "2260",
+   "nome": "Phantom Dancer",
+   "nome_cn": "幻影之舞",
+   "tipo": "Attack",
+   "preco": 2650,
+   "componentes": [
+    "2204",
+    "2204",
+    "2222"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hybhz.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "critRate": 25,
+    "moveRate": 7
+   }
+  },
+  {
+   "id": "2262",
+   "nome": "Manamune",
+   "nome_cn": "魔宗",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2121",
+    "2201",
+    "2207"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mz.png",
+   "atributos": {
+    "ad": 40,
+    "mp": 500,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2263",
+   "nome": "Muramana",
+   "nome_cn": "魔切",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2262"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mq.png",
+   "atributos": {
+    "ad": 40,
+    "mp": 1200,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2266",
+   "nome": "Wit's End",
+   "nome_cn": "智慧末刃",
+   "tipo": "Attack",
+   "preco": 2800,
+   "componentes": [
+    "2204",
+    "2206",
+    "2309"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Wits_End.png",
+   "atributos": {
+    "magicBlock": 45,
+    "attackSpeed": 50
+   }
+  },
+  {
+   "id": "2267",
+   "nome": "Essence Reaver",
+   "nome_cn": "夺萃之镰",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2122",
+    "2202",
+    "2207"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dczl_new.png",
+   "atributos": {
+    "ad": 55,
+    "critRate": 25,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2269",
+   "nome": "Serylda's Grudge",
+   "nome_cn": "赛瑞尔达的怨恨",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2207",
+    "2225"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png",
+   "atributos": {
+    "ad": 50,
+    "armorPeneRate": 35,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2271",
+   "nome": "Navori Quickblades",
+   "nome_cn": "纳沃利迅刃",
+   "tipo": "Attack",
+   "preco": 2650,
+   "componentes": [
+    "2204",
+    "2204",
+    "2222"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xr_new.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "critRate": 25,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2272",
+   "nome": "Divine Sunderer",
+   "nome_cn": "神圣分离者",
+   "tipo": "Attack",
+   "preco": 3300,
+   "componentes": [
+    "2122",
+    "2306",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DivineSunderer.png",
+   "atributos": {
+    "ad": 25,
+    "hp": 425,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2274",
+   "nome": "Serpent's Fang",
+   "nome_cn": "巨蛇之牙",
+   "tipo": "Attack",
+   "preco": 2800,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jszy.png",
+   "atributos": {
+    "ad": 50,
+    "armorPene": 15,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2278",
+   "nome": "Lord Dominik's Regard",
+   "nome_cn": "多米尼克领主的致意",
+   "tipo": "Attack",
+   "preco": 3300,
+   "componentes": [
+    "2225",
+    "2233"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dmnklz.png",
+   "atributos": {
+    "ad": 35,
+    "critRate": 25,
+    "armorPeneRate": 35
+   }
+  },
+  {
+   "id": "2279",
+   "nome": "Immortal Shieldbow",
+   "nome_cn": "不朽盾弓",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2201",
+    "2202",
+    "2233"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bxdg.png",
+   "atributos": {
+    "ad": 55,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2280",
+   "nome": "The Collector",
+   "nome_cn": "收集者",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2209",
+    "2233"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjz.png",
+   "atributos": {
+    "ad": 50,
+    "armorPene": 10,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2281",
+   "nome": "Spear of Shojin",
+   "nome_cn": "朔极之矛",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2326",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzm.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 450
+   }
+  },
+  {
+   "id": "2285",
+   "nome": "Terminus",
+   "nome_cn": "界弓",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2206",
+    "2210"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jg.png",
+   "atributos": {
+    "ad": 35,
+    "attackSpeed": 35
+   }
+  },
+  {
+   "id": "2286",
+   "nome": "Eclipse",
+   "nome_cn": "星蚀",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2207",
+    "2207"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xingshi.png",
+   "atributos": {
+    "ad": 65,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2287",
+   "nome": "Sundered Sky",
+   "nome_cn": "焚天",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2207",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ft.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 350,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2288",
+   "nome": "Stormrazor",
+   "nome_cn": "岚切",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2202",
+    "2224",
+    "2231"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lq.png",
+   "atributos": {
+    "ad": 50,
+    "attackSpeed": 20,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2289",
+   "nome": "Black Cleaver",
+   "nome_cn": "黑色切割者",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2201",
+    "2227",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsqgz.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 400,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2291",
+   "nome": "Guinsoo's Rageblade",
+   "nome_cn": "鬼索的狂暴之刃",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2104",
+    "2206",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Guinsoos_Rageblade.png",
+   "atributos": {
+    "ad": 35,
+    "magicAttack": 30,
+    "attackSpeed": 30
+   }
+  },
+  {
+   "id": "2292",
+   "nome": "Kraken Slayer",
+   "nome_cn": "海妖杀手",
+   "tipo": "Attack",
+   "preco": 2900,
+   "componentes": [
+    "2201",
+    "2206",
+    "2210"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_KrakenSlayer.png",
+   "atributos": {
+    "ad": 45,
+    "attackSpeed": 35,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2293",
+   "nome": "Stridebreaker",
+   "nome_cn": "挺进破坏者",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2204",
+    "2227",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 400,
+    "attackSpeed": 25
+   }
+  },
+  {
+   "id": "2294",
+   "nome": "Goredrinker",
+   "nome_cn": "渴血战斧",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2113",
+    "2227",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 350,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2295",
+   "nome": "Quicksilver Sash",
+   "nome_cn": "水银饰带",
+   "tipo": "Attack",
+   "preco": 1100,
+   "componentes": [
+    "2304"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png",
+   "atributos": {
+    "magicBlock": 30
+   }
+  },
+  {
+   "id": "2296",
+   "nome": "Galeforce",
+   "nome_cn": "狂风之力",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2201",
+    "2233",
+    "2235"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kfzl.png",
+   "atributos": {
+    "ad": 60,
+    "critRate": 25,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2297",
+   "nome": "Mercurial Scimitar",
+   "nome_cn": "水银弯刀",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2201",
+    "2221",
+    "2295"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png",
+   "atributos": {
+    "ad": 45,
+    "magicBlock": 40
+   }
+  },
+  {
+   "id": "2301",
+   "nome": "Cloth Armor",
+   "nome_cn": "布甲",
+   "tipo": "Defence",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bj.png",
+   "atributos": {
+    "armor": 20
+   }
+  },
+  {
+   "id": "2302",
+   "nome": "Ruby Crystal",
+   "nome_cn": "红水晶",
+   "tipo": "Spell",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsj.png",
+   "atributos": {
+    "hp": 150
+   }
+  },
+  {
+   "id": "2304",
+   "nome": "Null-Magic Mantle",
+   "nome_cn": "抗魔斗篷",
+   "tipo": "Defence",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kmdp.png",
+   "atributos": {
+    "magicBlock": 20
+   }
+  },
+  {
+   "id": "2305",
+   "nome": "Chain Vest",
+   "nome_cn": "锁子甲",
+   "tipo": "Defence",
+   "preco": 900,
+   "componentes": [
+    "2301"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_szj.png",
+   "atributos": {
+    "armor": 40
+   }
+  },
+  {
+   "id": "2306",
+   "nome": "Kindlegem",
+   "nome_cn": "燃烧宝石",
+   "tipo": "Attack",
+   "preco": 1000,
+   "componentes": [
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rsbs.png",
+   "atributos": {
+    "hp": 175,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2307",
+   "nome": "Bami's Cinder",
+   "nome_cn": "斑比的熔渣",
+   "tipo": "Defence",
+   "preco": 1200,
+   "componentes": [
+    "2113",
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bbrz.png",
+   "atributos": {
+    "hp": 250,
+    "haste": 5
+   }
+  },
+  {
+   "id": "2309",
+   "nome": "Negatron Cloak",
+   "nome_cn": "负极斗篷",
+   "tipo": "Defence",
+   "preco": 900,
+   "componentes": [
+    "2304"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fjdp.png",
+   "atributos": {
+    "magicBlock": 40
+   }
+  },
+  {
+   "id": "2322",
+   "nome": "Giant's Belt",
+   "nome_cn": "巨人腰带",
+   "tipo": "Defence",
+   "preco": 1000,
+   "componentes": [
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jryd.png",
+   "atributos": {
+    "hp": 300
+   }
+  },
+  {
+   "id": "2323",
+   "nome": "Warden's Mail",
+   "nome_cn": "守望者铠甲",
+   "tipo": "Defence",
+   "preco": 1050,
+   "componentes": [
+    "2301"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png",
+   "atributos": {
+    "armor": 35
+   }
+  },
+  {
+   "id": "2324",
+   "nome": "Spectre's Cowl",
+   "nome_cn": "幽魂斗篷",
+   "tipo": "Defence",
+   "preco": 1100,
+   "componentes": [
+    "2304"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yhdp.png",
+   "atributos": {
+    "hp": 175,
+    "magicBlock": 20
+   }
+  },
+  {
+   "id": "2325",
+   "nome": "Bramble Vest",
+   "nome_cn": "棘刺背心",
+   "tipo": "Defence",
+   "preco": 1000,
+   "componentes": [
+    "2301"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png",
+   "atributos": {
+    "armor": 30
+   }
+  },
+  {
+   "id": "2326",
+   "nome": "Jaurim's Fist",
+   "nome_cn": "紫雨林之拳",
+   "tipo": "Attack",
+   "preco": 1200,
+   "componentes": [
+    "2201",
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zylzq.png",
+   "atributos": {
+    "ad": 15,
+    "hp": 200
+   }
+  },
+  {
+   "id": "2327",
+   "nome": "Winged Moonplate",
+   "nome_cn": "带翼的月板甲",
+   "tipo": "Defence",
+   "preco": 900,
+   "componentes": [
+    "2302"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dydybj.png",
+   "atributos": {
+    "hp": 150,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2341",
+   "nome": "Sunfire Aegis",
+   "nome_cn": "日炎圣盾",
+   "tipo": "Defence",
+   "preco": 2900,
+   "componentes": [
+    "2305",
+    "2307"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rydp.png",
+   "atributos": {
+    "hp": 350,
+    "armor": 40,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2344",
+   "nome": "Warmog's Armor",
+   "nome_cn": "狂徒铠甲",
+   "tipo": "Defence",
+   "preco": 2850,
+   "componentes": [
+    "2306",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png",
+   "atributos": {
+    "hp": 700,
+    "hpRegen": 100,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2345",
+   "nome": "Randuin's Omen",
+   "nome_cn": "兰顿之兆",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2322",
+    "2323"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png",
+   "atributos": {
+    "hp": 400,
+    "armor": 75
+   }
+  },
+  {
+   "id": "2346",
+   "nome": "Dead Man's Plate",
+   "nome_cn": "亡者的板甲",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2302",
+    "2305",
+    "2327"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png",
+   "atributos": {
+    "hp": 350,
+    "armor": 70,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2348",
+   "nome": "Thornmail",
+   "nome_cn": "荆棘之甲",
+   "tipo": "Defence",
+   "preco": 2850,
+   "componentes": [
+    "2305",
+    "2325"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png",
+   "atributos": {
+    "hp": 200,
+    "armor": 75
+   }
+  },
+  {
+   "id": "2350",
+   "nome": "Sterak's Gage",
+   "nome_cn": "斯特拉克的挑战护手",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2224",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png",
+   "atributos": {
+    "hp": 400
+   }
+  },
+  {
+   "id": "2352",
+   "nome": "Ardent Censer",
+   "nome_cn": "炽热香炉",
+   "tipo": "Support",
+   "preco": 2400,
+   "componentes": [
+    "2105",
+    "2120"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_crxl.png",
+   "atributos": {
+    "magicAttack": 50,
+    "moveRate": 4,
+    "mpRegen": 50
+   }
+  },
+  {
+   "id": "2355",
+   "nome": "Winter's Approach",
+   "nome_cn": "冬之降临",
+   "tipo": "Defence",
+   "preco": 2600,
+   "componentes": [
+    "2121",
+    "2306",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dzjl.png",
+   "atributos": {
+    "hp": 500,
+    "mp": 500,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2356",
+   "nome": "Fimbulwinter",
+   "nome_cn": "芬布尔之冬",
+   "tipo": "Defence",
+   "preco": 2600,
+   "componentes": [
+    "2355"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbezd.png",
+   "atributos": {
+    "hp": 500,
+    "mp": 1200,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2357",
+   "nome": "Frozen Heart",
+   "nome_cn": "冰霜之心",
+   "tipo": "Defence",
+   "preco": 2550,
+   "componentes": [
+    "2128",
+    "2323"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png",
+   "atributos": {
+    "armor": 80,
+    "mp": 400,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2358",
+   "nome": "Force of Nature",
+   "nome_cn": "自然之力",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2302",
+    "2309",
+    "2327"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
+   "atributos": {
+    "hp": 400,
+    "magicBlock": 60,
+    "moveRate": 4
+   }
+  },
+  {
+   "id": "2361",
+   "nome": "Dawnshroud",
+   "nome_cn": "炽阳法袍",
+   "tipo": "Defence",
+   "preco": 2700,
+   "componentes": [
+    "2305",
+    "2324"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmfb.png",
+   "atributos": {
+    "hp": 250,
+    "armor": 50,
+    "magicBlock": 30
+   }
+  },
+  {
+   "id": "2362",
+   "nome": "Amaranth's Twinguard",
+   "nome_cn": "永生花的双生守护",
+   "tipo": "Defence",
+   "preco": 3200,
+   "componentes": [
+    "2305",
+    "2309",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 50,
+    "magicBlock": 50
+   }
+  },
+  {
+   "id": "2363",
+   "nome": "Mantle of the Twelfth Hour",
+   "nome_cn": "午时斗篷",
+   "tipo": "Defence",
+   "preco": 2550,
+   "componentes": [
+    "2306",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wsdp.png",
+   "atributos": {
+    "hp": 600,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2366",
+   "nome": "Heartsteel",
+   "nome_cn": "心之钢",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2302",
+    "2306",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Heartsteel.png",
+   "atributos": {
+    "hp": 700,
+    "hpRegen": 150,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2367",
+   "nome": "Titanic Hydra",
+   "nome_cn": "巨型九头蛇",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2235",
+    "2302",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jxjts.png",
+   "atributos": {
+    "ad": 40,
+    "hp": 450
+   }
+  },
+  {
+   "id": "2372",
+   "nome": "Zeke's Convergence",
+   "nome_cn": "基克的聚合",
+   "tipo": "Defence",
+   "preco": 2400,
+   "componentes": [
+    "2301",
+    "2304",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jkdjh.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 25,
+    "magicBlock": 25,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2373",
+   "nome": "Kaenic Rookern",
+   "nome_cn": "败魔",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2309",
+    "2324"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bm.png",
+   "atributos": {
+    "hp": 350,
+    "magicBlock": 80,
+    "hpRegen": 100
+   }
+  },
+  {
+   "id": "2374",
+   "nome": "Yordle Trap",
+   "nome_cn": "约德尔诱捕装置",
+   "tipo": "Defence",
+   "preco": 2400,
+   "componentes": [
+    "2301",
+    "2304",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yordle_ybq.png",
+   "atributos": {
+    "hp": 200,
+    "armor": 20,
+    "magicBlock": 20,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2375",
+   "nome": "Hullbreaker",
+   "nome_cn": "破舰者",
+   "tipo": "Attack",
+   "preco": 3100,
+   "componentes": [
+    "2326",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjz.png",
+   "atributos": {
+    "ad": 50,
+    "hp": 400,
+    "moveRate": 5
+   }
+  },
+  {
+   "id": "2377",
+   "nome": "Radiant Virtue",
+   "nome_cn": "辉耀美德",
+   "tipo": "Defence",
+   "preco": 2650,
+   "componentes": [
+    "2301",
+    "2304",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hymd.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 30,
+    "magicBlock": 30,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2378",
+   "nome": "Overlord's Bloodmail",
+   "nome_cn": "霸王血铠",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2326",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3464.png",
+   "atributos": {
+    "ad": 30,
+    "hp": 450
+   }
+  },
+  {
+   "id": "2379",
+   "nome": "Knight's Vow",
+   "nome_cn": "骑士之誓",
+   "tipo": "Defence",
+   "preco": 2450,
+   "componentes": [
+    "2305",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_KnightsVow.png",
+   "atributos": {
+    "hp": 200,
+    "armor": 40,
+    "hpRegen": 100,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2380",
+   "nome": "Locket of the Iron Solari",
+   "nome_cn": "钢铁烈阳之匣",
+   "tipo": "Defence",
+   "preco": 2500,
+   "componentes": [
+    "2301",
+    "2304",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 30,
+    "magicBlock": 30,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2381",
+   "nome": "Shurelya's Battlesong",
+   "nome_cn": "舒瑞娅的战歌",
+   "tipo": "Support",
+   "preco": 2500,
+   "componentes": [
+    "2105",
+    "2189"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_srydzg.png",
+   "atributos": {
+    "magicAttack": 55,
+    "moveRate": 4,
+    "mpRegen": 50,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2383",
+   "nome": "Gargoyle Stoneplate",
+   "nome_cn": "石像鬼石板甲",
+   "tipo": "Defence",
+   "preco": 2900,
+   "componentes": [
+    "2302",
+    "2305",
+    "2309"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sxg.png",
+   "atributos": {
+    "hp": 200,
+    "armor": 45,
+    "magicBlock": 45,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2385",
+   "nome": "Hextech Rocketbelt",
+   "nome_cn": "海克斯科技火箭腰带",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2104",
+    "2136",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_hjyd.png",
+   "atributos": {
+    "hp": 250,
+    "magicAttack": 70,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2386",
+   "nome": "Zhonya's Hourglass",
+   "nome_cn": "中娅沙漏",
+   "tipo": "Spell",
+   "preco": 3300,
+   "componentes": [
+    "2124",
+    "2130"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png",
+   "atributos": {
+    "armor": 40,
+    "magicAttack": 110
+   }
+  },
+  {
+   "id": "2387",
+   "nome": "Mikael's Blessing",
+   "nome_cn": "米凯尔的祝福",
+   "tipo": "Support",
+   "preco": 2500,
+   "componentes": [
+    "2120",
+    "2306"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gg.png",
+   "atributos": {
+    "hp": 300,
+    "mpRegen": 50,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2403",
+   "nome": "Berserker's Greaves",
+   "nome_cn": "狂战士胫甲",
+   "tipo": "Active",
+   "preco": 1200,
+   "componentes": [
+    "2204",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
+   "atributos": {
+    "attackSpeed": 35,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2405",
+   "nome": "Mercury's Treads",
+   "nome_cn": "水银之靴",
+   "tipo": "Active",
+   "preco": 1200,
+   "componentes": [
+    "2302",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png",
+   "atributos": {
+    "hp": 150,
+    "magicBlock": 25,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2406",
+   "nome": "Plated Steelcaps",
+   "nome_cn": "铁板靴",
+   "tipo": "Active",
+   "preco": 1200,
+   "componentes": [
+    "2302",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png",
+   "atributos": {
+    "hp": 150,
+    "armor": 25,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2407",
+   "nome": "Ionian Boots of Lucidity",
+   "nome_cn": "明朗之靴",
+   "tipo": "Active",
+   "preco": 1000,
+   "componentes": [
+    "2113",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mlzx.png",
+   "atributos": {
+    "moveSpeed": 45,
+    "mpRegen": 50,
+    "haste": 15
+   }
+  },
+  {
+   "id": "2408",
+   "nome": "Gluttonous Greaves",
+   "nome_cn": "贪婪之靴",
+   "tipo": "Active",
+   "preco": 1000,
+   "componentes": [
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+   "atributos": {
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2409",
+   "nome": "Boots of Mana",
+   "nome_cn": "法力之靴",
+   "tipo": "Active",
+   "preco": 1200,
+   "componentes": [
+    "2104",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png",
+   "atributos": {
+    "magicAttack": 25,
+    "magicPene": 8,
+    "moveSpeed": 45,
+    "mpRegen": 75
+   }
+  },
+  {
+   "id": "2410",
+   "nome": "Boots of Dynamism",
+   "nome_cn": "爆发之靴",
+   "tipo": "Active",
+   "preco": 1200,
+   "componentes": [
+    "2201",
+    "2601"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ckx.png",
+   "atributos": {
+    "ad": 15,
+    "armorPene": 10,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2412",
+   "nome": "Gunmetal Greaves",
+   "nome_cn": "炮铜胫甲",
+   "tipo": "Active",
+   "preco": 2200,
+   "componentes": [
+    "2403"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ptjj.png",
+   "atributos": {
+    "attackSpeed": 50,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2413",
+   "nome": "Chainlaced Crushers",
+   "nome_cn": "带链碾碎者",
+   "tipo": "Active",
+   "preco": 2200,
+   "componentes": [
+    "2405"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dlnsz.png",
+   "atributos": {
+    "hp": 150,
+    "magicBlock": 30,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2414",
+   "nome": "Armored Advance",
+   "nome_cn": "装甲战靴",
+   "tipo": "Active",
+   "preco": 2200,
+   "componentes": [
+    "2406"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjzx.png",
+   "atributos": {
+    "hp": 150,
+    "armor": 30,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2415",
+   "nome": "Crimson Lucidity",
+   "nome_cn": "猩红明朗",
+   "tipo": "Active",
+   "preco": 2000,
+   "componentes": [
+    "2407"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xhml.png",
+   "atributos": {
+    "moveSpeed": 45,
+    "mpRegen": 75,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2416",
+   "nome": "不朽战靴",
+   "nome_cn": "不朽战靴",
+   "tipo": "Active",
+   "preco": 2000,
+   "componentes": [
+    "2408"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bxzx.png",
+   "atributos": {
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2417",
+   "nome": "Spellslinger's Shoes",
+   "nome_cn": "灵能使之靴",
+   "tipo": "Active",
+   "preco": 2200,
+   "componentes": [
+    "2409"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lns.png",
+   "atributos": {
+    "magicAttack": 35,
+    "magicPene": 18,
+    "magicPeneRate": 8,
+    "moveSpeed": 45,
+    "mpRegen": 100
+   }
+  },
+  {
+   "id": "2418",
+   "nome": "碎甲者之靴",
+   "nome_cn": "碎甲者之靴",
+   "tipo": "Active",
+   "preco": 2200,
+   "componentes": [
+    "2410"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjzzx.png",
+   "atributos": {
+    "ad": 20,
+    "armorPene": 10,
+    "armorPeneRate": 6,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "2601",
+   "nome": "Boots of Speed",
+   "nome_cn": "速度之靴",
+   "tipo": "Active",
+   "preco": 400,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sdzx.png",
+   "atributos": {
+    "moveSpeed": 25
+   }
+  },
+  {
+   "id": "2611",
+   "nome": "Redemption",
+   "nome_cn": "救赎",
+   "tipo": "Spell",
+   "preco": 2450,
+   "componentes": [
+    "2108",
+    "2120"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_jsss.png",
+   "atributos": {
+    "magicAttack": 40,
+    "mpRegen": 50,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2701",
+   "nome": "Stormsurge",
+   "nome_cn": "风暴狂涌",
+   "tipo": "Spell",
+   "preco": 2800,
+   "componentes": [
+    "2105",
+    "2136"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbky.png",
+   "atributos": {
+    "magicAttack": 90,
+    "magicPene": 15,
+    "moveRate": 6
+   }
+  },
+  {
+   "id": "2704",
+   "nome": "Abyssal Mask",
+   "nome_cn": "深渊面具",
+   "tipo": "Defence",
+   "preco": 2400,
+   "componentes": [
+    "2306",
+    "2309"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_symj_new.png",
+   "atributos": {
+    "hp": 350,
+    "magicBlock": 45,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2803",
+   "nome": "Unending Despair",
+   "nome_cn": "无终恨意",
+   "tipo": "Defence",
+   "preco": 3000,
+   "componentes": [
+    "2305",
+    "2306",
+    "2309"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 40,
+    "magicBlock": 40,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2804",
+   "nome": "Blackfire Torch",
+   "nome_cn": "黯炎火炬",
+   "tipo": "Spell",
+   "preco": 2800,
+   "componentes": [
+    "2127",
+    "2138"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
+   "atributos": {
+    "magicAttack": 80,
+    "mp": 500,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2806",
+   "nome": "Experimental Hexplate",
+   "nome_cn": "海克斯注力刚壁",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2204",
+    "2227",
+    "2326"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlgb.png",
+   "atributos": {
+    "ad": 35,
+    "hp": 400,
+    "attackSpeed": 20
+   }
+  },
+  {
+   "id": "2906",
+   "nome": "潜行药剂",
+   "nome_cn": "潜行药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_qx.png",
+   "atributos": {}
+  },
+  {
+   "id": "2907",
+   "nome": "军团药剂",
+   "nome_cn": "军团药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jt.png",
+   "atributos": {}
+  },
+  {
+   "id": "2908",
+   "nome": "水银药剂",
+   "nome_cn": "水银药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sy.png",
+   "atributos": {}
+  },
+  {
+   "id": "2909",
+   "nome": "闪现药剂",
+   "nome_cn": "闪现药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sx.png",
+   "atributos": {}
+  },
+  {
+   "id": "2910",
+   "nome": "重生药剂",
+   "nome_cn": "重生药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cs.png",
+   "atributos": {}
+  },
+  {
+   "id": "2911",
+   "nome": "驱散药剂",
+   "nome_cn": "驱散药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_qs.png",
+   "atributos": {}
+  },
+  {
+   "id": "2912",
+   "nome": "龙魂药剂",
+   "nome_cn": "龙魂药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lh.png",
+   "atributos": {}
+  },
+  {
+   "id": "2913",
+   "nome": "祖安药剂",
+   "nome_cn": "祖安药剂",
+   "tipo": "Recommend",
+   "preco": 100,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_za.png",
+   "atributos": {}
+  },
+  {
+   "id": "2963",
+   "nome": "Bloodletter's Curse",
+   "nome_cn": "放血者的诅咒",
+   "tipo": "Spell",
+   "preco": 2900,
+   "componentes": [
+    "2108",
+    "2123"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
+   "atributos": {
+    "hp": 350,
+    "magicAttack": 65,
+    "haste": 15
+   }
+  }
+ ]
+}
