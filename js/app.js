@@ -53,6 +53,12 @@ async function iniciar() {
     const r = await fetch("dados/vigia.json");
     if (r.ok) vigia = await r.json();
   } catch (e) { console.warn("vigia.json:", e); }
+  try {
+    // radar também é opcional; de outro dia (insights.py falhou hoje) não vale, os números contradiriam a página
+    const r = await fetch("dados/radar.json");
+    const x = r.ok ? await r.json() : null;
+    if (x?.data === dia.data) radar = x;
+  } catch (e) { console.warn("radar.json:", e); }
   for (const n of vigia.notas) // notas já vêm da mais nova para a mais antiga
     for (const [id, c] of Object.entries(n.campeoes || {})) (mudCamp[id] ??= []).push({ ...c, patch: n.patch, data: n.data, url: n.url });
   idPorSlug = Object.fromEntries(Object.entries(dia.campeoes).map(([id]) => [slug(id), id]));
@@ -65,6 +71,7 @@ async function iniciar() {
   $("#busca-i").oninput = (e) => { est.buscaItem = e.target.value; desenharItens(); };
   desenharItens();
   desenharPatch();
+  desenharRadar();
   window.addEventListener("hashchange", rotear);
   rotear();
 }

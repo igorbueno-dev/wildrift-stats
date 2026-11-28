@@ -26,6 +26,7 @@
 
   <nav class="abas" role="tablist">
     <button role="tab" aria-selected="true" data-aba="campeoes">Tier list</button>
+    <button role="tab" aria-selected="false" data-aba="radar">Radar</button>
     <button role="tab" aria-selected="false" data-aba="itens">Itens</button>
     <button role="tab" aria-selected="false" data-aba="patch">Patch</button>
   </nav>
@@ -38,6 +39,8 @@
     </div>
     <div class="tabela" id="tabela"></div>
   </section>
+
+  <section id="radar" class="radar" hidden></section>
 
   <section id="itens" hidden>
     <div class="filtros">
@@ -54,6 +57,7 @@
   <footer>
     Dados oficiais de ranqueada do servidor chinês (Tencent), atualizados todo dia. O meta global pode ser diferente.
     Tier (S+ a D) e posição vêm da própria Tencent; o critério exato não é publicado. ▲/▼ com número junto da posição: quanto o campeão subiu ou caiu desde o dia anterior.
+    No Radar, "Flexível" é um critério nosso, não um padrão do jogo; o corte de cada lista está no próprio bloco.
     As builds são escritas à mão (rascunho) e não são estatística.
     ▲ buff, ▼ nerf e ◆ ajuste marcam mudanças dos últimos 30 dias nas notas oficiais, classificadas automaticamente pelos números.
     <a href="https://github.com/igorbueno-dev/wildrift-stats">Código e dados</a>.
@@ -65,6 +69,7 @@
 <script src="js/itens.js"></script>
 <script src="js/patch.js"></script>
 <script src="js/campeao.js"></script>
+<script src="js/radar.js"></script>
 <script src="js/busca.js"></script>
 <script src="js/app.js"></script>
 </body>

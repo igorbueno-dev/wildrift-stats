@@ -151,6 +151,23 @@ a.camp:hover > span:not(.selo), a.camp:focus-visible > span:not(.selo) { text-de
 .item li b { font-variant-numeric: tabular-nums; }
 .comp { display: flex; gap: 4px; margin-top: 8px; align-items: center; font-size: 12px; color: var(--muted); }
 .comp img { width: 24px; height: 24px; border-radius: 4px; }
+/* Radar: um bloco por lista, uma linha por campeão (retrato, nome, números que justificam, valor-chave à direita) */
+.explica { margin: -4px 0 4px; color: var(--muted); font-size: 13px; }
+.radar > .resumo { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.radar-lista { list-style: none; margin: 0; padding: 0; }
+.radar-lista li + li { border-top: 1px solid var(--line); }
+.radar-lista a { color: inherit; text-decoration: none; display: block; }
+.radar-lista a:hover .radar-nome, .radar-lista a:focus-visible .radar-nome { text-decoration: underline; }
+.radar-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; min-height: 44px; }
+.radar-item img { width: 40px; height: 40px; border-radius: 8px; background: var(--chip); }
+.radar-txt { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.radar-nome { font-weight: 600; overflow-wrap: anywhere; }
+.radar-sub { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+.radar-sub .ico, .leitura .ico { width: 15px; height: 15px; vertical-align: -3px; margin-right: 3px; }
+.radar-valor { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.radar-valor b { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.radar-valor span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.selo.amostra { --sc: var(--t5); }
 footer { color: var(--muted); font-size: 12px; margin: 20px 0 8px; }
 footer a { color: inherit; }
 [hidden] { display: none !important; }

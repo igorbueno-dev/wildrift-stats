@@ -27,9 +27,9 @@ const ICONE = {
   pico: svg(`<path d="M2.5 20l7-12 4 6.5 2.5-4 5.5 9.5z"/><path d="M9.5 8V3.5l4 1.5-4 1.5"/>`),
 };
 
-const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0, visao: "grade" };
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0, visao: "grade", radarElo: "diamante" };
 let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
-const ABAS = ["campeoes", "itens", "patch"];
+const ABAS = ["campeoes", "radar", "itens", "patch"];
 // "Kai'Sa" -> "kaisa"; campeão ainda sem nome em inglês (nome em chinês) usa o id, senão dois deles dividiriam o mesmo endereço
 const slug = (id) => (dia.campeoes[id]?.nome ?? "").toLowerCase().replace(/[^a-z]/g, "") || id;
 const linkCamp = (id, conteudo) => dia.campeoes[id] ? `<a href="#campeao/${esc(slug(id))}">${conteudo}</a>` : conteudo;
