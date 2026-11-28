@@ -26,6 +26,7 @@ jobs:
           python coletar.py --teste
           python normalizar.py --teste
           python vigia.py --teste
+          python scripts/check_budgets.py --root .
       - name: coletar (falha se a Tencent mudar o formato ou os dados estiverem velhos)
         run: python coletar.py
       - name: normalizar
