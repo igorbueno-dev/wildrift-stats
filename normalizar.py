@@ -12,6 +12,7 @@ Uso:
 
 Elo 0 fica de fora: a página oficial não usa e o significado é desconhecido (ver NOTAS.md).
 """
+import datetime as dt
 import json
 import re
 import sys
@@ -35,7 +36,15 @@ def pastas_brutas(raw=None):
     """Pastas raw/AAAA-MM-DD com os três arquivos, em ordem; ignora raw/_rejeitado e dias incompletos."""
     raw = raw or RAIZ / "raw"
     return sorted(p for p in raw.iterdir()
-                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name) and all((p / f"{n}.json").exists() for n in ("ranking", "campeoes", "itens")))
+                  if data_valida(p.name) and all((p / f"{n}.json").exists() for n in ("ranking", "campeoes", "itens")))
+
+
+def data_valida(nome):
+    """Só AAAA-MM-DD de verdade: uma pasta como raw/2026-11-31 é ignorada em vez de derrubar o vigia."""
+    try:
+        return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", nome)) and dt.date.fromisoformat(nome) is not None
+    except ValueError:
+        return False
 
 
 def inteiro(v):
@@ -94,7 +103,7 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
     linhas, datas = [], set()
     for elo, rotulo_elo in ELOS.items():
         for rota, rotulo_rota in ROTAS.items():
-            for x in bruto["data"][elo][rota]:
+            for x in (bruto["data"].get(elo) or {}).get(rota) or []:  # elo ou rota ausente no reinício de temporada
                 datas.add(str(x["dtstatdate"]))
                 linhas.append({
                     "elo": rotulo_elo,
@@ -251,7 +260,10 @@ def teste():
             (raw / nome).mkdir()
             for n in ("ranking", "campeoes", "itens")[:arquivos]:
                 (raw / nome / f"{n}.json").write_text("{}", encoding="utf-8")
-        assert [p.name for p in pastas_brutas(raw)] == ["2026-11-27", "2026-11-28"]  # sem incompletas nem _rejeitado
+        (raw / "2026-11-31").mkdir()
+        for n in ("ranking", "campeoes", "itens"):
+            (raw / "2026-11-31" / f"{n}.json").write_text("{}", encoding="utf-8")
+        assert [p.name for p in pastas_brutas(raw)] == ["2026-11-27", "2026-11-28"]  # sem incompletas, _rejeitado nem data inválida
     print("autoverificação ok")
     return 0
 

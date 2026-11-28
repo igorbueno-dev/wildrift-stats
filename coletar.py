@@ -23,7 +23,7 @@ ELOS = ["1", "2", "3", "4"]  # o elo 0 não é usado (NOTAS.md); se a Tencent ti
 ROTAS = ["1", "2", "3", "4", "5"]
 MAX_ATRASO_DIAS = 2
 RAIZ = Path(__file__).resolve().parent / "raw"
-MAX_ROTAS_VAZIAS = 5  # de 20: uma reinicialização de temporada pode esvaziar um elo inteiro (5 rotas), mais que isso é resposta incompleta
+ELO_BASE = "1"  # Diamante+ sempre tem partidas; rota vazia nele = resposta incompleta. Nos outros elos, vazio é normal (início de temporada)
 # IncompleteRead e BadStatusLine (download cortado) não são OSError
 ERROS_REDE = (OSError, http.client.HTTPException)
 
@@ -72,7 +72,7 @@ def problema_linha(x):
 
 def data_dos_dados(j):
     """Data mais recente (AAAA-MM-DD) das linhas do ranking já decodificado."""
-    datas = {str(x["dtstatdate"]) for elo in ELOS for r in ROTAS for x in (j["data"][elo].get(r) or [])}
+    datas = {str(x["dtstatdate"]) for elo in ELOS for r in ROTAS for x in ((j["data"].get(elo) or {}).get(r) or [])}
     return dt.datetime.strptime(max(datas), "%Y%m%d").date().isoformat()
 
 
@@ -83,19 +83,26 @@ def _validar(nome, dados, hoje):
         if not isinstance(j, dict) or j.get("result") != 0 or not isinstance(j.get("data"), dict):
             return [f"resposta inesperada (result = {j.get('result') if isinstance(j, dict) else type(j).__name__!r})"], []
         d = j["data"]
-        linhas, vazias, datas = 0, 0, set()
+        linhas, datas = 0, set()
         for elo in ELOS:
+            # Diamante+ incompleto recusa o dia; Mestre+, Desafiante e Pico podem estar vazios ou ausentes
+            # (reinício de temporada) e só geram aviso
+            falta = erros if elo == ELO_BASE else avisos
             if not isinstance(d.get(elo), dict):
-                erros.append(f"elo {elo} ausente")
+                if d.get(elo) is not None or elo == ELO_BASE:
+                    falta.append(f"elo {elo} ausente ou em formato inesperado")
+                else:
+                    avisos.append(f"elo {elo} ausente")
                 continue
             for rota in ROTAS:
                 lista = d[elo].get(rota)
+                if lista is None:
+                    lista = []
                 if not isinstance(lista, list):
-                    erros.append(f"elo {elo} rota {rota} ausente")
+                    erros.append(f"elo {elo} rota {rota} em formato inesperado")
                     continue
                 if not lista:
-                    vazias += 1
-                    avisos.append(f"elo {elo} rota {rota} vazio")
+                    falta.append(f"elo {elo} rota {rota} vazio" + (": resposta incompleta" if elo == ELO_BASE else ""))
                 for x in lista:
                     problema = problema_linha(x)
                     if problema:
@@ -103,8 +110,6 @@ def _validar(nome, dados, hoje):
                     if isinstance(x, dict) and "dtstatdate" in x:
                         datas.add(str(x["dtstatdate"]))
                     linhas += 1
-        if vazias > MAX_ROTAS_VAZIAS:
-            erros.append(f"{vazias} de 20 listas vazias: resposta incompleta")
         if len(datas) > 1:
             erros.append(f"linhas com datas diferentes: {sorted(datas)}")
         if not erros:
@@ -160,6 +165,15 @@ def coletar(agora=None):
     except ERROS_REDE as e:
         ranking, erros, avisos = None, [f"falha ao baixar: {e}"], []
     relatar("ranking", erros, avisos, len(ranking or b""))
+    if erros and ranking is not None:
+        # se o dia mais recente dessa resposta já está guardado completo, uma resposta estranha na reserva não é falha
+        try:
+            ja = RAIZ / data_dos_dados(json.loads(ranking))
+            if all((ja / f"{n}.json").exists() for n in URLS):
+                print(f"::warning::resposta estranha, mas os dados de {ja.name} já estão guardados; nada a fazer")
+                return 0
+        except Exception:
+            pass
     if erros:
         # guarda o que veio, com os catálogos do mesmo momento, para dar para reprocessar o dia depois
         rejeitados.mkdir(parents=True, exist_ok=True)
@@ -226,11 +240,16 @@ def teste():
     erros, avisos = com({"strength_level": ""})  # tier vazio numa linha: aviso, não bloqueia
     assert not erros and any("tier/posição vazio" in a for a in avisos)
     assert any("datas diferentes" in e for e in com({"dtstatdate": "20261126"})[0])
-    quase_vazio = json.loads(json.dumps(bom))
-    for e in ("1", "2"):
-        for r in ROTAS[:3]:
-            quase_vazio["data"][e][r] = []
-    assert any("listas vazias" in e for e in validar("ranking", json.dumps(quase_vazio), hoje)[0])
+    reinicio = json.loads(json.dumps(bom))  # reinício de temporada: Desafiante e Pico vazios, Mestre+ ausente
+    for r in ROTAS:
+        reinicio["data"]["3"][r] = []
+    reinicio["data"]["4"] = {r: None for r in ROTAS}
+    del reinicio["data"]["2"]
+    erros, avisos = validar("ranking", json.dumps(reinicio), hoje)
+    assert not erros and len(avisos) == 11, (erros, avisos)
+    incompleto = json.loads(json.dumps(bom))
+    incompleto["data"]["1"]["5"] = []  # rota do Diamante+ vazia: recusa
+    assert any("resposta incompleta" in e for e in validar("ranking", json.dumps(incompleto), hoje)[0])
     erros, avisos = com({"strength_level": "9"})  # tier estranho numa linha: aviso, não bloqueia
     assert not erros and any("tier/posição" in a for a in avisos)
     erros, avisos = com([])  # rota vazia: aviso
@@ -249,8 +268,8 @@ def teste():
             velho["data"][e][r] = [dict(linha, dtstatdate="20261101")]
     assert any("dados velhos" in e for e in validar("ranking", json.dumps(velho), hoje)[0])
     sem_rota = json.loads(json.dumps(bom))
-    del sem_rota["data"]["4"]["5"]
-    assert any("elo 4 rota 5" in e for e in validar("ranking", json.dumps(sem_rota), hoje)[0])
+    del sem_rota["data"]["1"]["5"]
+    assert any("elo 1 rota 5" in e for e in validar("ranking", json.dumps(sem_rota), hoje)[0])
     assert validar("campeoes", json.dumps({"heroList": {str(i): {} for i in range(143)}}), hoje) == ([], [])
     assert validar("itens", json.dumps({"equipList": []}), hoje)[0]
     assert validar("itens", "null", hoje)[0]
@@ -270,6 +289,11 @@ def teste():
             assert coletar(noite) == 0
             assert sorted(p.name for p in RAIZ.iterdir()) == ["2026-11-27"]  # pasta = data dos dados
             assert coletar(noite) == 0  # mesmos dados: nada a fazer, nada reescrito
+            # resposta estranha numa reserva, com o dia já guardado: não é falha
+            estranha = json.loads(json.dumps(bom)); estranha["data"]["1"]["1"][0]["dtstatdate"] = "20261126"
+            respostas["ranking"] = json.dumps(estranha).encode()
+            assert coletar(dt.datetime(2026, 11, 28, 9, 17, tzinfo=dt.timezone.utc)) == 0
+            assert not (RAIZ / "_rejeitado").exists()
             # resposta ruim: vai para _rejeitado com os catálogos do momento e não toca na pasta do dia
             respostas["ranking"] = b'{"result": -1}'
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 1

@@ -77,7 +77,7 @@ Também extrai as mudanças de campeão de cada nota (732 em 76 notas). O vigia 
 Proposta aceita em 28/11/2026, com as cinco escolhas recomendadas. Pesquisa, telas e decisões em `docs/product/proposal.html`. O site passa a explicar o meta com números, em português, grátis e sem anúncio.
 - **Fase 1:** fundamentos que os concorrentes já resolvem (destaque no topo do campeão, abas de rota e elo, setas de mudança desde ontem, patch e data em todas as telas, tier list em grade de retratos, busca no cabeçalho, build em ordem com preço), tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados e contagem de visitas sem cookies.
 - **Fase 2:** tela Efeito do patch, gráfico diário na página do campeão e tela de quem mais sobe e cai, quando houver dias de coleta suficientes.
-- **Status:** plano de construção abaixo (28/11/2026). As suposições S1–S8 e as escolhas P1–P3 estão na seção "O plano" de `docs/product/proposal.html`, para o dono revisar antes da construção.
+- **Status:** plano aceito pelo dono em 28/11/2026 ("Aceito, pode construir"): suposições S1–S8 como estão, P1 GoatCounter, P2 cortes sugeridos, P3 letras S+ a D (`docs/product/proposal.html` § 10). Fase 1a em construção.
 
 ### Plano de construção (para quem constrói)
 
@@ -125,6 +125,16 @@ Origem de cada requisito: **[visto]** em uso pelos concorrentes, **[pedido]** pe
 - Fase 1a: todas as telas mostram patch e data. A tier list mostra a seta desde ontem a partir do segundo dia de dados e tem a visão em grade. A página do campeão abre com o destaque e as abas de rota/elo, e mostra a build em ordem com preço. Tudo isso passando nas medidas de navegador acima, com revisão limpa.
 - Fase 1b: `dados/radar.json` gerado no workflow, com um teste para cada regra. A tela Radar e a "Leitura rápida" leem esse arquivo. Visitas contadas sem cookies, e o rodapé diz isso.
 - Fase 2: o efeito do patch aparece para o primeiro patch com 5 dias de dados antes e depois. Campeão com mudança menor que a oscilação normal aparece como "sem efeito claro". O gráfico diário marca os patches.
+
+## Pendências aceitas da revisão independente
+
+Achados de gravidade baixa, registrados com o motivo de esperar e o que os traz de volta.
+| Rodada | Achado | Por que espera | Retomar quando |
+|---|---|---|---|
+| 004 | Mudança de catálogo datada pelo dia seguinte à pasta; erra se a Tencent atrasar ~20 h | Só troca a data de um alerta, não bloqueia nada | um alerta de "revisar" aparecer ou faltar no dia errado |
+| 004 | Dia cujo catálogo falhou nas 4 execuções fica incompleto e fora de `dados/`, sem aviso | Exige 4 falhas da CDN no mesmo dia; os bytes do ranking ficam guardados | aparecer uma pasta `raw/` incompleta |
+| 004 | Endereço ou formato novo do catálogo deixa a coleta vermelha todo dia até mudar o código | É barulhento (e-mail todo dia); a correção natural é ajustar o código | a primeira vez que acontecer |
+| 004 | Posição vazia aparece como "null" na tabela | Entra na fase 1a, que reescreve a página | merge da fase 1a |
 
 ## Riscos
 
