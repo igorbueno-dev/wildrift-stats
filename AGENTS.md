@@ -10,7 +10,7 @@ Duas seções. **A seção 1 é como construímos** (mecânica reaproveitável).
 
 ## 1.1 Stack
 
-Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`) · página estática sem dependências (`index.html`) · GitHub Actions (coleta 03h17 UTC, reserva 09h17) · GitHub Pages servindo o `main`. Sem banco, sem login, sem servidor.
+Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`) · página estática sem dependências (`index.html`) · GitHub Actions (coleta 03h17 UTC, reservas 09h17/15h17/21h17) · GitHub Pages servindo o `main`. Sem banco, sem login, sem servidor.
 
 ## 1.2 Testes e entrega
 

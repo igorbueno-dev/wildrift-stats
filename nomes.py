@@ -7,7 +7,7 @@ Fontes, em ordem de prioridade:
 
 Uso:
     python nomes.py                    # usa o snapshot mais recente em raw/
-    python nomes.py raw/2026-11-28     # usa um snapshot específico
+    python nomes.py raw/2026-11-27     # usa um snapshot específico
     python nomes.py --teste            # autoverificação
 
 Rodar a cada patch. Gera nomes_campeoes.json e nomes_itens.json e lista os pendentes.
@@ -18,7 +18,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from normalizar import pastas_brutas
+from normalizar import ultima_pasta
 
 RAIZ = Path(__file__).resolve().parent
 DDRAGON = "https://ddragon.leagueoflegends.com"
@@ -192,5 +192,5 @@ if __name__ == "__main__":
     if "--teste" in sys.argv:
         sys.exit(teste())
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pasta = Path(args[0]) if args else pastas_brutas()[-1]
+    pasta = ultima_pasta(args)
     sys.exit(main(pasta.resolve()))

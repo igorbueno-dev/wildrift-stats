@@ -1,6 +1,8 @@
 # Notas: campos dos dados da Tencent
 
-Snapshot de referência: `raw/2026-11-28/` (dados de `dtstatdate = 20261127`).
+Snapshot de referência: `raw/2026-11-27/` (dados de `dtstatdate = 20261127`).
+
+**Pastas de `raw/`:** o nome é a data dos dados que a Tencent informa (`dtstatdate`), não a data da coleta. Uma pasta com os três arquivos nunca é reescrita; a execução seguinte que recebe a mesma data não faz nada. Resposta recusada pela validação (ou download cortado) vai para `raw/_rejeitado/<hora UTC>/`, com os catálogos do mesmo momento, e não entra nos dados publicados. O catálogo de itens de uma pasta foi baixado no dia seguinte à data dela; o vigia data as mudanças de item por esse dia.
 Legenda: **confirmado** = lido no código da página oficial ou conferido nos dados; **provável** = inferido dos dados, falta prova.
 
 ## ranking.json (`hero_rank_list_v2`)

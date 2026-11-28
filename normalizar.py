@@ -7,7 +7,7 @@ Gera:
 
 Uso:
     python normalizar.py                  # snapshot mais recente em raw/
-    python normalizar.py raw/2026-11-28   # snapshot específico
+    python normalizar.py raw/2026-11-27   # snapshot específico
     python normalizar.py --teste          # autoverificação
 
 Elo 0 fica de fora: a página oficial não usa e o significado é desconhecido (ver NOTAS.md).
@@ -31,11 +31,28 @@ ESCALA = {
 HASTE = re.compile(r"冷却 \+(\d+) 技能急速")  # o campo "cd" vem sempre 0; a aceleração só aparece na descrição
 
 
-def pastas_brutas():
+def pastas_brutas(raw=None):
     """Pastas raw/AAAA-MM-DD com os três arquivos, em ordem; ignora raw/_rejeitado e dias incompletos."""
-    raw = RAIZ / "raw"
+    raw = raw or RAIZ / "raw"
     return sorted(p for p in raw.iterdir()
                   if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name) and all((p / f"{n}.json").exists() for n in ("ranking", "campeoes", "itens")))
+
+
+def inteiro(v):
+    """Tier e posição: a Tencent às vezes manda vazio; vira None e a página mostra um traço."""
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def ultima_pasta(args):
+    if args:
+        return Path(args[0])
+    pastas = pastas_brutas()
+    if not pastas:
+        sys.exit("Nenhum dia completo em raw/ (precisa de ranking, campeões e itens na mesma pasta AAAA-MM-DD).")
+    return pastas[-1]
 
 
 def ler(caminho):
@@ -78,16 +95,16 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
     for elo, rotulo_elo in ELOS.items():
         for rota, rotulo_rota in ROTAS.items():
             for x in bruto["data"][elo][rota]:
-                datas.add(x["dtstatdate"])
+                datas.add(str(x["dtstatdate"]))
                 linhas.append({
                     "elo": rotulo_elo,
                     "rota": rotulo_rota,
-                    "id": x["hero_id"],
+                    "id": str(x["hero_id"]),
                     "win": pct(x["win_rate"]),
                     "pick": pct(x["appear_rate"]),
                     "ban": pct(x["forbid_rate"]),
-                    "tier": int(x["strength_level"]),
-                    "posicao": int(x["strength"]),
+                    "tier": inteiro(x["strength_level"]),
+                    "posicao": inteiro(x["strength"]),
                 })
     d = max(datas)
     usados = sorted({l["id"] for l in linhas})
@@ -227,6 +244,14 @@ def teste():
             raise AssertionError("NaN deveria ser recusado")
         except ValueError:
             pass
+    assert inteiro("3") == 3 and inteiro("") is None and inteiro(None) is None
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp)
+        for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:
+            (raw / nome).mkdir()
+            for n in ("ranking", "campeoes", "itens")[:arquivos]:
+                (raw / nome / f"{n}.json").write_text("{}", encoding="utf-8")
+        assert [p.name for p in pastas_brutas(raw)] == ["2026-11-27", "2026-11-28"]  # sem incompletas nem _rejeitado
     print("autoverificação ok")
     return 0
 
@@ -236,5 +261,5 @@ if __name__ == "__main__":
     if "--teste" in sys.argv:
         sys.exit(teste())
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pasta = Path(args[0]) if args else pastas_brutas()[-1]
+    pasta = ultima_pasta(args)
     sys.exit(main(pasta.resolve()))

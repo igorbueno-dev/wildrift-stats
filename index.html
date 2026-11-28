@@ -230,7 +230,8 @@ function desenharTabela() {
   let linhas = dia.ranking.filter((l) => l.elo === est.elo && l.rota === est.rota);
   if (termo) linhas = linhas.filter((l) => buscavel(dia.campeoes[l.id]).includes(termo));
   const k = est.ordem, s = est.desc ? -1 : 1;
-  linhas.sort((a, b) => (a[k] - b[k]) * s || a.posicao - b.posicao);
+  const v = (x) => x ?? (s > 0 ? Infinity : -Infinity); // tier ou posição vazios vão para o fim
+  linhas.sort((a, b) => (v(a[k]) - v(b[k])) * s || v(a.posicao) - v(b.posicao));
 
   const cab = COLUNAS.map(([c, r]) => {
     const seta = est.ordem === c ? (est.desc ? " ↓" : " ↑") : "";
@@ -247,7 +248,7 @@ function desenharTabela() {
     html.push(`<div class="linha">
       <span class="pos">${l.posicao}</span>
       <a class="camp" href="#campeao/${esc(slug(l.id))}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
-      <span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
+      ${seloTier(l.tier)}
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
     </div>`);
   }
@@ -283,6 +284,11 @@ function desenharItens() {
       ${comp ? `<div class="comp">Receita: ${comp}</div>` : ""}
     </article>`;
   }).join("") || `<div class="vazio">Nenhum item encontrado.</div>`;
+}
+
+function seloTier(t, estilo = "") {
+  return t == null ? `<span class="tier" style="--tc:var(--t5);${estilo}" title="Tier não informado pela Tencent">–</span>`
+    : `<span class="tier" style="--tc:var(--t${t});${estilo}">T${t}</span>`;
 }
 
 function seloRecente(id) {
@@ -326,7 +332,7 @@ function mostrarCampeao(s) {
   const recente = seloRecente(id);
 
   const resumo = [
-    ref && `${nomeRota(ref.rota)} · <span class="tier" style="--tc:var(--t${ref.tier});padding:0 6px">T${ref.tier}</span> · ${fmt(ref.win)} de vitória (${ELOS.find(([v]) => v === ref.elo)[1]})`,
+    ref && `${nomeRota(ref.rota)} · ${seloTier(ref.tier, "padding:0 6px")} · ${fmt(ref.win)} de vitória (${ELOS.find(([v]) => v === ref.elo)[1]})`,
     recente && `<span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span>`,
   ].filter(Boolean).join(" ");
 
@@ -335,7 +341,7 @@ function mostrarCampeao(s) {
     rotas.map((r) => `<h3>${esc(nomeRota(r))}</h3>
     ${ELOS.map(([e, rot]) => {
       const l = linhas.find((x) => x.elo === e && x.rota === r);
-      return l ? `<div class="est"><span>${rot}</span><span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
+      return l ? `<div class="est"><span>${rot}</span>${seloTier(l.tier)}
         <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span></div>` : "";
     }).join("")}`).join("");
 
@@ -431,7 +437,11 @@ async function iniciar() {
   try {
     // builds são opcionais: se o arquivo faltar ou estiver quebrado, a tier list funciona igual
     const r = await fetch("builds.json");
-    if (r.ok) for (const b of (await r.json()).builds) buildPor[`${b.campeao}|${b.rota}`] = b;
+    // mesma checagem do normalizar.py: builds.json é editado à mão, e uma entrada torta não pode quebrar a página
+    const ok = (b) => b && typeof b.campeao === "string" && typeof b.rota === "string" && Array.isArray(b.itens)
+      && b.itens.every((i) => typeof i === "string") && ["revisado", "nota"].every((k) => b[k] === undefined || typeof b[k] === "string");
+    const lista = r.ok ? (await r.json()).builds : [];
+    if (Array.isArray(lista)) for (const b of lista.filter(ok)) buildPor[`${b.campeao}|${b.rota}`] = b;
   } catch (e) { console.warn("builds.json:", e); }
   try {
     // vigia também é opcional: sem ele, só faltam a aba Patch e os alertas

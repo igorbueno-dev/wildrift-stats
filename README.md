@@ -17,6 +17,6 @@ python vigia.py        # mudanças nos itens, notas da atualização e builds pa
 python nomes.py        # a cada patch: atualiza os nomes em inglês
 ```
 
-Python 3.9+, só biblioteca padrão. O GitHub Actions (`.github/workflows/coleta.yml`) roda a coleta às 03h17 UTC, com uma reserva às 09h17 para quando a Tencent atualiza tarde ou a primeira falha. Um dia já guardado nunca é reescrito, e o bruto é salvo antes de qualquer outra etapa.
+Python 3.9+, só biblioteca padrão. O GitHub Actions (`.github/workflows/coleta.yml`) roda a coleta às 03h17 UTC, com reservas às 09h17, 15h17 e 21h17 para quando a Tencent atualiza tarde ou uma execução falha. Um dia já guardado nunca é reescrito, e o bruto é salvo antes de qualquer outra etapa.
 
 Os dados são do servidor CN e podem diferir do meta global. Projeto pessoal, sem vínculo com a Riot ou a Tencent.

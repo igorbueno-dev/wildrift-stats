@@ -4,7 +4,10 @@ on:
   schedule:
     # minuto fora da hora cheia: o GitHub atrasa e às vezes descarta agendamentos na hora cheia
     - cron: "17 3 * * *" # depois da atualização da Tencent (~02h UTC)
-    - cron: "17 9 * * *" # reserva: pega o dia se a Tencent atualizou tarde ou a primeira falhou (raw/ nunca é reescrito)
+    # reservas: pegam o dia se a Tencent atualizou tarde ou uma execução falhou; num dia normal não fazem nada
+    - cron: "17 9 * * *"
+    - cron: "17 15 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch: # botão "Run workflow" para rodar na mão
 
 permissions:
@@ -56,5 +59,5 @@ jobs:
       - name: marcar a execução como falha quando a coleta falhou (o GitHub manda e-mail)
         if: steps.coleta.outcome != 'success'
         run: |
-          echo "::error::a coleta falhou; a resposta recusada está em raw/_rejeitado/ e a próxima execução tenta de novo"
+          echo "::error::a coleta falhou (resposta recusada ou download cortado; veja o log acima). O que veio fica em raw/_rejeitado/ e a próxima execução tenta de novo"
           exit 1

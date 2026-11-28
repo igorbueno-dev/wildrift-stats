@@ -49,10 +49,10 @@ Um coletor diário que guarda o ranking de campeões e os catálogos, com nomes 
 - **Feito**: `normalizar.py` gera `dados/AAAA-MM-DD.json` (pela data dos dados, não da coleta), `dados/ultimo.json` e `dados/itens.json` (catálogo com atributos já na escala certa). São 4 elos, não 5: o elo 0 ficou de fora porque o significado é desconhecido. Resultado: 730 linhas e 142 campeões em 27/11/2026.
 
 ### Fase 3: rodar sozinho, sem servidor (meio dia)
-- GitHub Actions com cron diário (03h17 UTC, reserva 09h17) roda o script e faz commit em `raw/` e `dados/`.
+- GitHub Actions com cron diário (03h17 UTC, reservas 09h17, 15h17 e 21h17) roda o script e faz commit em `raw/` e `dados/`.
 - GitHub Pages serve `dados/ultimo.json`. Custo zero, sem servidor.
 - **Saída**: 7 execuções verdes seguidas.
-- **No ar (28/11/2026)**: repositório https://github.com/igorbueno-dev/wildrift-stats. O workflow `.github/workflows/coleta.yml` roda às 03h17 UTC com reserva às 09h17 (também dá para rodar na mão), salva o bruto antes de tudo, roda a autoverificação e só faz commit se algo mudou. A primeira execução manual passou. Pages: https://igorbueno-dev.github.io/wildrift-stats/dados/ultimo.json. Falta acumular 7 execuções verdes seguidas.
+- **No ar (28/11/2026)**: repositório https://github.com/igorbueno-dev/wildrift-stats. O workflow `.github/workflows/coleta.yml` roda às 03h17 UTC com reservas às 09h17, 15h17 e 21h17 (também dá para rodar na mão), salva o bruto antes de tudo, roda a autoverificação e só faz commit se algo mudou. A primeira execução manual passou. Pages: https://igorbueno-dev.github.io/wildrift-stats/dados/ultimo.json. Falta acumular 7 execuções verdes seguidas.
 
 ### Fase 4: página (1 a 2 dias)
 - Uma página estática que lê `ultimo.json`: filtros de elo e rota, ordenação por win/pick/ban, ícones das URLs da Tencent (ou cópias locais, se o hotlink falhar).

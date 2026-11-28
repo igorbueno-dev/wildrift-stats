@@ -7,6 +7,7 @@ Uso:
 Sai com código 1 se algum arquivo falhar na validação (os bytes ficam em raw/_rejeitado/ para análise).
 """
 import datetime as dt
+import http.client
 import json
 import sys
 import time
@@ -22,6 +23,9 @@ ELOS = ["1", "2", "3", "4"]  # o elo 0 não é usado (NOTAS.md); se a Tencent ti
 ROTAS = ["1", "2", "3", "4", "5"]
 MAX_ATRASO_DIAS = 2
 RAIZ = Path(__file__).resolve().parent / "raw"
+MAX_ROTAS_VAZIAS = 5  # de 20: uma reinicialização de temporada pode esvaziar um elo inteiro (5 rotas), mais que isso é resposta incompleta
+# IncompleteRead e BadStatusLine (download cortado) não são OSError
+ERROS_REDE = (OSError, http.client.HTTPException)
 
 
 def baixar(url, tentativas=3):
@@ -30,7 +34,7 @@ def baixar(url, tentativas=3):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
-        except OSError:
+        except ERROS_REDE:
             if i == tentativas - 1:
                 raise
             time.sleep(5 * (i + 1))
@@ -46,17 +50,21 @@ def problema_linha(x):
     for campo in ("hero_id", "win_rate", "appear_rate", "forbid_rate", "strength", "strength_level", "dtstatdate"):
         if campo not in x:
             return "erro", f"campo {campo} ausente"
-    if not (isinstance(x["hero_id"], str) and x["hero_id"].isdigit()):
-        return "erro", f"hero_id fora do padrão: {x['hero_id']!r}"  # vira endereço e HTML na página
-    if not (isinstance(x["dtstatdate"], str) and len(x["dtstatdate"]) == 8 and x["dtstatdate"].isdigit()):
+    # aceita texto ou número inteiro (normalizar.py converte para texto); qualquer outra coisa vira endereço e HTML na página
+    if isinstance(x["hero_id"], bool) or not str(x["hero_id"]).isdigit():
+        return "erro", f"hero_id fora do padrão: {x['hero_id']!r}"
+    if isinstance(x["dtstatdate"], bool) or not (len(str(x["dtstatdate"])) == 8 and str(x["dtstatdate"]).isdigit()):
         return "erro", f"dtstatdate em formato inesperado: {x['dtstatdate']!r}"
     try:
         taxas = [float(x[c]) for c in ("win_rate", "appear_rate", "forbid_rate")]
-        nivel, forca = int(x["strength_level"]), int(x["strength"])
     except (TypeError, ValueError):
-        return "erro", "valor não numérico"
+        return "erro", "taxa não numérica"
     if not all(0 <= t <= 1 for t in taxas):  # também barra NaN e infinito
         return "erro", f"taxa fora de 0..1: {taxas}"
+    try:
+        nivel, forca = int(x["strength_level"]), int(x["strength"])
+    except (TypeError, ValueError):
+        return "aviso", "tier/posição vazio ou não numérico (aparece como \u2013)"
     if not 0 <= nivel <= 5 or forca < 1:
         return "aviso", f"tier/posição fora do esperado: {nivel}/{forca}"
     return None
@@ -64,7 +72,7 @@ def problema_linha(x):
 
 def data_dos_dados(j):
     """Data mais recente (AAAA-MM-DD) das linhas do ranking já decodificado."""
-    datas = [x["dtstatdate"] for elo in ELOS for r in ROTAS for x in (j["data"][elo].get(r) or [])]
+    datas = {str(x["dtstatdate"]) for elo in ELOS for r in ROTAS for x in (j["data"][elo].get(r) or [])}
     return dt.datetime.strptime(max(datas), "%Y%m%d").date().isoformat()
 
 
@@ -75,7 +83,7 @@ def _validar(nome, dados, hoje):
         if not isinstance(j, dict) or j.get("result") != 0 or not isinstance(j.get("data"), dict):
             return [f"resposta inesperada (result = {j.get('result') if isinstance(j, dict) else type(j).__name__!r})"], []
         d = j["data"]
-        linhas = 0
+        linhas, vazias, datas = 0, 0, set()
         for elo in ELOS:
             if not isinstance(d.get(elo), dict):
                 erros.append(f"elo {elo} ausente")
@@ -86,12 +94,19 @@ def _validar(nome, dados, hoje):
                     erros.append(f"elo {elo} rota {rota} ausente")
                     continue
                 if not lista:
+                    vazias += 1
                     avisos.append(f"elo {elo} rota {rota} vazio")
                 for x in lista:
                     problema = problema_linha(x)
                     if problema:
                         (erros if problema[0] == "erro" else avisos).append(f"elo {elo} rota {rota}: {problema[1]}")
+                    if isinstance(x, dict) and "dtstatdate" in x:
+                        datas.add(str(x["dtstatdate"]))
                     linhas += 1
+        if vazias > MAX_ROTAS_VAZIAS:
+            erros.append(f"{vazias} de 20 listas vazias: resposta incompleta")
+        if len(datas) > 1:
+            erros.append(f"linhas com datas diferentes: {sorted(datas)}")
         if not erros:
             if not linhas:
                 return ["nenhuma linha no ranking"], avisos
@@ -141,18 +156,27 @@ def coletar(agora=None):
     rejeitados = RAIZ / "_rejeitado" / agora.strftime("%Y-%m-%dT%H%M%SZ")
     try:
         ranking = baixar(URLS["ranking"])
-    except OSError as e:
-        print(f"[ERRO] ranking: falha ao baixar: {e}")
-        return 1
-    erros, avisos = validar("ranking", ranking, hoje)
-    relatar("ranking", erros, avisos, len(ranking))
+        erros, avisos = validar("ranking", ranking, hoje)
+    except ERROS_REDE as e:
+        ranking, erros, avisos = None, [f"falha ao baixar: {e}"], []
+    relatar("ranking", erros, avisos, len(ranking or b""))
     if erros:
+        # guarda o que veio, com os catálogos do mesmo momento, para dar para reprocessar o dia depois
         rejeitados.mkdir(parents=True, exist_ok=True)
-        (rejeitados / "ranking.json").write_bytes(ranking)
-        print(f"ranking guardado em {rejeitados} para análise")
+        if ranking is not None:
+            (rejeitados / "ranking.json").write_bytes(ranking)
+        for nome in ("campeoes", "itens"):
+            try:
+                (rejeitados / f"{nome}.json").write_bytes(baixar(URLS[nome]))
+            except ERROS_REDE as e:
+                print(f"[ERRO] {nome}: falha ao baixar: {e}")
+        print(f"resposta guardada em {rejeitados} para análise; a próxima execução tenta de novo")
         return 1
     pasta = RAIZ / data_dos_dados(json.loads(ranking))
     if all((pasta / f"{n}.json").exists() for n in URLS):
+        atraso = (hoje - dt.date.fromisoformat(pasta.name)).days
+        if atraso >= 2:
+            print(f"::warning::a Tencent ainda serve dados de {pasta.name} ({atraso} dias atrás)")
         print(f"dados de {pasta.name} já guardados; nada a fazer")
         return 0
     pasta.mkdir(parents=True, exist_ok=True)
@@ -165,7 +189,7 @@ def coletar(agora=None):
             continue
         try:
             dados = baixar(url)
-        except OSError as e:
+        except ERROS_REDE as e:
             print(f"[ERRO] {nome}: falha ao baixar: {e}")
             falhou = True
             continue
@@ -195,9 +219,18 @@ def teste():
         return validar("ranking", json.dumps(j), hoje)
 
     for ruim, trecho in [({"win_rate": "51.09"}, "fora de 0..1"), ({"win_rate": "NaN"}, "fora de 0..1"),
-                         ({"forbid_rate": "inf"}, "fora de 0..1"), ({"appear_rate": "x"}, "não numérico"),
-                         ({"hero_id": '1"><!--'}, "hero_id"), ({"hero_id": 10001}, "hero_id")]:
+                         ({"forbid_rate": "inf"}, "fora de 0..1"), ({"appear_rate": "x"}, "não numérica"),
+                         ({"hero_id": '1"><!--'}, "hero_id"), ({"hero_id": True}, "hero_id")]:
         assert any(trecho in e for e in com(ruim)[0]), ruim
+    assert com({"hero_id": 10001, "dtstatdate": 20261127}) == ([], [])  # número em vez de texto: aceito
+    erros, avisos = com({"strength_level": ""})  # tier vazio numa linha: aviso, não bloqueia
+    assert not erros and any("tier/posição vazio" in a for a in avisos)
+    assert any("datas diferentes" in e for e in com({"dtstatdate": "20261126"})[0])
+    quase_vazio = json.loads(json.dumps(bom))
+    for e in ("1", "2"):
+        for r in ROTAS[:3]:
+            quase_vazio["data"][e][r] = []
+    assert any("listas vazias" in e for e in validar("ranking", json.dumps(quase_vazio), hoje)[0])
     erros, avisos = com({"strength_level": "9"})  # tier estranho numa linha: aviso, não bloqueia
     assert not erros and any("tier/posição" in a for a in avisos)
     erros, avisos = com([])  # rota vazia: aviso
@@ -205,7 +238,11 @@ def teste():
     for resposta in ["não é json", "null", "[]", json.dumps({"result": -1})]:
         assert validar("ranking", resposta, hoje)[0], resposta  # nunca levanta exceção
     assert any("formato inesperado" in e for e in com({"dtstatdate": "2026-11-27"})[0])
-    assert any("no futuro" in e for e in com({"dtstatdate": "20991231"})[0])
+    futuro = json.loads(json.dumps(bom))
+    for e in ELOS:
+        for r in ROTAS:
+            futuro["data"][e][r] = [dict(linha, dtstatdate="20991231")]
+    assert any("no futuro" in e for e in validar("ranking", json.dumps(futuro), hoje)[0])
     velho = json.loads(json.dumps(bom))
     for e in ELOS:
         for r in ROTAS:
@@ -233,10 +270,15 @@ def teste():
             assert coletar(noite) == 0
             assert sorted(p.name for p in RAIZ.iterdir()) == ["2026-11-27"]  # pasta = data dos dados
             assert coletar(noite) == 0  # mesmos dados: nada a fazer, nada reescrito
-            # resposta ruim: vai para _rejeitado e não toca na pasta do dia
+            # resposta ruim: vai para _rejeitado com os catálogos do momento e não toca na pasta do dia
             respostas["ranking"] = b'{"result": -1}'
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 1
-            assert (RAIZ / "_rejeitado" / "2026-11-29T031700Z" / "ranking.json").exists()
+            assert sorted(p.name for p in (RAIZ / "_rejeitado" / "2026-11-29T031700Z").iterdir()) == ["campeoes.json", "itens.json", "ranking.json"]
+            # download cortado (não é OSError) vira falha tratada, sem exceção
+            respostas["ranking"] = http.client.IncompleteRead(b"{")
+            baixar = lambda url: (_ for _ in ()).throw(respostas["ranking"]) if url == URLS["ranking"] else respostas[[n for n, u in URLS.items() if u == url][0]]
+            assert coletar(dt.datetime(2026, 11, 29, 4, 0, tzinfo=dt.timezone.utc)) == 1
+            baixar = lambda url: respostas[[n for n, u in URLS.items() if u == url][0]]
             # dados novos no dia seguinte: pasta nova; catálogo inválido não entra na pasta do dia
             respostas["ranking"] = json.dumps(bom).replace("20261127", "20261128").encode()
             respostas["itens"] = b"null"

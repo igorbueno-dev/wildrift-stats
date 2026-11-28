@@ -62,10 +62,10 @@ def diferencas(antes, depois, data):
     return eventos
 
 
-def mudancas_catalogo():
+def mudancas_catalogo(raw=None):
     # shortcut: relê todos os dias a cada execução (~200 KB por dia); se ficar lento, guardar o último catálogo visto.
     eventos, anterior = [], None
-    for pasta in pastas_brutas():
+    for pasta in pastas_brutas(raw):
         try:
             atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
         except (ValueError, KeyError, TypeError) as e:
@@ -73,7 +73,10 @@ def mudancas_catalogo():
             print(f"::warning::catálogo de {pasta.name} ilegível, dia pulado: {e}")
             continue
         if anterior is not None:
-            eventos += diferencas(anterior, atual, pasta.name)
+            # a pasta tem a data dos dados do ranking; o catálogo foi baixado no dia seguinte, e é essa a data
+            # que se compara com o "revisado" das builds (senão a mudança passaria por antiga e não alertaria)
+            baixado = (dt.date.fromisoformat(pasta.name) + dt.timedelta(days=1)).isoformat()
+            eventos += diferencas(anterior, atual, baixado)
         anterior = atual
     return eventos
 
@@ -342,6 +345,18 @@ def teste():
     assert classificar(misto) == "ajuste"
     assert classificar({"resumo": ["We're toning down her laning."], "mudancas": [{"titulo": "W", "linhas": ["Removed bonus"]}]}) == "nerf"
     assert chave_campeao("Nunu & Willump") == chave_campeao("NUNU & WILLUMP") == "nunuwillump"
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp)
+        for dia, preco in [("2026-11-27", "3000"), ("2026-11-28", "3100")]:
+            (raw / dia).mkdir()
+            for n in ("ranking", "campeoes"):
+                (raw / dia / f"{n}.json").write_text("{}", encoding="utf-8")
+            (raw / dia / "itens.json").write_text(json.dumps({"equipList": [dict(item, equipId="10", price=preco)]}), encoding="utf-8")
+        ev = mudancas_catalogo(raw)
+        # pasta 2026-11-28 = dados de 28/11, baixados em 29/11: a mudança conta a partir de 29/11
+        assert [(e["data"], e["campos"]["preco"]) for e in ev] == [("2026-11-29", [3000, 3100])], ev
+        assert alertas([{"campeao": "Caitlyn", "rota": "atirador", "itens": ["Infinity Edge"], "revisado": "2026-11-28"}], ev, [], {"Infinity Edge": "10"})
     assert versao_leitor({"campeoes": {}}) == 1 and versao_leitor({"itens": {}}) == 0
     assert versao_leitor({"campeoes": {}, "leitor": LEITOR}) == LEITOR
     # notas_atualizadas: falha de qualquer tipo na lista ou numa nota vira aviso e mantém o cache
