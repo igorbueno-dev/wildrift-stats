@@ -1,3 +1,15 @@
+// Contagem de visitas sem cookies (GoatCounter, proposta P1). Vazio = nada é carregado e o rodapé não fala de contagem.
+// Para ligar: o código da conta criada pelo dono (o "meusite" de meusite.goatcounter.com).
+const GOATCOUNTER = "";
+if (GOATCOUNTER) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+  document.head.append(s);
+  document.getElementById("visitas").hidden = false;
+}
+
 const ELOS = [["diamante", "Diamante+"], ["mestre", "Mestre+"], ["desafiante", "Desafiante"], ["pico", "Pico do Rift"]];
 const ROTAS = [["topo", "Topo"], ["selva", "Selva"], ["meio", "Meio"], ["atirador", "Atirador"], ["suporte", "Suporte"]];
 const TIPOS = [["", "Todos"], ["Attack", "Ataque"], ["Spell", "Magia"], ["Defence", "Defesa"], ["Support", "Suporte"], ["Active", "Botas"], ["Recommend", "Especial"]];
