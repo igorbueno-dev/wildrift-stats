@@ -134,7 +134,7 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
 <div class="pagina">
   <div class="eyebrow">Proposta · Wild Rift Stats</div>
   <h1>Radar do Rift: o site que explica o meta, não só lista</h1>
-  <p class="meta">Atualizada em 28/11/2026. Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
+  <p class="meta">Atualizada em 28/11/2026, com a seção "O que já funciona nos concorrentes". Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
 
   <div class="resumo leitura">
     <div><b>Recomendação em uma frase.</b> Em vez de competir como "mais uma tier list em português", que o Wild Legends e o Wild Rift Core já fazem, o produto passa a <b>explicar o meta com números</b>: quanto cada patch mexeu em cada campeão, quem rende mais no alto elo do que no seu, quem é banido sem precisar e quem vence muito sendo pouco escolhido. Sem anúncio.</div>
@@ -186,6 +186,31 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
     <div class="card"><h3>Nada além do jogo</h3><div class="rot">Ganha em</div><p>Zero esforço; segundo a Riot, a maioria compra o próximo item recomendado (E12).</p><div class="rot">Falha em</div><p>Não diz quem está forte nem por quê. A página oficial chinesa existe, mas só em chinês (E7).</p></div>
   </div>
 
+  <h3>O que já funciona nos concorrentes e vale replicar</h3>
+  <p class="leitura">Análise feita a pedido do dono ("nosso produto ainda está muito bruto"), olhando as páginas no tamanho de computador e de celular, em 28/11/2026. São padrões de interface, não conteúdo deles. Custo = horas de construção num site estático com os dados que temos (<span class="tipo inf">inferência</span>).</p>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>Padrão</th><th>Onde funciona</th><th>Por que funciona para o jogador</th><th>Custo</th><th>Fase</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>Seta de mudança desde ontem (posição e tier) na tier list</td><td>Wild Legends, /ranking</td><td>"Quem está subindo" se lê de relance</td><td class="num">2–3 h</td><td>1</td></tr>
+      <tr><td>R2</td><td>Destaque no topo do campeão: retrato grande, selo de tier, selo de buff/nerf e blocos grandes de vitória, escolha e ban com a posição no ranking</td><td>WR-META, Wild Rift Core, Wild Legends</td><td>Todos os números que importam num lugar só</td><td class="num">3–4 h</td><td>1</td></tr>
+      <tr><td>R3</td><td>Abas de rota e seletor de elo dentro da página do campeão, mostrando uma combinação por vez</td><td>Wild Legends, Wild Rift Core</td><td>Troca a tabela longa por uma resposta direta</td><td class="num">2–3 h</td><td>1</td></tr>
+      <tr><td>R4</td><td>Patch e data de atualização no cabeçalho de todas as telas</td><td>os quatro</td><td>Confiança: sei de quando é o número</td><td class="num">1 h</td><td>1</td></tr>
+      <tr><td>R5</td><td>Gráfico pequeno de vitória, escolha e ban por dia no campeão, com o patch marcado</td><td>Wild Legends, WildRiftFire</td><td>Diz se o número é tendência ou ruído</td><td class="num">4–6 h</td><td>2</td></tr>
+      <tr><td>R6</td><td>Tela de "quem mais subiu e caiu": cartões dos extremos e uma tabela ordenada</td><td>Wild Rift Core, /meta-trends</td><td>Conta uma história com os mesmos dados</td><td class="num">4–6 h</td><td>2 (junto com o Radar)</td></tr>
+      <tr><td>R7</td><td>Tier list como grade de retratos por tier (S, A, B, C), alternável com a tabela</td><td>Wild Legends, /tier-list</td><td>Ler rostos é mais rápido que ler tabela</td><td class="num">3–4 h</td><td>1</td></tr>
+      <tr><td>R8</td><td>Busca no cabeçalho, com retrato, em todas as telas</td><td>WildRiftFire, Wild Rift Core</td><td>Chega a qualquer campeão de qualquer lugar</td><td class="num">2 h</td><td>1</td></tr>
+      <tr><td>R9</td><td>Build como ícones em ordem com setas, preço em cada item e total</td><td>Wild Rift Core, Wild Legends</td><td>A ordem de compra fica óbvia</td><td class="num">2 h</td><td>1</td></tr>
+      <tr><td>R10</td><td>Comparar campeões num gráfico, com a escolha guardada no endereço</td><td>Wild Rift Core, WildRiftFire</td><td>Permite compartilhar uma comparação</td><td class="num">6–8 h</td><td>depois</td></tr>
+    </tbody>
+  </table></div>
+  <p class="leitura"><b>As três fraquezas mais visíveis do site hoje</b> (<span class="tipo obs">observado</span> no nosso site em 28/11/2026):</p>
+  <ol class="leitura">
+    <li><b>Guardamos histórico diário e não mostramos nada dele.</b> Todo concorrente usa o tempo como gancho principal.</li>
+    <li><b>A página do campeão não tem destaque.</b> Retrato pequeno, uma linha cinza, uma tabela por elo; as notas de patch ocupam a maior parte da tela; a build não mostra ordem nem preço.</li>
+    <li><b>Parece uma planilha sem identidade.</b> Sem marca, sem selo de patch, sem ícones de rota e elo; no celular os botões de elo quebram em duas linhas e os selos viram pontos sem legenda.</li>
+  </ol>
+  <p class="leitura"><b>O que não copiar:</b> anúncio no caminho (vídeo fixo, banner, anúncio entre gráfico e tabela, aviso de "assista um anúncio para continuar"), histórico atrás de assinatura, tabela que rola de lado no celular, introdução longa antes da lista, 11 abas e uma "nota do campeão" sem explicação.</p>
+
   <h2><span class="n">3</span>Segmento</h2>
   <p class="leitura">Notas de 1 a 5 em cada critério. São <span class="tipo inf">inferência</span> minha a partir de E1 a E13, não medição.</p>
   <div class="rolar"><table>
@@ -216,7 +241,10 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
   <div class="leitura">
     <p><b>Uma direção:</b> o site vira o <b>Radar do Rift</b>, que mostra o que mudou no meta e por quê, em português, sem anúncio. A tier list continua, mas deixa de ser o produto e passa a ser a porta de entrada.</p>
     <h3>O que a primeira versão faz, em duas fases</h3>
-    <p>Fase 1 usa os dados de hoje. Fase 2 precisa de alguns dias de coleta antes e depois de um patch (E17), por isso vem em seguida.</p>
+    <p>Fase 1 usa os dados de hoje e traz os fundamentos que os concorrentes já resolvem (R1 a R4, R7 a R9). Fase 2 precisa de alguns dias de coleta antes e depois de um patch (E17), por isso vem em seguida, junto com o gráfico diário (R5) e a tela de quem sobe e cai (R6).</p>
+    <ul>
+      <li><b>Fundamentos</b> (fase 1, 15–19 h): destaque no topo do campeão, abas de rota e elo, setas de mudança desde ontem, patch e data em todas as telas, tier list em grade de retratos, busca no cabeçalho, build em ordem com preço. Corrige as três fraquezas acima.</li>
+    </ul>
     <ul>
       <li><b>Radar</b> (tela nova, fase 1): quatro listas calculadas dos dados de hoje. <i>Rende mais no alto elo</i> (Pico do Rift contra Diamante+), <i>Banido sem precisar</i> (ban alto, vitória comum), <i>Joia escondida</i> (vitória alta, escolha baixa) e <i>Flexível</i> (forte em duas rotas). Cada item com aviso quando a escolha é baixa demais para confiar. Visto em: nossos dados (E14, E15). Pedido por: ninguém ainda, é suposição testada em H2.</li>
       <li><b>Efeito do patch</b> (tela nova, <b>fase 2</b>): para cada patch, os campeões alterados com a vitória média nos dias antes e depois, e a diferença. Só aparece quando houver dias suficientes; até lá, mostra "medindo". Lacuna observada em E5.</li>
@@ -230,7 +258,7 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
       <li>App, contas, comentários, outros idiomas: nenhum pedido observado. Voltam com pedido de usuário real.</li>
       <li>Cobrança: a decisão D2 é sua; a recomendação é testar retorno antes.</li>
     </ul>
-    <p><b>Tamanho:</b> cerca de 16 a 24 horas de construção (estimativa), em duas fases. Não adiciona serviço novo: tudo roda no workflow diário e na página estática que já existem. Se D3 for "sim", soma um serviço de contagem de visitas.</p>
+    <p><b>Tamanho:</b> cerca de 39 a 55 horas de construção (estimativa): fase 1 com 26 a 34 horas (fundamentos, Radar, leitura rápida e clareza), fase 2 com 16 a 24 horas (efeito do patch, gráfico diário e quem sobe e cai). Não adiciona serviço novo: tudo roda no workflow diário e na página estática que já existem. Se D3 for "sim", soma um serviço de contagem de visitas.</p>
     <p><b>Por que esta e não outra:</b> competir em português e histórico é chegar atrasado (E1, E3, E17). O efeito medido do patch e a comparação entre elos usam exatamente o que temos (dados oficiais diários) e ninguém publica (E5, E16).</p>
   </div>
 
@@ -240,11 +268,11 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
     <div></div><div class="eixo">Pouco esforço</div><div class="eixo">Esforço médio</div><div class="eixo">Muito esforço</div>
     <div class="eixo">Alto impacto</div>
     <div class="cel primeiro"><span class="marca-primeiro">Fazer primeiro</span><span class="chip feito">Clareza dos dados (2–3 h)</span></div>
-    <div class="cel primeiro"><span class="marca-primeiro">Fazer primeiro</span><span class="chip feito">Radar: 4 listas (6–8 h)</span><span class="chip feito">Leitura rápida no campeão (3–4 h)</span></div>
+    <div class="cel primeiro"><span class="marca-primeiro">Fazer primeiro</span><span class="chip feito">Fundamentos R1–R4, R7–R9 (15–19 h)</span><span class="chip feito">Radar: 4 listas (6–8 h)</span><span class="chip feito">Leitura rápida no campeão (3–4 h)</span></div>
     <div class="cel"><span class="marca-primeiro" style="color:var(--suave)">Fase 2</span><span class="chip">Efeito do patch (8–12 h, depende de histórico)</span></div>
     <div class="eixo">Médio</div>
     <div class="cel"><span class="chip">Medir uso (2–3 h, D3)</span></div>
-    <div class="cel"><span class="chip">Gráfico de tendência no campeão (4–6 h)</span></div>
+    <div class="cel"><span class="chip">Gráfico diário R5 e quem sobe e cai R6 (8–12 h, fase 2)</span><span class="chip">Comparação R10 (depois)</span></div>
     <div class="cel"><span class="chip fora">App próprio</span></div>
     <div class="eixo">Baixo</div>
     <div class="cel"><span class="chip fora">Outros idiomas</span></div>

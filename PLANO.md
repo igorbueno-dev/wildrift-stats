@@ -75,8 +75,8 @@ Também extrai as mudanças de campeão de cada nota (732 em 76 notas). O vigia 
 ## Próxima etapa: Radar do Rift
 
 Proposta aceita em 28/11/2026, com as cinco escolhas recomendadas. Pesquisa, telas e decisões em `docs/product/proposal.html`. O site passa a explicar o meta com números, em português, grátis e sem anúncio.
-- **Fase 1:** tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados (patch, data, amostra pequena) e contagem de visitas sem cookies.
-- **Fase 2:** tela Efeito do patch, quando houver dias de coleta antes e depois de um patch.
+- **Fase 1:** fundamentos que os concorrentes já resolvem (destaque no topo do campeão, abas de rota e elo, setas de mudança desde ontem, patch e data em todas as telas, tier list em grade de retratos, busca no cabeçalho, build em ordem com preço), tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados e contagem de visitas sem cookies.
+- **Fase 2:** tela Efeito do patch, gráfico diário na página do campeão e tela de quem mais sobe e cai, quando houver dias de coleta suficientes.
 - **Status:** falta o plano de construção, que começa pelas suposições que o dono precisa revisar.
 
 ## Riscos
