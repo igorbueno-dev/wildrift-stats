@@ -70,7 +70,6 @@ def problema_linha(x):
     return None
 
 
-HORA_ULTIMA_RESERVA = 21  # UTC; a execução das 21h17 aceita o dia mesmo com elos altos ainda atrasados
 
 
 def datas_altas(j):
@@ -209,23 +208,27 @@ def coletar(agora=None):
         print(f"resposta guardada em {rejeitados} para análise; a próxima execução tenta de novo")
         return 1
     pasta = RAIZ / data_dos_dados(json.loads(ranking))
+    base = dt.date.fromisoformat(pasta.name)
+    # Tencent no meio da atualização: elos altos ainda em 1–2 dias antes do Diamante+ (data bem mais antiga é reinício)
+    atrasado = lambda j: any(0 < (base - d).days <= MAX_ATRASO_DIAS for d in datas_altas(j))
     if all((pasta / f"{n}.json").exists() for n in URLS):
+        # o dia foi guardado na primeira resposta válida (nunca espera: uma reserva pulada perderia o dia).
+        # Se aquela tinha elos altos atrasados e esta veio completa, guarda esta num arquivo extra, que o
+        # normalizar.py prefere; nada é reescrito.
+        completo = pasta / "ranking-completo.json"
+        if (not completo.exists() and not atrasado(json.loads(ranking))
+                and atrasado(json.loads((pasta / "ranking.json").read_bytes()))):
+            completo.write_bytes(ranking)
+            print(f"elos altos de {pasta.name} completos agora: guardado {completo.name}")
+            return 0
         atraso = (hoje - dt.date.fromisoformat(pasta.name)).days
         if atraso >= 2:
             print(f"::warning::a Tencent ainda serve dados de {pasta.name} ({atraso} dias atrás)")
         print(f"dados de {pasta.name} já guardados; nada a fazer")
         return 0
-    # Tencent no meio da atualização: Diamante+ já no dia novo, elos altos ainda no anterior. Guardar agora
-    # trancaria o dia com os elos altos descartados; então espera a próxima reserva (a das 21h aceita o que tiver).
-    # Datas bem mais antigas (reinício de temporada) não contam aqui.
-    base = dt.date.fromisoformat(pasta.name)
-    atrasados = sorted(d for d in datas_altas(json.loads(ranking)) if 0 < (base - d).days <= MAX_ATRASO_DIAS)
-    if atrasados and agora.hour < HORA_ULTIMA_RESERVA:
-        rejeitados.mkdir(parents=True, exist_ok=True)
-        (rejeitados / "ranking.json").write_bytes(ranking)
-        print(f"::warning::Tencent no meio da atualização (elos altos em {atrasados[0]}, Diamante+ em {base}); "
-              f"a próxima reserva tenta de novo")
-        return 0
+    if atrasado(json.loads(ranking)):
+        print(f"::warning::elos altos ainda em data anterior ao Diamante+ ({base}); guardando assim mesmo. "
+              f"Uma reserva com os elos altos completos guarda ranking-completo.json")
     pasta.mkdir(parents=True, exist_ok=True)
     if not (pasta / "ranking.json").exists():
         (pasta / "ranking.json").write_bytes(ranking)
@@ -338,15 +341,19 @@ def teste():
             # Tencent congelada: mesmo dia guardado, mas 4 dias depois tem que falhar (e mandar e-mail)
             respostas["ranking"] = json.dumps(bom).encode()
             assert coletar(dt.datetime(2026, 12, 1, 3, 17, tzinfo=dt.timezone.utc)) == 1
-            # meio de atualização: elos altos um dia atrás às 03h17 → não guarda; às 21h17 → guarda
+            # meio de atualização: elos altos um dia atrás às 03h17 → guarda já (nunca espera);
+            # às 09h17 chega completo → ranking-completo.json, sem reescrever o ranking.json
             meio = json.loads(json.dumps(bom))
             for r in ROTAS:
                 meio["data"]["1"][r] = [dict(linha, dtstatdate="20261128")]
             respostas["ranking"] = json.dumps(meio).encode()
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 0
-            assert not (RAIZ / "2026-11-28").exists()
-            assert coletar(dt.datetime(2026, 11, 29, 21, 17, tzinfo=dt.timezone.utc)) == 0
-            assert (RAIZ / "2026-11-28" / "ranking.json").exists()
+            primeiro = (RAIZ / "2026-11-28" / "ranking.json").read_bytes()
+            inteiro_dia = json.dumps(bom).replace("20261127", "20261128").encode()
+            respostas["ranking"] = inteiro_dia
+            assert coletar(dt.datetime(2026, 11, 29, 9, 17, tzinfo=dt.timezone.utc)) == 0
+            assert (RAIZ / "2026-11-28" / "ranking-completo.json").read_bytes() == inteiro_dia
+            assert (RAIZ / "2026-11-28" / "ranking.json").read_bytes() == primeiro
             import shutil
             shutil.rmtree(RAIZ / "2026-11-28")  # o resto do teste espera o dia 28 ainda não guardado
             # resposta ruim: vai para _rejeitado com os catálogos do momento e não toca na pasta do dia

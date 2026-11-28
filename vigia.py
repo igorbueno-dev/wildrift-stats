@@ -45,7 +45,8 @@ def diferencas(antes, depois, data):
     """Compara dois catálogos ({id: resumo}) e devolve a lista de mudanças daquele dia."""
     eventos = []
     # ordem numérica quando o id é número; um id estranho vai para o fim em vez de derrubar o vigia
-    numero = lambda i: re.fullmatch(r"[0-9]+", str(i)) is not None  # isdigit() aceitaria "²", que int() recusa
+    # isdigit() aceitaria "²", que int() recusa; e int() recusa textos com mais de 4300 dígitos
+    numero = lambda i: re.fullmatch(r"[0-9]{1,18}", str(i)) is not None
     for i in sorted(set(antes) | set(depois), key=lambda i: (not numero(i), int(i) if numero(i) else 0, str(i))):
         if i not in antes:
             eventos.append({"data": data, "id": i, "tipo": "novo"})

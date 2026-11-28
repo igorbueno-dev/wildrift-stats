@@ -2,7 +2,7 @@
 
 Snapshot de referência: `raw/2026-11-27/` (dados de `dtstatdate = 20261127`).
 
-**Pastas de `raw/`:** o nome é a data dos dados que a Tencent informa (`dtstatdate`), não a data da coleta. Uma pasta com os três arquivos nunca é reescrita; a execução seguinte que recebe a mesma data não faz nada, a não ser que essa data tenha mais de 2 dias (Tencent congelada): aí a execução falha e manda e-mail. Fora do Diamante+, linhas de outra data ou com valor inválido são descartadas pelo `normalizar.py` com aviso; item do catálogo com campo inválido também. Se os elos altos vierem com a data do dia anterior ao Diamante+ (Tencent no meio da atualização), a resposta vai para `_rejeitado/` com aviso e as reservas tentam de novo; a das 21h17 UTC aceita o que tiver. Se mais de 5% dos itens (mínimo 5) forem inválidos, é formato novo: `dados/itens.json` fica como estava e o vigia pula o dia, em vez de publicar um catálogo vazio. Resposta recusada pela validação (ou download cortado) vai para `raw/_rejeitado/<hora UTC>/`, com os catálogos do mesmo momento, e não entra nos dados publicados. O catálogo de itens de uma pasta foi baixado no dia seguinte à data dela; o vigia data as mudanças de item por esse dia.
+**Pastas de `raw/`:** o nome é a data dos dados que a Tencent informa (`dtstatdate`), não a data da coleta. Uma pasta com os três arquivos nunca é reescrita; a execução seguinte que recebe a mesma data não faz nada, a não ser que essa data tenha mais de 2 dias (Tencent congelada): aí a execução falha e manda e-mail. Fora do Diamante+, linhas de outra data ou com valor inválido são descartadas pelo `normalizar.py` com aviso; item do catálogo com campo inválido também. Se os elos altos vierem 1–2 dias atrás do Diamante+ (Tencent no meio da atualização), o dia é guardado assim mesmo, com aviso; se uma reserva depois trouxer os elos altos completos, ela grava `ranking-completo.json` na mesma pasta (nada é reescrito) e o `normalizar.py` usa esse arquivo. Se mais de 5% dos itens (mínimo 5) forem inválidos, é formato novo: `dados/itens.json` fica como estava e o vigia pula o dia, em vez de publicar um catálogo vazio. Resposta recusada pela validação (ou download cortado) vai para `raw/_rejeitado/<hora UTC>/`, com os catálogos do mesmo momento, e não entra nos dados publicados. O catálogo de itens de uma pasta foi baixado no dia seguinte à data dela; o vigia data as mudanças de item por esse dia.
 Legenda: **confirmado** = lido no código da página oficial ou conferido nos dados; **provável** = inferido dos dados, falta prova.
 
 ## ranking.json (`hero_rank_list_v2`)
@@ -57,7 +57,7 @@ Os atributos vêm em escala interna. Conferido contra a descrição de todos os 
 - O nome do arquivo usa a data dos dados (`dtstatdate`). Coletar duas vezes no mesmo dia sobrescreve o mesmo arquivo.
 - Conferido: Garen Diamante+ topo bate com o endpoint por campeão (`hero_rank_data_v2`).
 
-`itens.json`: `{"itens": [{"id", "nome", "nome_cn", "tipo", "preco", "componentes": [ids], "icone", "atributos": {...}}]}`.
+`itens.json`: `{"data": "AAAA-MM-DD", "itens": [{"id", "nome", "nome_cn", "tipo", "preco", "componentes": [ids], "icone", "atributos": {...}}]}`. `data` é o dia do catálogo; se ele ficou congelado (formato novo), é anterior à data do ranking.
 
 ## Nomes em inglês (Fase 1)
 

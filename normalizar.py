@@ -51,7 +51,7 @@ def inteiro(v):
     """Tier e posição: a Tencent às vezes manda vazio; vira None e a página mostra um traço."""
     try:
         return int(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # OverflowError: 1e400 vira inf no json
         return None
 
 
@@ -209,7 +209,8 @@ def validar_builds(builds, nomes_campeoes, itens):
 
 
 def main(pasta):
-    bruto = ler(pasta / "ranking.json")
+    # ranking-completo.json: a mesma data, guardada depois que os elos altos se atualizaram (coletar.py)
+    bruto = ler(pasta / "ranking-completo.json") if (pasta / "ranking-completo.json").exists() else ler(pasta / "ranking.json")
     herois = ler(pasta / "campeoes.json")["heroList"]
     equips = ler(pasta / "itens.json")["equipList"]
     nomes_c = ler(RAIZ / "nomes_campeoes.json")
@@ -228,7 +229,8 @@ def main(pasta):
     if historico[-1] == f"{data}.json":
         gravar(saida / "ultimo.json", dia)
     if catalogo_ok:
-        gravar(saida / "itens.json", {"itens": itens})
+        # "data": de quando é o catálogo; se ele ficar congelado, a página compara com a data do ranking e avisa
+        gravar(saida / "itens.json", {"data": data, "itens": itens})
     else:
         print(f"::warning::catálogo com {ruins} de {len(equips)} itens inválidos (formato novo?); dados/itens.json mantido como estava")
 
@@ -294,13 +296,15 @@ def teste():
             raise AssertionError("NaN deveria ser recusado")
         except ValueError:
             pass
-    assert inteiro("3") == 3 and inteiro("") is None and inteiro(None) is None
+    assert inteiro("3") == 3 and inteiro("") is None and inteiro(None) is None and inteiro(float("inf")) is None
     # elos altos com linha velha, linha inválida e bloco em formato estranho: descartados, Diamante+ intacto
     base = {"hero_id": "1", "win_rate": "0.5", "appear_rate": "0.1", "forbid_rate": "0", "strength_level": "1",
             "strength": "2", "dtstatdate": "20261127"}
     bruto2 = {"data": {"1": {r: [base] for r in ROTAS}, "2": [], "3": {"1": None},
                        "4": {"1": [dict(base, dtstatdate="20261001"), dict(base, win_rate=""), dict(base, hero_id="2")]}}}
+    bruto2["data"]["1"]["2"] = [dict(base, strength=float("inf"))]  # posição infinita: vira vazio, não derruba
     data2, _, linhas2, _ = ranking(bruto2, {}, {})
+    assert [l["posicao"] for l in linhas2 if l["elo"] == "diamante" and l["rota"] == "topo"] == [None]
     assert data2 == "2026-11-27" and len(linhas2) == 6, linhas2
     assert [l["id"] for l in linhas2 if l["elo"] == "pico"] == ["2"]
     # catálogo: item com preço vazio é descartado; "from" nulo vira lista vazia

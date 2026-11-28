@@ -135,7 +135,7 @@ Achados de gravidade baixa, registrados com o motivo de esperar e o que os traz 
 | 004 | Dia cujo catálogo falhou nas 4 execuções fica incompleto e fora de `dados/`, sem aviso | Exige 4 falhas da CDN no mesmo dia; os bytes do ranking ficam guardados | aparecer uma pasta `raw/` incompleta |
 | 004 | Endereço ou formato novo do catálogo deixa a coleta vermelha todo dia até mudar o código | É barulhento (e-mail todo dia); a correção natural é ajustar o código | a primeira vez que acontecer |
 | 004 | Posição vazia aparece como "null" na tabela | Entra na fase 1a, que reescreve a página | merge da fase 1a |
-| 005 | Resposta parcial dos elos 2–4 **vazios** (Diamante+ completo) às 03h17 vira o registro permanente do dia | Exige uma falha parcial da Tencent justo no horário da coleta. (Elos altos com a data do dia anterior já são tratados desde a rodada 008: as reservas tentam de novo até 21h17.) | a primeira vez que um dia guardado tiver elos altos vazios e o dia seguinte não |
+| 005 | Resposta parcial dos elos 2–4 **vazios** (Diamante+ completo) às 03h17 vira o registro permanente do dia | Exige uma falha parcial da Tencent justo no horário da coleta. (Elos altos com a data do dia anterior já são tratados desde a rodada 010: o dia é guardado e uma reserva com os elos completos grava `ranking-completo.json`.) | a primeira vez que um dia guardado tiver elos altos vazios e o dia seguinte não |
 | 005 | (revisor discorda da gravidade da linha de catálogo acima: para ele é sério, porque congela a tier list) | Mantido baixo: a falha é visível todo dia e exige mudar o endereço no código de qualquer jeito | a primeira vez que o catálogo mudar de endereço ou formato |
 
 ## Riscos
