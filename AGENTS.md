@@ -10,7 +10,7 @@ Duas seções. **A seção 1 é como construímos** (mecânica reaproveitável).
 
 ## 1.1 Stack
 
-Python 3.8+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`) · página estática sem dependências (`index.html`) · GitHub Actions (coleta diária 03h UTC) · GitHub Pages servindo o `main`. Sem banco, sem login, sem servidor.
+Python 3.9+ só com biblioteca padrão (`coletar.py`, `normalizar.py`, `vigia.py`, `nomes.py`) · página estática sem dependências (`index.html`) · GitHub Actions (coleta 03h17 UTC, reserva 09h17) · GitHub Pages servindo o `main`. Sem banco, sem login, sem servidor.
 
 ## 1.2 Testes e entrega
 
@@ -51,7 +51,7 @@ Pacotes instalados (Claude Code, `.claude/settings.json`): product, ai-shipping,
 | editando `builds.json` | Nomes de item em inglês; atualize `revisado` (AAAA-MM-DD); `normalizar.py` avisa nome errado | `builds.json` (`_notas`) |
 | mexendo nas telas (`index.html`) ou num mock delas | Aplique `ui-design`. Confira em 375px e na tela larga, tema claro e escuro: sem rolagem lateral, nenhum nome cortado nas 20 combinações elo × rota, console sem erro. Pré-visualização: `.claude/launch.json` ("site") | a skill `ui-design` |
 | **publicando** (push no `main`) — "manda pro ar" é esta linha | Revisão independente limpa cobrindo tudo que o push adiciona; depois confira o build do Pages e abra o site publicado | a skill `independent-review` · a skill `release-gate` |
-| mexendo no workflow (`.github/workflows/coleta.yml`) | Rode na mão (`gh workflow run coleta.yml`) e leia o log; coleta não pode depender do vigia | `README.md` |
+| mexendo no workflow (`.github/workflows/coleta.yml`) | Rode na mão (`gh workflow run coleta.yml`) e leia o log; o bruto é salvo antes de tudo e o vigia nunca derruba a coleta | `README.md` |
 | corrigindo um bug | Teste que falha antes da correção, no `teste()` do script ou conferido no navegador | o script afetado |
 | delegando trabalho ou rodando revisão | Quem escreveu não revisa o próprio trabalho | a skill `delegation` · a skill `independent-review` |
 | adiando algo | Toda pendência tem motivo e gatilho de retomada | `PLANO.md` |

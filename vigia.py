@@ -21,7 +21,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from normalizar import atributos, gravar, ler
+from normalizar import atributos, gravar, ler, ler_builds
+
+LEITOR = 1  # versão do leitor de notas: suba ao mudar itens_da_nota/campeoes_da_nota para reler as notas guardadas
 
 RAIZ = Path(__file__).resolve().parent
 SITE = "https://wildrift.leagueoflegends.com"
@@ -64,7 +66,12 @@ def mudancas_catalogo():
     # shortcut: relê todos os dias a cada execução (~200 KB por dia); se ficar lento, guardar o último catálogo visto.
     eventos, anterior = [], None
     for pasta in sorted(p for p in (RAIZ / "raw").iterdir() if (p / "itens.json").exists()):
-        atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
+        try:
+            atual = {x["equipId"]: resumo_item(x) for x in ler(pasta / "itens.json")["equipList"]}
+        except (ValueError, KeyError, TypeError) as e:
+            # um dia com formato novo fica guardado em raw/; pular aqui evita que ele derrube o vigia para sempre
+            print(f"::warning::catálogo de {pasta.name} ilegível, dia pulado: {e}")
+            continue
         if anterior is not None:
             eventos += diferencas(anterior, atual, pasta.name)
         anterior = atual
@@ -214,7 +221,13 @@ def ler_nota(slug, en_por_nome, pt_por_nome, campeao_por_chave):
         "url": f"{SITE}/pt-br/news/game-updates/{slug}/" if pagina_pt else url_en,
         "itens": {i: {"linhas": pt.get(i) or linhas, "idioma": "pt" if pt.get(i) else "en"} for i, linhas in en.items()},
         "campeoes": campeoes,
+        "leitor": LEITOR,
     }
+
+
+def versao_leitor(nota):
+    # notas guardadas antes do campo "leitor" e já com campeões foram lidas pelo leitor 1
+    return nota.get("leitor", 1 if "campeoes" in nota else 0)
 
 
 def notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave):
@@ -222,17 +235,22 @@ def notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave):
     notas = {n["slug"]: n for n in cache}
     try:
         slugs = sorted(set(SLUG.findall(baixar(LISTA))))
-    except OSError as e:
-        print(f"  [aviso] lista de notas indisponível: {e}")
+    except Exception as e:  # qualquer falha (rede, resposta cortada, página de bot) só gera aviso
+        print(f"::warning::lista de notas indisponível: {e}")
         return cache
+    if not slugs:
+        print("::warning::a lista de notas da Riot veio sem nenhuma nota; o formato do site pode ter mudado")
     for slug in slugs:
-        if "campeoes" in notas.get(slug, {}):  # notas antigas do cache, sem campeões, são lidas de novo
+        if versao_leitor(notas.get(slug, {})) == LEITOR:
             continue
         try:
             notas[slug] = ler_nota(slug, en_por_nome, pt_por_nome, campeao_por_chave)
-            print(f"  nota {notas[slug]['patch']}: {len(notas[slug]['itens'])} itens, {len(notas[slug]['campeoes'])} campeões")
-        except OSError as e:
-            print(f"  [aviso] nota {slug} indisponível: {e}")
+            n = notas[slug]
+            print(f"  nota {n['patch']}: {len(n['itens'])} itens, {len(n['campeoes'])} campeões")
+            if not n["itens"] and not n["campeoes"]:
+                print(f"::warning::nota {n['patch']} sem itens nem campeões; confira se o formato mudou ({n['url']})")
+        except Exception as e:
+            print(f"::warning::nota {slug} indisponível: {e}")
     return sorted(notas.values(), key=lambda n: n["data"] or "", reverse=True)
 
 
@@ -264,7 +282,7 @@ def main():
 
     mudancas = mudancas_catalogo()
     notas = notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave)
-    builds = ler(RAIZ / "builds.json")["builds"]
+    builds = ler_builds()
     sem_data = [f"{b['campeao']} ({b['rota']})" for b in builds if not b.get("revisado")]
     if sem_data:
         print(f"  [aviso] builds sem data de revisão (todo patch vai gerar alerta): {sem_data}")
@@ -324,6 +342,21 @@ def teste():
     assert classificar(misto) == "ajuste"
     assert classificar({"resumo": ["We're toning down her laning."], "mudancas": [{"titulo": "W", "linhas": ["Removed bonus"]}]}) == "nerf"
     assert chave_campeao("Nunu & Willump") == chave_campeao("NUNU & WILLUMP") == "nunuwillump"
+    assert versao_leitor({"campeoes": {}}) == 1 and versao_leitor({"itens": {}}) == 0
+    assert versao_leitor({"campeoes": {}, "leitor": LEITOR}) == LEITOR
+    # notas_atualizadas: falha de qualquer tipo na lista ou numa nota vira aviso e mantém o cache
+    global baixar
+    original = baixar
+    try:
+        def explode(url):
+            raise ValueError("resposta cortada")
+        baixar = explode
+        cache = [{"slug": "wild-rift-patch-notes-7-3g", "data": "2026-11-25"}]
+        assert notas_atualizadas(cache, {}, {}, {}) == cache
+        baixar = lambda url: 'href="/en-us/news/game-updates/wild-rift-patch-notes-7-4/"' if url == LISTA else explode(url)
+        assert [n["slug"] for n in notas_atualizadas(cache, {}, {}, {})] == ["wild-rift-patch-notes-7-3g"]
+    finally:
+        baixar = original
     assert patch_do_slug("wild-rift-patch-notes-5-2a") == "5.2a"
     assert patch_do_slug("wild-rift-patch-notes-52") == "5.2"
     assert patch_do_slug("wild-rift-patch-notes-71d-") == "7.1d"

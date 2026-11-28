@@ -36,7 +36,21 @@ def ler(caminho):
 
 
 def gravar(caminho, dados):
-    Path(caminho).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # allow_nan=False: um NaN viraria JSON inválido e a página inteira deixaria de carregar
+    Path(caminho).write_text(json.dumps(dados, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def ler_builds(caminho=None):
+    """builds.json é editado à mão: erro de sintaxe ou entrada incompleta vira aviso, nunca trava a coleta."""
+    try:
+        bruto = ler(caminho or RAIZ / "builds.json")["builds"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"  [aviso] builds.json ilegível, builds ignoradas: {e}")
+        return []
+    ok = [b for b in bruto if isinstance(b, dict) and b.get("campeao") and b.get("rota") and isinstance(b.get("itens"), list)]
+    if len(ok) < len(bruto):
+        print(f"  [aviso] builds.json: {len(bruto) - len(ok)} entradas sem campeao, rota ou itens foram ignoradas")
+    return ok
 
 
 def pct(fracao):
@@ -141,8 +155,7 @@ def main(pasta):
         print(f"  [aviso] campeões sem nome em inglês: {sem_nome_c} (rode nomes.py)")
     if sem_nome_i:
         print(f"  [aviso] {len(sem_nome_i)} itens sem nome em inglês (aparecem em chinês)")
-    # Erro em builds.json só gera aviso: não pode travar a coleta diária.
-    builds = ler(RAIZ / "builds.json")["builds"]
+    builds = ler_builds()
     for a in validar_builds(builds, set(nomes_c.values()), itens):
         print(f"  [aviso] builds.json: {a}")
     print(f"builds: {len(builds)}")
@@ -181,6 +194,18 @@ def teste():
     ruim = {"campeao": "Garem", "rota": "top", "itens": ["Infinty Edge", "Redemption"]}
     avisos = validar_builds([ruim], {"Garen"}, itens)
     assert len(avisos) == 4 and "campeão desconhecido" in avisos[0] and "2 vezes" in avisos[3], avisos
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        quebrado = Path(tmp) / "builds.json"
+        quebrado.write_text('{"builds": [{"campeao": "Garen",}]}', encoding="utf-8")  # vírgula sobrando
+        assert ler_builds(quebrado) == []
+        quebrado.write_text('{"builds": [{"campeao": "Garen", "rota": "topo", "itens": []}, {"campeao": "X"}]}', encoding="utf-8")
+        assert [b["campeao"] for b in ler_builds(quebrado)] == ["Garen"]
+        try:
+            gravar(Path(tmp) / "x.json", {"win": float("nan")})
+            raise AssertionError("NaN deveria ser recusado")
+        except ValueError:
+            pass
     print("autoverificação ok")
     return 0
 

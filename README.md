@@ -17,6 +17,6 @@ python vigia.py        # mudanças nos itens, notas da atualização e builds pa
 python nomes.py        # a cada patch: atualiza os nomes em inglês
 ```
 
-Python 3.8+, só biblioteca padrão. O GitHub Actions (`.github/workflows/coleta.yml`) roda `coletar.py` e `normalizar.py` todo dia às 03h UTC.
+Python 3.9+, só biblioteca padrão. O GitHub Actions (`.github/workflows/coleta.yml`) roda a coleta às 03h17 UTC, com uma reserva às 09h17 que só completa o dia se a primeira falhar. Os bytes brutos são salvos primeiro, mesmo quando a coleta falha.
 
 Os dados são do servidor CN e podem diferir do meta global. Projeto pessoal, sem vínculo com a Riot ou a Tencent.

@@ -2,7 +2,9 @@ name: coleta diária
 
 on:
   schedule:
-    - cron: "0 3 * * *" # 03h UTC, depois da atualização da Tencent (~02h UTC)
+    # minuto fora da hora cheia: o GitHub atrasa e às vezes descarta agendamentos na hora cheia
+    - cron: "17 3 * * *" # depois da atualização da Tencent (~02h UTC)
+    - cron: "17 9 * * *" # reserva: só completa o dia se a primeira não rodou (raw/ nunca é reescrito)
   workflow_dispatch: # botão "Run workflow" para rodar na mão
 
 permissions:
@@ -15,32 +17,40 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: coletar (falha se a Tencent mudar o formato ou os dados estiverem velhos)
+        id: coleta
+        continue-on-error: true
+        run: python coletar.py
+      - name: salvar os dados brutos (sempre, mesmo se a coleta falhou)
+        if: always()
+        run: bash scripts/salvar.sh "bruto $(date -u +%F)" raw
       - name: autoverificação
+        if: steps.coleta.outcome == 'success'
         run: |
           python coletar.py --teste
           python normalizar.py --teste
           python vigia.py --teste
-          python scripts/check_budgets.py --root .
-      - name: coletar (falha se a Tencent mudar o formato ou os dados estiverem velhos)
-        run: python coletar.py
       - name: normalizar
+        if: steps.coleta.outcome == 'success'
         run: python normalizar.py
-      - name: vigia de patch (mudanças nos itens e builds para revisar; falha de rede só gera aviso)
+      - name: vigia de patch (nunca derruba a coleta)
+        if: steps.coleta.outcome == 'success'
+        continue-on-error: true
         run: python vigia.py
-      - name: salvar no repositório
+      - name: orçamento de palavras do AGENTS.md (só aviso)
+        if: steps.coleta.outcome == 'success'
+        run: python scripts/check_budgets.py --root . || echo "::warning::AGENTS.md acima do orçamento de budgets.json"
+      - name: salvar os dados processados
+        if: steps.coleta.outcome == 'success'
+        run: bash scripts/salvar.sh "dados $(date -u +%F)" dados
+      - name: marcar a execução como falha quando a coleta falhou (o GitHub manda e-mail)
+        if: steps.coleta.outcome != 'success'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw dados
-          if git diff --cached --quiet; then
-            echo "nada mudou"
-          else
-            git commit -m "dados $(date -u +%F)"
-            git push
-          fi
+          echo "::error::a coleta falhou; os bytes brutos do dia foram salvos em raw/ para reprocessar"
+          exit 1
