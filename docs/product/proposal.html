@@ -1,0 +1,447 @@
+<title>Radar do Rift</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~72ch) com tabelas e telas que podem alargar; seções numeradas porque a ordem é a do método da proposta. */
+:root {
+  --bg: #f3f5f7; --papel: #ffffff; --tinta: #14202b; --suave: #556270; --linha: #d9e0e6;
+  --ouro: #9a6b12; --ouro-fundo: #f6ecd6; --rift: #0d6e78; --rift-fundo: #dcf0f1;
+  --bom: #1f7a42; --ruim: #b23a2a; --neutro: #2b62a3;
+  --s-nos: #0d6e78; --s-wl: #b5651d; --s-wrc: #6b4fa8; --s-wrm: #8a8f96;
+  --f-titulo: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* telas de exemplo: mesmas cores do site (tema escuro) */
+  --t-bg: #0f1216; --t-card: #171b21; --t-linha: #262c35; --t-texto: #e8eaed; --t-suave: #98a1ad; --t-acc: #2ec4b6;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1419; --papel: #151d24; --tinta: #e6ebef; --suave: #9aa7b3; --linha: #263340;
+  --ouro: #e0b45a; --ouro-fundo: #2c2414; --rift: #4cc3cc; --rift-fundo: #10292c;
+  --bom: #5bd08a; --ruim: #ff7a66; --neutro: #6fa8e8;
+  --s-nos: #4cc3cc; --s-wl: #e59a55; --s-wrc: #a98be0; --s-wrm: #9aa1a9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1419; --papel: #151d24; --tinta: #e6ebef; --suave: #9aa7b3; --linha: #263340;
+  --ouro: #e0b45a; --ouro-fundo: #2c2414; --rift: #4cc3cc; --rift-fundo: #10292c;
+  --bom: #5bd08a; --ruim: #ff7a66; --neutro: #6fa8e8;
+  --s-nos: #4cc3cc; --s-wl: #e59a55; --s-wrc: #a98be0; --s-wrm: #9aa1a9; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tinta); font: 15px/1.6 var(--f-texto); }
+.pagina { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.leitura { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-titulo); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 26px; font-weight: 700; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--linha); display: flex; gap: 10px; align-items: baseline; }
+h2 .n { font-family: var(--f-num); font-size: 14px; color: var(--ouro); font-weight: 500; }
+h3 { font-size: 19px; font-weight: 600; margin-top: 22px; }
+p { margin: 10px 0; }
+a { color: var(--rift); }
+.eyebrow { font: 500 12px var(--f-num); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ouro); }
+.meta { color: var(--suave); font-size: 13px; margin-top: 6px; }
+.resumo { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 18px 20px; margin-top: 20px; display: grid; gap: 14px; }
+.resumo b { color: var(--tinta); }
+.resumo ul { margin: 0; padding-left: 18px; }
+.destaque { background: var(--ouro-fundo); border-left: 3px solid var(--ouro); padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.rolar { overflow-x: auto; margin: 12px 0; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--linha); vertical-align: top; }
+thead th { border-top: 0; font: 600 12px var(--f-texto); color: var(--suave); text-transform: uppercase; letter-spacing: 0.04em; background: color-mix(in srgb, var(--linha) 35%, transparent); }
+td.num, th.num { font-family: var(--f-num); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tipo { display: inline-block; font: 600 11px var(--f-texto); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.tipo.obs { background: var(--rift-fundo); color: var(--rift); }
+.tipo.dono { background: var(--ouro-fundo); color: var(--ouro); }
+.tipo.inf { background: color-mix(in srgb, var(--neutro) 16%, transparent); color: var(--neutro); }
+.tipo.sup { background: color-mix(in srgb, var(--ruim) 14%, transparent); color: var(--ruim); }
+.fonte { color: var(--suave); font-size: 12.5px; word-break: break-word; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--linha); color: var(--tinta); font-style: italic; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+.card { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.card h3 { margin-top: 0; font-size: 18px; }
+.card .rot { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 8px; }
+.grafico { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px; margin: 12px 0; }
+.grafico svg { width: 100%; height: auto; display: block; }
+.curva th.num { white-space: normal; min-width: 76px; }
+.curva td:first-child { min-width: 150px; }
+.curva td.nota { white-space: nowrap; font-family: var(--f-num); text-align: right; }
+.curva td.nota b { display: inline-block; width: 14px; margin-left: 6px; font-weight: 500; }
+.curva td.nota.nos { background: var(--rift-fundo); }
+.barra-nota { display: inline-block; width: 34px; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--tinta) 10%, transparent); vertical-align: middle; position: relative; overflow: hidden; }
+.barra-nota i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 6px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.grade { display: grid; grid-template-columns: 70px repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; font-size: 13px; }
+.grade .eixo { font-size: 12px; color: var(--suave); display: flex; align-items: center; justify-content: center; text-align: center; }
+.grade .cel { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 8px; min-height: 92px; display: flex; flex-direction: column; gap: 6px; }
+.grade .cel.primeiro { border-color: var(--rift); background: var(--rift-fundo); }
+.chip { font-size: 12.5px; background: color-mix(in srgb, var(--tinta) 7%, transparent); border-radius: 6px; padding: 3px 7px; }
+.chip.feito { outline: 2px solid var(--rift); }
+.chip.fora { text-decoration: line-through; color: var(--suave); }
+.marca-primeiro { font: 600 11px var(--f-texto); color: var(--rift); text-transform: uppercase; letter-spacing: 0.06em; }
+/* telas de exemplo */
+.telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 14px; align-items: start; }
+.tela-bloco { min-width: 0; }
+.tela-bloco h3 { margin-top: 0; font-size: 17px; }
+.tela-bloco .pergunta { font-size: 13px; color: var(--suave); margin: 2px 0 8px; }
+.tela { background: var(--t-bg); color: var(--t-texto); border-radius: 22px; padding: 14px 12px 16px; border: 6px solid #2a3038; font: 13px/1.4 var(--f-texto); max-width: 380px; }
+.tela .topo { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--t-suave); margin-bottom: 8px; }
+.tela .tit { font: 700 18px var(--f-titulo); color: var(--t-texto); }
+.tela .sub { color: var(--t-suave); font-size: 12px; margin-bottom: 8px; }
+.tela .bloco { background: var(--t-card); border: 1px solid var(--t-linha); border-radius: 10px; padding: 9px 10px; margin-top: 8px; }
+.tela .bloco h4 { margin: 0 0 6px; font: 600 12px var(--f-texto); color: var(--t-suave); text-transform: uppercase; letter-spacing: 0.05em; }
+.tela .lin { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--t-linha); }
+.tela .lin:first-of-type { border-top: 0; }
+.tela .av { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #3a4452, #222a33); display: grid; place-items: center; font: 600 11px var(--f-titulo); color: #cdd5de; }
+.tela .nm b { display: block; font-size: 13px; }
+.tela .nm span { color: var(--t-suave); font-size: 11.5px; }
+.tela .v { font: 500 12.5px var(--f-num); text-align: right; white-space: nowrap; }
+.tela .up { color: #5bd08a; } .tela .down { color: #ff7a66; } .tela .mid { color: #6fa8e8; }
+.tela .pill { font: 700 10.5px var(--f-texto); padding: 1px 6px; border-radius: 999px; }
+.tela .pill.up { background: rgba(91, 208, 138, .16); } .tela .pill.down { background: rgba(255, 122, 102, .16); } .tela .pill.aviso { background: rgba(224, 180, 90, .18); color: #e0b45a; }
+.tela .abas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 2px; }
+.tela .abas span { background: #1f252d; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; }
+.tela .abas span.on { background: var(--t-acc); color: #06201e; font-weight: 600; }
+.tela .barra { height: 6px; border-radius: 3px; background: #262c35; position: relative; margin-top: 4px; }
+.tela .barra i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.tela .nota { font-size: 11px; color: var(--t-suave); margin-top: 8px; }
+.tela .amostra { font-size: 10.5px; color: #e0b45a; text-transform: uppercase; letter-spacing: 0.06em; }
+.tela svg { width: 100%; height: auto; display: block; }
+.inspecionar { font-size: 13px; color: var(--suave); margin-top: 8px; }
+.inspecionar b { color: var(--tinta); }
+/* decisões */
+.decisao { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+.decisao h3 { margin-top: 0; }
+.opcoes { display: grid; gap: 8px; margin-top: 8px; }
+.opcao { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.opcao:hover { border-color: var(--rift); }
+.opcao input { margin-top: 4px; accent-color: var(--rift); }
+.opcao .custo { font-size: 12.5px; color: var(--suave); }
+.opcao .rec { font: 600 11px var(--f-texto); color: var(--rift); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 6px; }
+.opcao:has(input:checked) { border-color: var(--rift); background: var(--rift-fundo); }
+.acao { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+button.copiar { font: 600 14px var(--f-texto); background: var(--rift); color: var(--papel); border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro); outline-offset: 2px; }
+#texto-escolhas { width: 100%; min-height: 90px; font: 13px var(--f-num); border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); padding: 8px; }
+#aviso-copia { font-size: 13px; color: var(--suave); }
+@media (max-width: 560px) {
+  .grade { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); font-size: 12px; }
+  .grade .cel { min-height: 70px; padding: 6px; }
+  h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="pagina">
+  <div class="eyebrow">Proposta · Wild Rift Stats</div>
+  <h1>Radar do Rift: o site que explica o meta, não só lista</h1>
+  <p class="meta">Atualizada em 28/11/2026. Status: rascunho para revisão do dono. Pesquisa feita em 28/11/2026.</p>
+
+  <div class="resumo leitura">
+    <div><b>Recomendação em uma frase.</b> Em vez de competir como "mais uma tier list em português", que o Wild Legends e o Wild Rift Core já fazem, o produto passa a <b>explicar o meta com números</b>: quanto cada patch mexeu em cada campeão, quem rende mais no alto elo do que no seu, quem é banido sem precisar e quem vence muito sendo pouco escolhido. Sem anúncio.</div>
+    <div><b>Onde a evidência discorda da ideia inicial.</b> Português, histórico de buffs e nerfs e gráfico de tendência <b>já existem</b> nos concorrentes (E1, E3, E4). O que nenhum dos quatro mostra é o efeito medido de um patch na página do campeão (E5), nem uma comparação entre elos como insight (E16).</div>
+    <div><b>O que você confere aqui:</b>
+      <ul>
+        <li>as três telas principais (§ 7) e se elas respondem perguntas que você faz quando joga;</li>
+        <li>as cinco decisões em aberto (§ 8): só elas dependem do seu julgamento;</li>
+        <li>a hipótese mais fraca (H1) e o teste que a derruba (§ 9).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">1</span>Pesquisa</h2>
+  <p class="leitura">Cada linha tem um tipo: <span class="tipo obs">observado</span> (vi na página ou nos dados), <span class="tipo dono">dono</span> (sua preferência ou afirmação), <span class="tipo inf">inferência</span> (minha conclusão, com a evidência em que se apoia) e <span class="tipo sup">suposição</span> (sem apoio, precisa de teste). Tudo lido em 28/11/2026.</p>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>Afirmação</th><th>Tipo</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td>Wild Legends: português por padrão, espelha os números oficiais chineses (Shen 53,12%, Sylas 66,47% de ban), tem filtro de servidor "Americas" novo, histórico de buff/nerf na página do campeão, build escrita por pessoa, anúncios. Rótulos de patch se contradizem (7.3d, 7.3F e 7.3g ao mesmo tempo).</td><td><span class="tipo obs">observado</span></td><td class="fonte">wildlegends.net/ranking · /guia/Smolder?role=4 · /patches</td></tr>
+      <tr><td>E2</td><td>WildRiftFire: só inglês, estatísticas do servidor chinês com gráfico de comparação no tempo marcando patches; build e tier de itens editoriais (um streamer), sem data no guia.</td><td><span class="tipo obs">observado</span></td><td class="fonte">wildriftfire.com/stats · /guide/smolder · /item-list</td></tr>
+      <tr><td>E3</td><td>Wild Rift Core: 8 idiomas com português, conjuntos de build calculados dos dados chineses (padrão, anti-tanque, segurança), tendência diária grátis desde abril de 2026, tier = 50% vitória + 20% presença + 30% "consenso de tier lists". Assinatura MVP a US$ 0,99/mês, app próprio.</td><td><span class="tipo obs">observado</span></td><td class="fonte">wildriftcore.com/en/champions/smolder/builds · /en/meta-trends · /en/a-propos · /en/premium</td></tr>
+      <tr><td>E4</td><td>WR-META: só inglês (português "em breve"), tendência, volatilidade, filtros de quem sobe/cai; histórico acima de 7 dias pago no Patreon (US$ 3, 5 ou 7/mês); contadores e combos vazios na página do Smolder.</td><td><span class="tipo obs">observado</span></td><td class="fonte">wr-meta.com/506-smolder.html · /analytics · /premium-access.html</td></tr>
+      <tr><td>E5</td><td>Nenhum dos quatro diz, na página do campeão, quanto um patch específico mexeu na vitória dele. Eles listam a mudança ou marcam o patch no gráfico.</td><td><span class="tipo obs">observado</span></td><td class="fonte">as quatro páginas de campeão acima</td></tr>
+      <tr><td>E6</td><td>Nenhum mostra tamanho de amostra nem vitória por build ou item.</td><td><span class="tipo obs">observado</span></td><td class="fonte">idem</td></tr>
+      <tr><td>E7</td><td>A página oficial chinesa tem vitória, escolha e ban por elo e rota, só em chinês e sem histórico. Todos os concorrentes partem dela.</td><td><span class="tipo obs">observado</span></td><td class="fonte">lolm.qq.com/act/a20220818raider</td></tr>
+      <tr><td>E8</td><td>Jogadores reclamam de anúncios e conteúdo pago em apps de build (9 avaliações): <blockquote>"Não vale a pena, MUITOS ANÚNCIOS que chegam a atrapalhar, diversas abas bloqueadas por conta da versão paga"</blockquote></td><td><span class="tipo obs">observado</span></td><td class="fonte">Google Play, app "Wild Rift Builds &amp; Tier Lists" (com.wmr), avaliação de 04/12/2024</td></tr>
+      <tr><td>E9</td><td>Pedidos de tradução para português (5 avaliações): <blockquote>"não tem tradução.. isso facilitaria muito pois nem todos sabem inglês"</blockquote></td><td><span class="tipo obs">observado</span></td><td class="fonte">Google Play, com.wmr, 19/01/2025</td></tr>
+      <tr><td>E10</td><td>Builds desatualizadas depois de patch (7 avaliações): <blockquote>"faltar atualização dos campeões e dos itens"</blockquote></td><td><span class="tipo obs">observado</span></td><td class="fonte">App Store, "Guia para Wild Rift" (id1532998430), 16/06/2024</td></tr>
+      <tr><td>E11</td><td>Dúvida sobre a origem e o nível dos dados (4 menções): <blockquote>"Also I am left wondering what level of play is this app made for."</blockquote></td><td><span class="tipo obs">observado</span></td><td class="fonte">App Store, id1563275733, 01/11/2022</td></tr>
+      <tr><td>E12</td><td>Um desenvolvedor da Riot disse que os dados chineses "isn't always 1:1 with the rest of the world, but it is generally similar".</td><td><span class="tipo obs">observado (cópia)</span></td><td class="fonte">devtrackers.gg, cópia de tópico do r/wildrift de 2022</td></tr>
+      <tr><td>E13</td><td>Não encontrei jogador pedindo "por que esse campeão está forte" nem reclamando que nenhum site faz isso. O Reddit estava bloqueado para a pesquisa; a ausência não é evidência de falta de interesse.</td><td><span class="tipo obs">observado (lacuna)</span></td><td class="fonte">pesquisa nas lojas de apps; reddit.com inacessível</td></tr>
+      <tr><td>E14</td><td>Nos nossos dados de 27/11 (Diamante+ contra Pico do Rift, mesma rota): Hecarim na selva tem 47,6% e 54,4% (+6,8 pontos); Twitch na selva tem 45,1% e 39,1% (−6,0).</td><td><span class="tipo obs">observado</span></td><td class="fonte">dados/ultimo.json do projeto</td></tr>
+      <tr><td>E15</td><td>Sylas é banido em 66,5% das partidas Diamante+ e vence 46,9% a 48,0% conforme a rota. Skarner na selva vence 55,4% com 2,1% de escolha. O ban é do campeão, igual em todas as rotas.</td><td><span class="tipo obs">observado</span></td><td class="fonte">dados/ultimo.json</td></tr>
+      <tr><td>E16</td><td>Os concorrentes filtram por elo, mas nenhum mostra a diferença entre elos como um insight do campeão.</td><td><span class="tipo inf">inferência</span></td><td class="fonte">de E1 a E4</td></tr>
+      <tr><td>E17</td><td>Temos histórico diário só desde 28/11/2026; o Wild Rift Core tem desde abril. O efeito medido de um patch precisa de alguns dias antes e depois dele.</td><td><span class="tipo obs">observado</span></td><td class="fonte">raw/ do projeto · E3</td></tr>
+      <tr><td>E18</td><td>A Tencent não publica vitória por item nem confronto direto; builds e contadores com números não são possíveis com a fonte oficial.</td><td><span class="tipo obs">observado</span></td><td class="fonte">NOTAS.md do projeto</td></tr>
+      <tr><td>E19</td><td>"Transformar esse site em um produto melhor refinado e com insights valiosos que os concorrentes não trazem."</td><td><span class="tipo dono">dono</span></td><td class="fonte">o dono, 28/11/2026</td></tr>
+      <tr><td>E20</td><td>Nomes oficiais em português e menos poluição visual.</td><td><span class="tipo dono">dono</span></td><td class="fonte">o dono, 28/11/2026</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2><span class="n">2</span>Alternativas</h2>
+  <p class="leitura">O que um jogador brasileiro de ranqueada usa hoje para decidir o que jogar. Cinco, contando a opção de não usar nada além do jogo.</p>
+  <div class="cards">
+    <div class="card"><h3>Wild Legends</h3><div class="rot">Ganha em</div><p>Português nativo, guia por campeão com data, histórico de patch na página (E1).</p><div class="rot">Falha em</div><p>Patch rotulado de três jeitos, contadores sem número, sem tendência, anúncios (E1).</p></div>
+    <div class="card"><h3>Wild Rift Core</h3><div class="rot">Ganha em</div><p>Português, builds calculadas, tendência grátis desde abril, app (E3).</p><div class="rot">Falha em</div><p>Tier mistura 30% de "consenso" com números; página do campeão sem o que mudou no patch; análise de habilidade de um patch antigo (E3).</p></div>
+    <div class="card"><h3>WR-META</h3><div class="rot">Ganha em</div><p>Tendência, volatilidade, quem sobe e cai (E4).</p><div class="rot">Falha em</div><p>Só inglês; histórico além de 7 dias pago; contadores vazios (E4).</p></div>
+    <div class="card"><h3>WildRiftFire</h3><div class="rot">Ganha em</div><p>Guia longo de um jogador Desafiante; comparação no tempo (E2).</p><div class="rot">Falha em</div><p>Só inglês; guia sem data e desligado das estatísticas (E2).</p></div>
+    <div class="card"><h3>Nada além do jogo</h3><div class="rot">Ganha em</div><p>Zero esforço; segundo a Riot, a maioria compra o próximo item recomendado (E12).</p><div class="rot">Falha em</div><p>Não diz quem está forte nem por quê. A página oficial chinesa existe, mas só em chinês (E7).</p></div>
+  </div>
+
+  <h2><span class="n">3</span>Segmento</h2>
+  <p class="leitura">Notas de 1 a 5 em cada critério. São <span class="tipo inf">inferência</span> minha a partir de E1 a E13, não medição.</p>
+  <div class="rolar"><table>
+    <thead><tr><th>Segmento</th><th class="num">Dor</th><th class="num">Paga?</th><th class="num">Dá para ganhar</th><th class="num">Indica</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Jogador brasileiro de ranqueada, Diamante+, que quer entender o meta</b></td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td>Pede português (E9) e reclama de anúncio (E8); dois concorrentes já atendem em português (E1, E3).</td></tr>
+      <tr><td><b>B. Criadores de conteúdo brasileiros (vídeo, live, guia)</b></td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td>Precisam de um número que explique o meta para citar; criadores já mantêm sites próprios (E1, E2); cada um alcança muitos jogadores.</td></tr>
+      <tr><td><b>C. Só você</b></td><td class="num">4</td><td class="num">—</td><td class="num">5</td><td class="num">0</td><td>Já atendido pelo site atual; não testa se é produto.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="destaque leitura"><b>Cabeça de praia recomendada:</b> A, alcançado através de B. Os insights explicativos são justamente o material que um criador cita ("Hecarim rende 7 pontos a mais no Pico"), e cada citação leva jogadores de A. Essa escolha é sua (decisão D1).</div>
+
+  <h2><span class="n">4</span>Proposta de valor e curva de valor</h2>
+  <div class="cards">
+    <div class="card"><div class="rot">Quem</div><p>Jogador brasileiro de ranqueada Diamante+ (e quem cria conteúdo para ele).</p></div>
+    <div class="card"><div class="rot">Por quê</div><p>Quer saber o que escolher e banir hoje e entender por que o meta mudou.</p></div>
+    <div class="card"><div class="rot">O que faz antes</div><p>Abre uma tier list (números sem explicação) e um vídeo de criador.</p></div>
+    <div class="card"><div class="rot">Como</div><p>Insights em português calculados dos dados oficiais: efeito do patch, diferença entre elos, ban desnecessário, joia escondida. Data e patch sempre claros.</p></div>
+    <div class="card"><div class="rot">O que faz depois</div><p>Escolhe e bane com um motivo; o criador cita um número que ninguém mais tem.</p></div>
+    <div class="card"><div class="rot">Alternativas</div><p>Wild Legends e Wild Rift Core (português), WR-META (tendência), o próprio jogo.</p></div>
+  </div>
+
+  <h3>Curva de valor</h3>
+  <p class="fonte leitura">Nota de 0 (não tem) a 5 (melhor entre os cinco) em cada fator que pesa na escolha. Concorrentes: <span class="tipo inf">inferência</span> minha a partir de E1 a E4. Radar do Rift: o que a primeira versão entrega depois das duas fases, não o site de hoje. A linha "Comparação entre elos como insight" e a de "efeito do patch" são onde a proposta se separa.</p>
+  <div class="rolar"><table id="curva" class="curva"></table></div>
+
+  <h2><span class="n">5</span>Recomendação</h2>
+  <div class="leitura">
+    <p><b>Uma direção:</b> o site vira o <b>Radar do Rift</b>, que mostra o que mudou no meta e por quê, em português, sem anúncio. A tier list continua, mas deixa de ser o produto e passa a ser a porta de entrada.</p>
+    <h3>O que a primeira versão faz, em duas fases</h3>
+    <p>Fase 1 usa os dados de hoje. Fase 2 precisa de alguns dias de coleta antes e depois de um patch (E17), por isso vem em seguida.</p>
+    <ul>
+      <li><b>Radar</b> (tela nova, fase 1): quatro listas calculadas dos dados de hoje. <i>Rende mais no alto elo</i> (Pico do Rift contra Diamante+), <i>Banido sem precisar</i> (ban alto, vitória comum), <i>Joia escondida</i> (vitória alta, escolha baixa) e <i>Flexível</i> (forte em duas rotas). Cada item com aviso quando a escolha é baixa demais para confiar. Visto em: nossos dados (E14, E15). Pedido por: ninguém ainda, é suposição testada em H2.</li>
+      <li><b>Efeito do patch</b> (tela nova, <b>fase 2</b>): para cada patch, os campeões alterados com a vitória média nos dias antes e depois, e a diferença. Só aparece quando houver dias suficientes; até lá, mostra "medindo". Lacuna observada em E5.</li>
+      <li><b>Página do campeão</b> (fase 1; o efeito do patch entra na fase 2) ganha um bloco "Leitura rápida" com os insights dele e o efeito do último patch.</li>
+      <li><b>Clareza dos dados</b> (fase 1): patch atual vindo do próprio catálogo da Tencent, data dos números em todas as telas e "amostra pequena" quando a escolha está abaixo de 2%. Responde a E11 e evita o erro de E1.</li>
+    </ul>
+    <h3>O que fica de fora, e o que traz de volta</h3>
+    <ul>
+      <li>Builds e contadores com números: a fonte oficial não tem (E18). Volta se aparecer fonte pública.</li>
+      <li>Servidor Americas: o Wild Legends está começando (E1). Volta se a Tencent ou a Riot publicarem esses números.</li>
+      <li>App, contas, comentários, outros idiomas: nenhum pedido observado. Voltam com pedido de usuário real.</li>
+      <li>Cobrança: a decisão D2 é sua; a recomendação é testar retorno antes.</li>
+    </ul>
+    <p><b>Tamanho:</b> cerca de 16 a 24 horas de construção (estimativa), em duas fases. Não adiciona serviço novo: tudo roda no workflow diário e na página estática que já existem. Se D3 for "sim", soma um serviço de contagem de visitas.</p>
+    <p><b>Por que esta e não outra:</b> competir em português e histórico é chegar atrasado (E1, E3, E17). O efeito medido do patch e a comparação entre elos usam exatamente o que temos (dados oficiais diários) e ninguém publica (E5, E16).</p>
+  </div>
+
+  <h3>Impacto e esforço</h3>
+  <p class="fonte">Impacto = quanto a pessoa vê e usa; esforço = horas de construção. <span class="tipo inf">inferência</span>. Contorno verde = fazer primeiro; riscado = fora da primeira versão.</p>
+  <div class="grade" role="table" aria-label="Grade de impacto e esforço">
+    <div></div><div class="eixo">Pouco esforço</div><div class="eixo">Esforço médio</div><div class="eixo">Muito esforço</div>
+    <div class="eixo">Alto impacto</div>
+    <div class="cel primeiro"><span class="marca-primeiro">Fazer primeiro</span><span class="chip feito">Clareza dos dados (2–3 h)</span></div>
+    <div class="cel primeiro"><span class="marca-primeiro">Fazer primeiro</span><span class="chip feito">Radar: 4 listas (6–8 h)</span><span class="chip feito">Leitura rápida no campeão (3–4 h)</span></div>
+    <div class="cel"><span class="marca-primeiro" style="color:var(--suave)">Fase 2</span><span class="chip">Efeito do patch (8–12 h, depende de histórico)</span></div>
+    <div class="eixo">Médio</div>
+    <div class="cel"><span class="chip">Medir uso (2–3 h, D3)</span></div>
+    <div class="cel"><span class="chip">Gráfico de tendência no campeão (4–6 h)</span></div>
+    <div class="cel"><span class="chip fora">App próprio</span></div>
+    <div class="eixo">Baixo</div>
+    <div class="cel"><span class="chip fora">Outros idiomas</span></div>
+    <div class="cel"><span class="chip fora">Contas e favoritos</span></div>
+    <div class="cel"><span class="chip fora">Builds e contadores com números (sem fonte)</span></div>
+  </div>
+
+  <h2><span class="n">6</span>Mapa de tarefas</h2>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>Tarefa, nas palavras do jogador</th><th>Tela</th><th>A pergunta que a tela responde</th><th>Ação principal</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>"O que vale a pena jogar e banir hoje no meu elo?"</td><td>Radar</td><td>Quem está fora da curva agora, e em que sentido?</td><td>Abrir o campeão</td></tr>
+      <tr><td>2</td><td>"Por que fulano ficou forte (ou caiu) de repente?"</td><td>Efeito do patch</td><td>Quais mudanças do patch mexeram na vitória, e quanto?</td><td>Abrir o campeão</td></tr>
+      <tr><td>3</td><td>"Esse campeão vale para mim, no meu elo?"</td><td>Página do campeão</td><td>Ele rende mais ou menos onde eu jogo, e a build ainda vale?</td><td>Ver a build</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2><span class="n">7</span>Telas principais</h2>
+  <p class="leitura">Telas estáticas no tamanho de celular, com o visual do site atual. <b>Os números do Radar e do campeão são reais, de 27/11/2026.</b> Os do efeito do patch são <b>simulados</b>, porque ainda não temos dias antes de um patch.</p>
+  <div class="telas">
+    <div class="tela-bloco">
+      <h3>Tarefa 1 · Radar</h3>
+      <p class="pergunta">Quem está fora da curva agora, e em que sentido?</p>
+      <div class="tela" aria-label="Exemplo da tela Radar">
+        <div class="topo"><span>Radar do Rift</span><span>Patch 7.3g · dados de 27/11</span></div>
+        <div class="tit">Radar do meta</div>
+        <div class="abas"><span class="on">Diamante+</span><span>Mestre+</span><span>Desafiante</span><span>Pico</span></div>
+        <div class="bloco"><h4>Rende mais no alto elo</h4><div class="nota" style="margin:0 0 4px">Vitória em Diamante+ → no Pico do Rift, mesma rota</div>
+          <div class="lin"><div class="av">He</div><div class="nm"><b>Hecarim</b><span>Selva · 47,6% → 54,4% no Pico</span></div><div class="v up">+6,8 pts</div></div>
+          <div class="lin"><div class="av">Ta</div><div class="nm"><b>Talon</b><span>Selva · 49,3% → 56,1%</span></div><div class="v up">+6,8 pts</div></div>
+          <div class="lin"><div class="av">Ka</div><div class="nm"><b>Katarina</b><span>Meio · 47,9% → 53,8%</span></div><div class="v up">+5,9 pts</div></div>
+        </div>
+        <div class="bloco"><h4>Banido sem precisar</h4>
+          <div class="lin"><div class="av">Sy</div><div class="nm"><b>Sylas</b><span>Ban 66,5% · vitória 46,9% a 48,0% conforme a rota</span></div><div class="v"><span class="pill down">ban alto</span></div></div>
+          <div class="lin"><div class="av">MY</div><div class="nm"><b>Master Yi</b><span>Ban 46,7% · vitória 45,6%</span></div><div class="v"><span class="pill down">ban alto</span></div></div>
+        </div>
+        <div class="bloco"><h4>Joia escondida</h4>
+          <div class="lin"><div class="av">Sk</div><div class="nm"><b>Skarner</b><span>Selva · 2,1% escolha</span></div><div class="v up">55,4%</div></div>
+          <div class="lin"><div class="av">Sh</div><div class="nm"><b>Shen</b><span>Selva · 1,4% escolha <span class="amostra">amostra pequena</span></span></div><div class="v up">55,0%</div></div>
+        </div>
+        <div class="nota">Servidor chinês, Diamante+. "Amostra pequena" = escolha abaixo de 2%: o número oscila mais.</div>
+      </div>
+      <p class="inspecionar"><b>Inspecione:</b> as quatro listas fazem sentido para quem joga? Algum nome que você esperava (ou estranha) indica regra errada?</p>
+    </div>
+
+    <div class="tela-bloco">
+      <h3>Tarefa 2 · Efeito do patch</h3>
+      <p class="pergunta">Quais mudanças mexeram na vitória, e quanto?</p>
+      <div class="tela" aria-label="Exemplo da tela Efeito do patch, números simulados">
+        <div class="topo"><span>Radar do Rift</span><span class="amostra">números simulados</span></div>
+        <div class="tit">Patch 7.3g · 25/11</div>
+        <div class="sub">Vitória média 5 dias antes e 5 dias depois, Diamante+. Verde e vermelho: efeito acima da oscilação normal; azul: sem efeito claro.</div>
+        <div class="bloco"><h4>Campeões alterados</h4>
+          <div class="lin"><div class="av">Sm</div><div class="nm"><b>Smolder <span class="pill down">▼ nerf</span></b><span>Recargas maiores · 54,1% → 52,6%</span></div><div class="v down">−1,5</div></div>
+          <div class="lin"><div class="av">Ir</div><div class="nm"><b>Irelia <span class="pill up">▲ buff</span></b><span>Dano base 58 → 62 · 49,0% → 50,4%</span></div><div class="v up">+1,4</div></div>
+          <div class="lin"><div class="av">Ga</div><div class="nm"><b>Garen <span class="pill up">▲ buff</span></b><span>Julgamento · 51,2% → 51,5% · sem efeito claro</span></div><div class="v mid">+0,3</div></div>
+          <div class="lin"><div class="av">Au</div><div class="nm"><b>Aurora <span class="pill aviso">◆ ajuste</span></b><span>Largura da habilidade · sem efeito claro</span></div><div class="v mid">±0,1</div></div>
+        </div>
+        <div class="bloco"><h4>Smolder, vitória diária</h4>
+          <svg viewBox="0 0 300 90" aria-label="Linha de vitória diária do Smolder, simulada, com o patch marcado">
+            <line x1="150" y1="6" x2="150" y2="78" stroke="#e0b45a" stroke-dasharray="3 3"/>
+            <text x="154" y="14" fill="#e0b45a" font-size="9">7.3g</text>
+            <polyline fill="none" stroke="#4cc3cc" stroke-width="2" points="10,30 38,28 66,33 94,29 122,31 150,32 178,48 206,52 234,50 262,54 290,51"/>
+            <text x="10" y="88" fill="#98a1ad" font-size="9">5 dias antes</text><text x="232" y="88" fill="#98a1ad" font-size="9">5 dias depois</text>
+          </svg>
+        </div>
+        <div class="nota">O selo (buff, nerf, ajuste) diz o que a Riot mudou; o número diz o que aconteceu com a vitória.</div>
+      </div>
+      <p class="inspecionar"><b>Inspecione:</b> a frase de cada linha diz o suficiente para você explicar o patch a alguém? O critério "sem efeito claro" é aceitável?</p>
+    </div>
+
+    <div class="tela-bloco">
+      <h3>Tarefa 3 · Página do campeão</h3>
+      <p class="pergunta">Ele rende onde eu jogo, e a build ainda vale?</p>
+      <div class="tela" aria-label="Exemplo da página do campeão com leitura rápida">
+        <div class="topo"><span>← Voltar</span><span>Patch 7.3g · dados de 27/11</span></div>
+        <div class="tit">Hecarim</div>
+        <div class="sub">Selva · T3 em Diamante+ · 47,6% de vitória</div>
+        <div class="bloco"><h4>Leitura rápida</h4>
+          <div class="lin"><div class="av up">▲</div><div class="nm"><b>Rende muito mais no alto elo</b><span>+6,8 pontos de vitória no Pico do Rift contra Diamante+</span></div><div class="v"></div></div>
+          <div class="lin"><div class="av">≈</div><div class="nm"><b>Último patch sem mudança nele</b><span>7.3g não alterou o Hecarim</span></div><div class="v"></div></div>
+                  </div>
+        <div class="bloco"><h4>Vitória por elo, selva</h4>
+          <div class="lin"><div class="av">D+</div><div class="nm"><b>Diamante+</b><div class="barra"><i style="left:0;width:47.6%;background:#6fa8e8"></i></div></div><div class="v">47,6%</div></div>
+          <div class="lin"><div class="av">PR</div><div class="nm"><b>Pico do Rift</b><div class="barra"><i style="left:0;width:54.4%;background:#5bd08a"></i></div></div><div class="v up">54,4%</div></div>
+        </div>
+        <div class="bloco"><h4>Build</h4><div class="nm"><span>Sem build escrita ainda · estatísticas e histórico abaixo</span></div></div>
+      </div>
+      <p class="inspecionar"><b>Inspecione:</b> a "Leitura rápida" substitui o que você hoje procura rolando a página? Falta alguma pergunta que você faz sobre um campeão?</p>
+    </div>
+  </div>
+
+  <h2><span class="n">8</span>Decisões em aberto</h2>
+  <p class="leitura">Só o que a evidência não resolve. Marque as opções e use "Copiar escolhas" para colar no chat, ou responda direto lá.</p>
+
+  <div class="decisao" data-id="D1"><h3>D1 · Para quem é o produto?</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="D1" value="Jogadores BR, alcançados por criadores" checked><div><b>Jogadores brasileiros Diamante+, alcançados por criadores</b><span class="rec">recomendado</span><div class="custo">Mesmo esforço de construção. Exige divulgar o link e medir uso (D3). Por quê: testa se é produto e usa o canal que alcança mais gente.</div></div></label>
+      <label class="opcao"><input type="radio" name="D1" value="Só eu"><div><b>Só para você</b><div class="custo">Menos esforço (sem medir uso, sem divulgação). Não testa se é produto.</div></div></label>
+    </div></div>
+
+  <div class="decisao" data-id="D2"><h3>D2 · Cobrar ou não?</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="D2" value="Grátis sem anúncio, decidir cobrança depois do teste" checked><div><b>Grátis e sem anúncio na primeira versão</b><span class="rec">recomendado</span><div class="custo">0 h, nada a manter. Por quê: anúncio é a reclamação mais repetida (E8) e o mercado paga pouco (US$ 0,99 no Wild Rift Core, E3). Primeiro descobrir se as pessoas voltam. Pelo método usado nesta proposta, um produto cobra dos primeiros usuários, a não ser que você decida pelo grátis; por isso esta escolha é sua.</div></div></label>
+      <label class="opcao"><input type="radio" name="D2" value="Apoio voluntário (ex.: Ko-fi, Pix)"><div><b>Grátis com botão de apoio voluntário</b><div class="custo">1–2 h; mantém uma conta num serviço de apoio e as páginas legais.</div></div></label>
+      <label class="opcao"><input type="radio" name="D2" value="Assinatura para recursos avançados"><div><b>Assinatura para os insights</b><div class="custo">10–20 h (pagamento, acesso, páginas legais); mantém um provedor de pagamento. Arriscado sem prova de retorno.</div></div></label>
+    </div></div>
+
+  <div class="decisao" data-id="D3"><h3>D3 · Medir uso?</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="D3" value="Sim, contagem sem cookies" checked><div><b>Sim, com contagem de visitas sem cookies</b><span class="rec">recomendado</span><div class="custo">2–3 h; mantém um serviço de análise sem cookies e uma linha de privacidade. Por quê: sem isso, nenhuma hipótese da seção 9 pode ser testada.</div></div></label>
+      <label class="opcao"><input type="radio" name="D3" value="Não medir"><div><b>Não medir</b><div class="custo">0 h. O retorno das pessoas fica invisível.</div></div></label>
+    </div></div>
+
+  <div class="decisao" data-id="D4"><h3>D4 · Nome e endereço</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="D4" value="Manter github.io por enquanto" checked><div><b>Manter o endereço do GitHub Pages por enquanto</b><span class="rec">recomendado</span><div class="custo">0 h. Por quê: domínio próprio só vale depois que alguém além de você usar.</div></div></label>
+      <label class="opcao"><input type="radio" name="D4" value="Domínio próprio agora"><div><b>Domínio próprio agora</b><div class="custo">1–2 h; mantém o registro do domínio (custo anual) e a configuração de DNS.</div></div></label>
+    </div></div>
+
+  <div class="decisao" data-id="D5"><h3>D5 · O que construir primeiro</h3>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="D5" value="Radar + leitura rápida + clareza, depois efeito do patch" checked><div><b>Radar, leitura rápida e clareza dos dados; efeito do patch quando houver histórico</b><span class="rec">recomendado</span><div class="custo">11–15 h na primeira fase. Por quê: usa os dados de hoje; o efeito do patch só funciona depois de alguns dias antes e depois de um patch (E17).</div></div></label>
+      <label class="opcao"><input type="radio" name="D5" value="Efeito do patch primeiro"><div><b>Efeito do patch primeiro</b><div class="custo">8–12 h, mas mostra "medindo" até o próximo patch ter dias suficientes.</div></div></label>
+    </div></div>
+
+  <div class="acao">
+    <button class="copiar" id="copiar" type="button">Copiar escolhas</button>
+    <span id="aviso-copia" aria-live="polite"></span>
+  </div>
+  <textarea id="texto-escolhas" readonly aria-label="Escolhas em texto para colar no chat"></textarea>
+
+  <h2><span class="n">9</span>Hipóteses e experimentos</h2>
+  <div class="rolar"><table>
+    <thead><tr><th>ID</th><th>Hipótese</th><th>Apoia-se em (§ 1)</th><th>Status</th><th>Última evidência</th></tr></thead>
+    <tbody>
+      <tr><td>H1</td><td>Jogadores brasileiros Diamante+ voltam toda semana a um site que explica o meta, mesmo já tendo tier lists em português.</td><td>E5, E9, E16 (inferência)</td><td>não testada</td><td>—</td></tr>
+      <tr><td>H2</td><td>As listas do Radar mudam o que a pessoa escolhe ou bane (ela abre o campeão a partir delas).</td><td>E14, E15 (inferência)</td><td>não testada</td><td>—</td></tr>
+      <tr><td>H3</td><td>O efeito de um patch é legível nos dados diários: a mudança antes e depois supera a oscilação normal do campeão.</td><td>E17 (suposição)</td><td>não testada</td><td>—</td></tr>
+      <tr><td>H4</td><td>Criadores brasileiros citam os números do Radar no conteúdo deles.</td><td>E1, E2 (inferência)</td><td>não testada</td><td>—</td></tr>
+      <tr><td>H5</td><td>Jogadores aceitam dados do servidor chinês para decidir no servidor deles.</td><td>E12 (suposição)</td><td>não testada</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="destaque leitura"><b>A suposição mais fraca que muda a recomendação: H1.</b> Se jogadores não voltam a um site de explicação quando já têm tier lists em português, o produto público perde o sentido e o site volta a ser uma ferramenta sua (D1 = "só você"). H3 vem logo atrás: se o efeito do patch se perder na oscilação diária, a tela 2 sai e o Radar vira o centro.</div>
+  <div class="rolar"><table>
+    <thead><tr><th>Testa</th><th>Quem participa</th><th>O que faz</th><th>O que se observa</th><th>Resultado que muda a recomendação</th></tr></thead>
+    <tbody>
+      <tr><td>H1, H2</td><td>Jogadores que chegam por 2 ou 3 criadores ou comunidades brasileiras, convidados por você</td><td>Usam a primeira versão por 3 semanas</td><td>Visitantes que voltam na semana seguinte; cliques do Radar para a página do campeão</td><td>Menos de 1 em 5 visitantes volta na semana seguinte, ou quase ninguém abre campeões pelo Radar</td></tr>
+      <tr><td>H3</td><td>Os próprios dados, sem pessoas</td><td>Depois de 10 dias de coleta, medir a oscilação diária normal; no primeiro patch seguinte, comparar 5 dias antes e depois</td><td>Quantos campeões alterados mudam mais que a oscilação</td><td>Menos da metade dos campeões alterados mostra efeito acima da oscilação</td></tr>
+      <tr><td>H4</td><td>2 ou 3 criadores brasileiros</td><td>Recebem o link do Radar</td><td>Se citam um número em vídeo, post ou live</td><td>Nenhum cita em 3 semanas</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Registro de observações</h3>
+  <p class="leitura fonte">Nada ainda. Cada observação entra aqui com data, origem e o ID da hipótese.</p>
+
+  <h3>Limites desta pesquisa</h3>
+  <p class="leitura fonte">O Reddit, o X e o fórum da Mobafire ficaram inacessíveis; as citações vêm de avaliações em lojas de apps, algumas de 2022 e 2023. A existência de builds recomendadas dentro do jogo não foi confirmada. Notas de segmento e da curva de valor são inferência minha.</p>
+</div>
+
+<script>
+(function () {
+  // curva de valor, como tabela: linhas entre categorias sem ordem sugeririam uma tendência que não existe
+  var fatores = ["Português nativo", "Dados oficiais CN diários", "Histórico e tendência", "Efeito do patch medido", "Comparação entre elos como insight", "Clareza (data, patch, amostra)", "Builds", "Contadores", "Sem anúncio ou paywall"];
+  var sites = [
+    { nome: "Radar do Rift (proposta)", cor: "var(--s-nos)", v: [5, 5, 2, 4, 4, 4, 2, 0, 5] },
+    { nome: "Wild Legends", cor: "var(--s-wl)", v: [5, 5, 1, 1, 2, 2, 4, 2, 2] },
+    { nome: "Wild Rift Core", cor: "var(--s-wrc)", v: [4, 5, 5, 1, 1, 2, 4, 4, 2] },
+    { nome: "WR-META", cor: "var(--s-wrm)", v: [0, 5, 3, 1, 2, 3, 3, 1, 1] },
+    { nome: "WildRiftFire", cor: "var(--s-wrm)", v: [0, 5, 3, 1, 2, 2, 4, 2, 3] }
+  ];
+  var tabela = document.getElementById("curva");
+  var cab = "<thead><tr><th>Fator</th>" + sites.map(function (s) { return "<th class=\"num\">" + s.nome + "</th>"; }).join("") + "</tr></thead>";
+  var corpo = fatores.map(function (f, i) {
+    return "<tr><td>" + f + "</td>" + sites.map(function (s, k) {
+      var v = s.v[i], forte = k === 0 ? " nos" : "";
+      return "<td class=\"nota" + forte + "\"><span class=\"barra-nota\"><i style=\"width:" + (v * 20) + "%;background:" + s.cor + "\"></i></span><b>" + v + "</b></td>";
+    }).join("") + "</tr>";
+  }).join("");
+  tabela.innerHTML = cab + "<tbody>" + corpo + "</tbody>";
+
+  // decisões: texto para colar no chat
+  var area = document.getElementById("texto-escolhas"), aviso = document.getElementById("aviso-copia");
+  function texto() {
+    return Array.prototype.map.call(document.querySelectorAll(".decisao"), function (d) {
+      var marcado = d.querySelector("input:checked");
+      return d.getAttribute("data-id") + ": " + (marcado ? marcado.value : "sem escolha");
+    }).join("\n");
+  }
+  function atualizar() { area.value = texto(); }
+  document.addEventListener("change", function (e) { if (e.target.matches(".decisao input")) atualizar(); });
+  atualizar();
+  document.getElementById("copiar").addEventListener("click", function () {
+    var t = texto();
+    function fallback() { area.focus(); area.select(); aviso.textContent = "Selecionei o texto abaixo: copie com Ctrl+C."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { aviso.textContent = "Copiado. Cole no chat."; }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
