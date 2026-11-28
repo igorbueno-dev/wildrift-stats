@@ -168,6 +168,13 @@ a.camp:hover > span:not(.selo), a.camp:focus-visible > span:not(.selo) { text-de
 .radar-valor b { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .radar-valor span { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .selo.amostra { --sc: var(--t5); }
+/* Leitura rápida: logo abaixo do destaque do campeão, uma linha por insight */
+.leitura ul { list-style: none; margin: 0; padding: 0; }
+.leitura li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.leitura li:first-child { border-top: 0; padding-top: 0; }
+.leitura-sub { flex-basis: 100%; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.leitura-num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.leitura h2 .data { margin-left: 4px; }
 footer { color: var(--muted); font-size: 12px; margin: 20px 0 8px; }
 footer a { color: inherit; }
 [hidden] { display: none !important; }

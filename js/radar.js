@@ -53,4 +53,29 @@ function listasRadar() {
   }
 }
 
+// "Leitura rápida" do campeão no elo e rota escolhidos. Ban e flexível são do campeão no elo, valem em qualquer rota;
+// "alto elo" vale em qualquer elo. Devolve "" quando não há nada a dizer.
+function htmlLeitura(id, elo, rota, linha) {
+  const itens = [], pequenaAqui = radar && linha && linha.pick < radar.cortes.amostra_pequena_pick;
+  for (const b of radar ? BLOCOS_RADAR : []) {
+    const x = entradasRadar(b, elo).find((x) => x.id === id && (!["alto_elo", "joia"].includes(b.chave) || x.rota === rota));
+    if (!x) continue;
+    const [v, rot] = b.valor(x);
+    itens.push(`<li><b>${b.titulo}</b>${x.amostra_pequena && !pequenaAqui ? CHIP_AMOSTRA : ""}
+      <span class="leitura-sub"><b class="leitura-num">${v}</b> ${rot} · ${rotaRadar(b, x)}${esc(b.sub(x))}</span></li>`);
+  }
+  if (pequenaAqui) // um aviso só, em vez de um selo por entrada
+    itens.push(`<li><span class="selo amostra">amostra pequena</span><span class="leitura-sub">Só ${fmt2(linha.pick)} de escolha nesta rota em ${esc(nomeElo(elo))}: os números oscilam mais.</span></li>`);
+  const recente = seloRecente(id), nota = vigia.notas[0];
+  if (recente) {
+    const m = recente.mudancas[0];
+    const linha1 = m ? `${m.titulo ? `${m.titulo}: ` : ""}${(m.linhas[0] ?? "").replace(/^•\s*/, "")}` : recente.resumo[0] ?? "";
+    itens.push(`<li><span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span><span class="leitura-sub">${esc(linha1)}</span></li>`);
+  } else if (itens.length && nota && !nota.campeoes?.[id]) {
+    itens.push(`<li><span class="leitura-sub">A atualização ${esc(nota.patch)} não mudou ${esc(nomeCamp(id))}.</span></li>`);
+  }
+  return itens.length ? `<div class="secao leitura"><h2>Leitura rápida <span class="data">${esc(nomeRota(rota))} · ${esc(nomeElo(elo))}</span></h2>
+    <ul>${itens.join("")}</ul></div>` : "";
+}
+
 $("#radar").addEventListener("click", (e) => { if (e.target.closest("a")) est.rolagem = scrollY; });

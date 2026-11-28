@@ -69,6 +69,7 @@ function mostrarCampeao(s) {
         ${ultima ? `<p class="destaque-sub"><span class="selo ${ultima.tipo}" title="Classificação automática pelos números da nota">${TIPO[ultima.tipo]} na ${esc(ultima.patch)}</span><span class="data">${dataBR(ultima.data)}</span></p>` : ""}
       </div>
     </div>
+    <div id="cp-leitura"></div>
     ${rotas.length ? `<div class="filtros cp-filtros">
       <div class="grupo seletor" id="cp-rotas" role="group" aria-label="Rota"></div>
       <div class="grupo seletor" id="cp-elos" role="group" aria-label="Elo"></div>
@@ -90,6 +91,7 @@ function mostrarCampeao(s) {
 function desenharNumeros(linhas) {
   const l = linhas.find((x) => x.rota === est.cpRota && x.elo === est.cpElo);
   const onde = `${esc(nomeRota(est.cpRota))} · ${esc(nomeElo(est.cpElo))}`;
+  $("#cp-leitura").innerHTML = htmlLeitura(linhas[0].id, est.cpElo, est.cpRota, l);
   if (!l) {
     $("#cp-resumo").innerHTML = onde;
     $("#cp-numeros").innerHTML = `<div class="secao vazio">Sem dados nesta rota em ${esc(nomeElo(est.cpElo))}.</div>`;
