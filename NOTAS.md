@@ -53,9 +53,9 @@ Os atributos vêm em escala interna. Conferido contra a descrição de todos os 
               "var_posicao": 2, "var_tier": 0}]}
 ```
 - `elo`: `diamante`, `mestre`, `desafiante`, `pico`. `rota`: `topo`, `selva`, `meio`, `atirador`, `suporte`.
-- `win`/`pick`/`ban` em %. `tier` = `strength_level` (0 = melhor), `posicao` = `strength`. Os dois podem ser `null` quando a Tencent manda vazio; a página mostra "–". No bruto, `hero_id` e `dtstatdate` podem vir como número; `normalizar.py` grava como texto.
+- `win`/`pick`/`ban` em %. `tier` = `strength_level` (0 = melhor), `posicao` = `strength`. Os dois podem ser `null` quando a Tencent manda vazio; a página mostra "–". Tier fora de 0 a 5 fica como veio, gera aviso no `normalizar.py` e aparece na página como `N<valor>` (faixa "Outros níveis" na grade). No bruto, `hero_id` e `dtstatdate` podem vir como número; `normalizar.py` grava como texto.
 - Elos ausentes ou rotas vazias fora do Diamante+ (reinício de temporada) só geram aviso; rota vazia no Diamante+ recusa o dia como resposta incompleta.
-- `var_posicao`/`var_tier`: quanto a posição e o tier melhoraram desde o dia anterior (positivo = subiu; posição 7 → 5 dá `2`). Calculados por nós contra o `dados/AAAA-MM-DD.json` mais novo anterior, mesmo elo e rota. `null` no primeiro dia, quando o campeão não estava naquele elo e rota, ou quando um dos valores veio vazio. Não usam os `*_rate_float` da Tencent.
+- `var_posicao`/`var_tier`: quanto a posição e o tier melhoraram desde o dia anterior (positivo = subiu; posição 7 → 5 dá `2`). Calculados por nós contra o `dados/AAAA-MM-DD.json` de exatamente o dia anterior, mesmo elo e rota. `null` quando esse arquivo falta (primeiro dia ou buraco na coleta) ou está ilegível, quando o campeão não estava naquele elo e rota, ou quando um dos valores não é inteiro (vazio, NaN, booleano). Não usam os `*_rate_float` da Tencent.
 - O nome do arquivo usa a data dos dados (`dtstatdate`). Coletar duas vezes no mesmo dia sobrescreve o mesmo arquivo.
 - Conferido: Garen Diamante+ topo bate com o endpoint por campeão (`hero_rank_data_v2`).
 

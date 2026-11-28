@@ -171,20 +171,41 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
 
 
 def dia_anterior(saida, data):
-    """O dados/AAAA-MM-DD.json mais novo anterior a `data`, ou None (primeiro dia, ou dias faltando no meio)."""
-    antes = sorted(p for p in saida.glob("????-??-??.json") if p.stem < data)
-    return antes[-1] if antes else None
+    """O dados/AAAA-MM-DD.json de exatamente um dia antes de `data`, ou None se faltar
+    (comparar com um dia mais velho mostraria a mudança de dois dias como se fosse desde ontem)."""
+    p = saida / f"{dt.date.fromisoformat(data) - dt.timedelta(days=1)}.json"
+    return p if p.exists() else None
 
 
 def variacao(linhas, anteriores):
     """Acrescenta var_posicao e var_tier a cada linha: positivo = melhorou desde o dia anterior.
-    None quando não há dia anterior, o campeão não estava naquele elo e rota, ou um dos valores veio vazio."""
+    None quando não há dia anterior, o campeão não estava naquele elo e rota, ou um dos valores não é inteiro
+    (vazio, NaN, True etc.)."""
     antes = {(l["elo"], l["rota"], l["id"]): l for l in anteriores or []}
     for l in linhas:
         a = antes.get((l["elo"], l["rota"], l["id"]), {})
         for campo in ("posicao", "tier"):  # os dois: menor é melhor
-            l[f"var_{campo}"] = a[campo] - l[campo] if a.get(campo) is not None and l[campo] is not None else None
+            ok = type(a.get(campo)) is int and type(l.get(campo)) is int  # type, não isinstance: bool é int
+            l[f"var_{campo}"] = a[campo] - l[campo] if ok else None
     return linhas
+
+
+def variacao_desde_ontem(linhas, saida, data):
+    """variacao() contra o arquivo de ontem; sem ele, ou ilegível, a variação fica vazia e nunca derruba a coleta."""
+    anterior = dia_anterior(saida, data)
+    if not anterior:
+        print(f"  [aviso] sem dados do dia anterior ({dt.date.fromisoformat(data) - dt.timedelta(days=1)}); variação vazia")
+        return variacao(linhas, [])
+    try:
+        return variacao(linhas, ler(anterior)["ranking"])
+    except Exception as e:  # qualquer coisa estranha no arquivo de ontem: sem seta hoje, nunca sem dados
+        print(f"  [aviso] {anterior.name} ilegível, variação desde ontem ficou vazia: {e}")
+        return variacao(linhas, [])
+
+
+def tiers_fora(linhas):
+    """Tiers fora de 0..5 (a escala conhecida): ficam no arquivo como vieram, só geram aviso."""
+    return sorted({l["tier"] for l in linhas if l["tier"] is not None and not 0 <= l["tier"] <= 5})
 
 
 def atributos(item):
@@ -269,12 +290,7 @@ def main(pasta):
 
     saida = RAIZ / "dados"
     saida.mkdir(exist_ok=True)
-    anterior = dia_anterior(saida, data)
-    try:
-        variacao(linhas, ler(anterior)["ranking"] if anterior else [])
-    except (OSError, ValueError, KeyError, TypeError) as e:  # dia anterior ilegível: sem seta hoje, nunca sem dados
-        print(f"  [aviso] {anterior.name} ilegível, variação desde ontem ficou vazia: {e}")
-        variacao(linhas, [])
+    variacao_desde_ontem(linhas, saida, data)
     gravar(saida / f"{data}.json", dia)
     historico = sorted(p.name for p in saida.glob("????-??-??.json"))
     if historico[-1] == f"{data}.json":
@@ -286,6 +302,8 @@ def main(pasta):
         print(f"::warning::catálogo com {ruins} de {len(equips)} itens inválidos (formato novo?); dados/itens.json mantido como estava")
 
     print(f"{data}: {len(linhas)} linhas, {len(campeoes)} campeões, {len(itens)} itens -> {saida}")
+    if tiers_fora(linhas):
+        print(f"  [aviso] tier fora de 0 a 5: {tiers_fora(linhas)} (mantido; a página mostra N<valor>)")
     if sem_nome_c:
         print(f"  [aviso] campeões sem nome em inglês: {sem_nome_c} (rode nomes.py)")
     if sem_nome_i:
@@ -390,13 +408,32 @@ def teste():
              {"elo": "diamante", "rota": "topo", "id": "5", "posicao": None, "tier": None}]  # vazios ontem
     v = {l["id"]: (l["var_posicao"], l["var_tier"]) for l in variacao(hoje(), ontem)}
     assert v == {"1": (3, 1), "2": (-4, -2), "3": (None, None), "4": (None, 0), "5": (None, None)}, v
+    # valores que não são inteiros de verdade (NaN, True, 2.0) não viram seta
+    estranho = [{"elo": "diamante", "rota": "topo", "id": i, "posicao": p, "tier": t}
+                for i, p, t in [("1", float("nan"), True), ("2", 2.0, float("inf"))]]
+    v = {l["id"]: (l["var_posicao"], l["var_tier"]) for l in variacao(hoje(), estranho)}
+    assert v["1"] == (None, None) and v["2"] == (None, None), v
     with tempfile.TemporaryDirectory() as tmp:
         saida = Path(tmp)
         assert dia_anterior(saida, "2026-11-28") is None
         for n in ("2026-11-25.json", "2026-11-27.json", "2026-11-28.json", "2026-11-29.json", "ultimo.json", "itens.json"):
             (saida / n).write_text("{}", encoding="utf-8")
-        assert dia_anterior(saida, "2026-11-28").name == "2026-11-27.json"  # o mais novo antes, nunca o próprio dia
+        assert dia_anterior(saida, "2026-11-28").name == "2026-11-27.json"  # ontem, nunca o próprio dia
         assert dia_anterior(saida, "2026-11-25") is None
+        assert dia_anterior(saida, "2026-11-27") is None  # buraco: 11-25 existe, 11-26 não; dois dias não é "desde ontem"
+        (saida / "2026-12-01.json").write_text('{"ranking": [{"elo": "diamante", "rota": "topo", "id": "1", "posicao": 6, "tier": 2}]}',
+                                               encoding="utf-8")
+        (saida / "2026-12-03.json").write_text("{}", encoding="utf-8")
+        v = variacao_desde_ontem(hoje(), saida, "2026-12-03")  # 12-02 falta: nada de comparar com 12-01
+        assert all(l["var_posicao"] is None and l["var_tier"] is None for l in v), v
+        v = variacao_desde_ontem(hoje(), saida, "2026-12-02")  # consecutivo
+        assert (v[0]["var_posicao"], v[0]["var_tier"]) == (3, 1), v[0]
+        for conteudo in ('{"ranking": [{"elo": "diamante", "rota": "topo", "id": "1", "posicao": NaN, "tier": true}]}',
+                         '{"ranking": [1, 2]}', '{"ranking": {"a": 1}}', "[]", "{quebrado", ""):
+            (saida / "2026-12-01.json").write_text(conteudo, encoding="utf-8")
+            v = variacao_desde_ontem(hoje(), saida, "2026-12-02")  # ilegível ou estranho: vazio, sem exceção
+            assert all(l["var_posicao"] is None and l["var_tier"] is None for l in v), (conteudo, v)
+    assert tiers_fora([{"tier": t} for t in (0, 5, None, 6, -1, 6)]) == [-1, 6]
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:
