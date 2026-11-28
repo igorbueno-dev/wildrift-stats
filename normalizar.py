@@ -94,6 +94,26 @@ def catalogo(equips, nomes):
     return itens, [x["equipId"] for x in equips if x["equipId"] not in nomes]
 
 
+def validar_builds(builds, nomes_campeoes, itens):
+    """Avisos para builds.json: campeão, rota ou item inexistente, ou item com nome repetido no catálogo."""
+    contagem = {}
+    for x in itens:
+        contagem[x["nome"]] = contagem.get(x["nome"], 0) + 1
+    avisos = []
+    for b in builds:
+        rotulo = f"{b.get('campeao')} ({b.get('rota')})"
+        if b.get("campeao") not in nomes_campeoes:
+            avisos.append(f"{rotulo}: campeão desconhecido")
+        if b.get("rota") not in ROTAS.values():
+            avisos.append(f"{rotulo}: rota desconhecida")
+        for nome in b.get("itens", []):
+            if nome not in contagem:
+                avisos.append(f"{rotulo}: item desconhecido '{nome}'")
+            elif contagem[nome] > 1:
+                avisos.append(f"{rotulo}: '{nome}' existe {contagem[nome]} vezes no catálogo, a página vai usar o primeiro")
+    return avisos
+
+
 def main(pasta):
     bruto = ler(pasta / "ranking.json")
     herois = ler(pasta / "campeoes.json")["heroList"]
@@ -118,6 +138,11 @@ def main(pasta):
         print(f"  [aviso] campeões sem nome em inglês: {sem_nome_c} (rode nomes.py)")
     if sem_nome_i:
         print(f"  [aviso] {len(sem_nome_i)} itens sem nome em inglês (aparecem em chinês)")
+    # Erro em builds.json só gera aviso: não pode travar a coleta diária.
+    builds = ler(RAIZ / "builds.json")["builds"]
+    for a in validar_builds(builds, set(nomes_c.values()), itens):
+        print(f"  [aviso] builds.json: {a}")
+    print(f"builds: {len(builds)}")
     return 0
 
 
@@ -140,6 +165,13 @@ def teste():
     assert atributos(item) == {"ad": 75, "critRate": 25, "moveSpeed": 45, "haste": 15}, atributos(item)
     assert atributos({"hpRegen": "7500"}) == {"hpRegen": 75}
     assert atributos({"armorPeneRate": "1250"}) == {"armorPeneRate": 12.5}
+
+    itens = [{"nome": "Infinity Edge"}, {"nome": "Redemption"}, {"nome": "Redemption"}]
+    ok = {"campeao": "Garen", "rota": "topo", "itens": ["Infinity Edge"]}
+    assert validar_builds([ok], {"Garen"}, itens) == []
+    ruim = {"campeao": "Garem", "rota": "top", "itens": ["Infinty Edge", "Redemption"]}
+    avisos = validar_builds([ruim], {"Garen"}, itens)
+    assert len(avisos) == 4 and "campeão desconhecido" in avisos[0] and "2 vezes" in avisos[3], avisos
     print("autoverificação ok")
     return 0
 

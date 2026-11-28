@@ -4,6 +4,7 @@ Coleta diária das estatísticas oficiais de ranqueada do Wild Rift (servidor ch
 
 - Dados prontos: [`dados/ultimo.json`](dados/ultimo.json) (ranking) e [`dados/itens.json`](dados/itens.json) (itens). Histórico: `dados/AAAA-MM-DD.json`.
 - Dados brutos, guardados como vieram: `raw/AAAA-MM-DD/`.
+- Builds escritas à mão: [`builds.json`](builds.json). Edite pelos nomes em inglês dos itens; `normalizar.py` avisa sobre nomes errados.
 - Formato e significado dos campos: [NOTAS.md](NOTAS.md). Plano: [PLANO.md](PLANO.md).
 
 ## Rodar na mão

@@ -42,6 +42,13 @@ input[type=search] { flex: 1 1 180px; min-height: 36px; padding: 6px 12px; borde
 .camp { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .camp img { width: 36px; height: 36px; border-radius: 8px; flex: none; background: var(--chip); }
 .camp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+button.camp { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.marca { flex: none; font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; }
+.build { border-top: 1px dashed var(--line); padding: 8px 10px 10px; background: var(--chip); }
+.build-itens { display: flex; flex-wrap: wrap; gap: 6px; }
+.build-itens span { display: flex; align-items: center; gap: 6px; background: var(--card); border-radius: 8px; padding: 3px 8px 3px 3px; font-size: 13px; }
+.build-itens img { width: 28px; height: 28px; border-radius: 6px; }
+.build p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .tier { font-weight: 700; font-size: 13px; text-align: center; border-radius: 6px; padding: 2px 0; color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, transparent); }
 .vazio { padding: 24px; text-align: center; color: var(--muted); }
 .itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
@@ -65,6 +72,8 @@ footer a { color: inherit; }
   .camp img { width: 28px; height: 28px; }
   .camp { gap: 6px; }
   .camp span { font-size: 13px; }
+  /* a etiqueta "build" vira um ponto para não cortar o nome; o texto continua para leitores de tela */
+  .marca { font-size: 0; width: 7px; height: 7px; padding: 0; background: currentColor; }
   .num { font-size: 13px; }
 }
 </style>
@@ -101,6 +110,7 @@ footer a { color: inherit; }
   <footer>
     Dados oficiais de ranqueada do servidor chinês (Tencent), atualizados todo dia. O meta global pode ser diferente.
     Tier e posição vêm da própria Tencent; o critério exato não é publicado.
+    As builds são escritas à mão (rascunho) e não são estatística.
     <a href="https://github.com/igorbueno-dev/wildrift-stats">Código e dados</a>.
   </footer>
 </main>
@@ -118,8 +128,8 @@ const ATRIB = {
 };
 const COLUNAS = [["tier", "Tier"], ["win", "Vitória"], ["pick", "Escolha"], ["ban", "Ban"]];
 
-const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "" };
-let dia, itens, itemPorId;
+const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, busca: "", tipo: "", buscaItem: "", aberto: "" };
+let dia, itens, itemPorId, itemPorNome, buildPor = {};
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -158,18 +168,36 @@ function desenharTabela() {
   const html = [`<div class="linha cab"><button data-c="posicao" class="${posAtiva}">#</button><span>Campeão</span>${cab}</div>`];
   for (const l of linhas) {
     const c = dia.campeoes[l.id];
+    const chave = `${c.nome}|${est.rota}`, b = buildPor[chave], aberto = b && est.aberto === chave;
+    const nome = `<img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(c.nome)}</span>`;
+    const camp = b
+      ? `<button class="camp" data-build="${esc(chave)}" aria-expanded="${!!aberto}">${nome}<em class="marca">build</em></button>`
+      : `<span class="camp">${nome}</span>`;
     html.push(`<div class="linha">
       <span class="pos">${l.posicao}</span>
-      <span class="camp"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(c.nome)}</span></span>
+      ${camp}
       <span class="tier" style="--tc:var(--t${l.tier})">T${l.tier}</span>
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
     </div>`);
+    if (aberto) {
+      const lista = b.itens.map((n) => {
+        const it = itemPorNome[n];
+        return `<span>${it ? `<img src="${esc(it.icone)}" alt="" loading="lazy">` : ""}${esc(n)}</span>`;
+      }).join("");
+      html.push(`<div class="build"><div class="build-itens">${lista}</div>${b.nota ? `<p>${esc(b.nota)}</p>` : ""}</div>`);
+    }
   }
   if (!linhas.length) html.push(`<div class="vazio">Nenhum campeão encontrado.</div>`);
   $("#tabela").innerHTML = html.join("");
 }
 
 $("#tabela").addEventListener("click", (e) => {
+  const bb = e.target.closest("button[data-build]");
+  if (bb) {
+    est.aberto = est.aberto === bb.dataset.build ? "" : bb.dataset.build;
+    desenharTabela();
+    return;
+  }
   const b = e.target.closest("button[data-c]");
   if (!b) return;
   const c = b.dataset.c;
@@ -217,6 +245,13 @@ async function iniciar() {
     return;
   }
   itemPorId = Object.fromEntries(itens.map((x) => [x.id, x]));
+  itemPorNome = {};
+  for (const x of itens) itemPorNome[x.nome] ??= x;
+  try {
+    // builds são opcionais: se o arquivo faltar ou estiver quebrado, a tier list funciona igual
+    const r = await fetch("builds.json");
+    if (r.ok) for (const b of (await r.json()).builds) buildPor[`${b.campeao}|${b.rota}`] = b;
+  } catch (e) { console.warn("builds.json:", e); }
   const [a, m, d] = dia.data.split("-");
   $("#info").textContent = `Dados de ${d}/${m}/${a} · servidor chinês · ${Object.keys(dia.campeoes).length} campeões`;
   const porHash = () => {
