@@ -48,3 +48,11 @@ function seloTier(t, estilo = "") {
 function seloRecente(id) {
   return (mudCamp[id] || []).find((m) => (new Date(dia.data) - new Date(m.data)) / 864e5 <= DIAS_RECENTE);
 }
+
+// ▲/▼ e quanto mudou desde o dia anterior (positivo = melhorou). Nada sem dia anterior ou sem mudança.
+function seta(v, unidade = ["posição", "posições"]) {
+  if (!v) return "";
+  const n = Math.abs(v), sobe = v > 0;
+  return `<span class="var ${sobe ? "sobe" : "cai"}"><span aria-hidden="true">${sobe ? "▲" : "▼"}${n}</span>` +
+    `<span class="sr-only">, ${sobe ? "subiu" : "caiu"} ${n} ${unidade[n > 1 ? 1 : 0]} desde o dia anterior</span></span>`;
+}

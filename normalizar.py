@@ -170,6 +170,23 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
     return f"{d[:4]}-{d[4:6]}-{d[6:]}", campeoes, linhas, sem_nome
 
 
+def dia_anterior(saida, data):
+    """O dados/AAAA-MM-DD.json mais novo anterior a `data`, ou None (primeiro dia, ou dias faltando no meio)."""
+    antes = sorted(p for p in saida.glob("????-??-??.json") if p.stem < data)
+    return antes[-1] if antes else None
+
+
+def variacao(linhas, anteriores):
+    """Acrescenta var_posicao e var_tier a cada linha: positivo = melhorou desde o dia anterior.
+    None quando não há dia anterior, o campeão não estava naquele elo e rota, ou um dos valores veio vazio."""
+    antes = {(l["elo"], l["rota"], l["id"]): l for l in anteriores or []}
+    for l in linhas:
+        a = antes.get((l["elo"], l["rota"], l["id"]), {})
+        for campo in ("posicao", "tier"):  # os dois: menor é melhor
+            l[f"var_{campo}"] = a[campo] - l[campo] if a.get(campo) is not None and l[campo] is not None else None
+    return linhas
+
+
 def atributos(item):
     a = {k: int(item[k]) / div for k, div in ESCALA.items() if item.get(k, "0") not in ("0", "")}
     m = HASTE.search(" ".join(item.get("description", [])))
@@ -252,6 +269,12 @@ def main(pasta):
 
     saida = RAIZ / "dados"
     saida.mkdir(exist_ok=True)
+    anterior = dia_anterior(saida, data)
+    try:
+        variacao(linhas, ler(anterior)["ranking"] if anterior else [])
+    except (OSError, ValueError, KeyError, TypeError) as e:  # dia anterior ilegível: sem seta hoje, nunca sem dados
+        print(f"  [aviso] {anterior.name} ilegível, variação desde ontem ficou vazia: {e}")
+        variacao(linhas, [])
     gravar(saida / f"{data}.json", dia)
     historico = sorted(p.name for p in saida.glob("????-??-??.json"))
     if historico[-1] == f"{data}.json":
@@ -353,6 +376,27 @@ def teste():
     with contextlib.redirect_stdout(io.StringIO()) as saida_cat:
         catalogo([estranho(n) for n in range(6)], {})
     assert "::warning::6 itens do catálogo sem tipo ou ícone" in saida_cat.getvalue(), saida_cat.getvalue()
+
+    # variação desde o dia anterior: positivo = melhorou (posição e tier, menor é melhor)
+    hoje = lambda: [{"elo": "diamante", "rota": "topo", "id": i, "posicao": p, "tier": t}
+                    for i, p, t in [("1", 3, 1), ("2", 8, 3), ("3", 5, 2), ("4", None, 2), ("5", 4, 2)]]
+    primeiro = variacao(hoje(), [])
+    assert all(l["var_posicao"] is None and l["var_tier"] is None for l in primeiro), primeiro  # primeiro dia
+    ontem = [{"elo": "diamante", "rota": "topo", "id": "1", "posicao": 6, "tier": 2},   # subiu
+             {"elo": "diamante", "rota": "topo", "id": "2", "posicao": 4, "tier": 1},   # caiu
+             {"elo": "diamante", "rota": "selva", "id": "3", "posicao": 1, "tier": 0},  # 3 não estava no topo ontem
+             {"elo": "mestre", "rota": "topo", "id": "3", "posicao": 1, "tier": 0},
+             {"elo": "diamante", "rota": "topo", "id": "4", "posicao": 7, "tier": 2},   # posição vazia hoje
+             {"elo": "diamante", "rota": "topo", "id": "5", "posicao": None, "tier": None}]  # vazios ontem
+    v = {l["id"]: (l["var_posicao"], l["var_tier"]) for l in variacao(hoje(), ontem)}
+    assert v == {"1": (3, 1), "2": (-4, -2), "3": (None, None), "4": (None, 0), "5": (None, None)}, v
+    with tempfile.TemporaryDirectory() as tmp:
+        saida = Path(tmp)
+        assert dia_anterior(saida, "2026-11-28") is None
+        for n in ("2026-11-25.json", "2026-11-27.json", "2026-11-28.json", "2026-11-29.json", "ultimo.json", "itens.json"):
+            (saida / n).write_text("{}", encoding="utf-8")
+        assert dia_anterior(saida, "2026-11-28").name == "2026-11-27.json"  # o mais novo antes, nunca o próprio dia
+        assert dia_anterior(saida, "2026-11-25") is None
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:

@@ -44,7 +44,11 @@ input[type=search] { flex: 1 1 180px; min-height: 36px; padding: 6px 12px; borde
 .cab button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px 0; text-align: right; width: 100%; }
 .cab button.ativo { color: var(--text); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-.pos { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.pos { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+/* seta desde ontem: forma (▲/▼) e número, a cor só reforça */
+.var { flex: none; white-space: nowrap; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--vc); }
+.var.sobe { --vc: var(--t3); } .var.cai { --vc: var(--t0); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .camp { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .camp img { width: 36px; height: 36px; border-radius: 8px; flex: none; background: var(--chip); }
 .camp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
@@ -111,9 +115,8 @@ footer a { color: inherit; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
   .busca { flex-basis: 100%; }
-  /* sem a coluna de posição: a ordem da lista já mostra a posição */
-  .linha { grid-template-columns: minmax(0, 1fr) 34px 48px 46px 46px; gap: 4px; padding: 6px 8px; }
-  .linha > :first-child { display: none; }
+  /* coluna de posição estreita (ela leva a seta desde ontem); medidas para "▲12" e "34,3%" a 12px sem cortar nomes em 375px */
+  .linha { grid-template-columns: 22px minmax(0, 1fr) 30px 44px 42px 42px; gap: 3px; padding: 6px 6px 6px 2px; }
   .camp img { width: 28px; height: 28px; }
   .camp { gap: 6px; }
   .camp span { font-size: 13px; }
@@ -122,7 +125,7 @@ footer a { color: inherit; }
   .camp .selo .patch-rot { display: none; }
   /* nome quebra em duas linhas em vez de cortar quando há selo e marca ao lado */
   .camp > span:not(.selo) { white-space: normal; line-height: 1.15; }
-  .num { font-size: 13px; }
+  .num { font-size: 12px; }
   .est { grid-template-columns: minmax(0, 1fr) 34px 52px 52px 48px; gap: 4px; font-size: 13px; }
   .cp-topo img { width: 60px; height: 60px; }
 }

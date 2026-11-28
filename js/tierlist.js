@@ -35,7 +35,7 @@ function desenharTabela() {
     const selo = recente ? `<span class="selo ${recente.tipo}" title="${esc(TIPO[recente.tipo])} na atualização ${esc(recente.patch)}">${TIPO[recente.tipo][0]}<span class="patch-rot"> ${esc(recente.patch)}</span></span>` : "";
     const marca = !b ? "" : vigia.alertas[chave] ? `<em class="marca revisar">revisar</em>` : `<em class="marca">build</em>`;
     html.push(`<div class="linha">
-      <span class="pos">${l.posicao}</span>
+      <span class="pos">${l.posicao ?? "–"}${seta(l.var_posicao)}</span>
       <a class="camp" href="#campeao/${esc(slug(l.id))}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
       ${seloTier(l.tier)}
       <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
