@@ -7,7 +7,7 @@ Coleta diária das estatísticas oficiais de ranqueada do Wild Rift (servidor ch
 - Builds escritas à mão: [`builds.json`](builds.json). Edite pelos nomes em inglês dos itens; `normalizar.py` avisa sobre nomes errados. Ao revisar uma build, atualize o campo `revisado` (AAAA-MM-DD).
 - Vigia de patch: [`dados/vigia.json`](dados/vigia.json), gerado por `vigia.py`. Traz as mudanças de itens no catálogo chinês (dia a dia), os itens citados em cada nota oficial da atualização (texto em pt-BR) e as builds com item alterado depois da data `revisado`.
 - Radar do meta: [`dados/radar.json`](dados/radar.json), gerado por `insights.py` (rende mais no alto elo, banido sem precisar, joia escondida, flexível). Cortes no topo do script.
-- Contagem de visitas: desligada até o dono criar a conta no GoatCounter e pôr o código em `GOATCOUNTER`, no topo de `js/comum.js`. Sem cookies.
+- Contagem de visitas: GoatCounter (conta `igordsb`, código em `GOATCOUNTER`, no topo de `js/comum.js`; vazio desliga). Sem cookies.
 - Formato e significado dos campos: [NOTAS.md](NOTAS.md). Plano: [PLANO.md](PLANO.md).
 
 ## Rodar na mão

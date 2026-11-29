@@ -1,6 +1,6 @@
 // Contagem de visitas sem cookies (GoatCounter, proposta P1). Vazio = nada é carregado e o rodapé não fala de contagem.
-// Para ligar: o código da conta criada pelo dono (o "meusite" de meusite.goatcounter.com).
-const GOATCOUNTER = "";
+// O código da conta do dono (igordsb.goatcounter.com); "" desliga.
+const GOATCOUNTER = "igordsb";
 if (GOATCOUNTER) {
   const s = document.createElement("script");
   s.async = true;
@@ -69,7 +69,8 @@ function blocoCampeao(c, cabecalho) {
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = (n) => n.toFixed(1).replace(".", ",") + "%";
+// duas casas em todo o site: com uma, 2,48% viraria "2,5%" ao lado de um corte "abaixo de 2,5%"
+const fmt2 = (n) => n.toFixed(2).replace(".", ",") + "%";
 const pt = (x) => x.nome_pt ?? x.nome;
 // busca aceita o nome em português, em inglês ou em chinês
 const buscavel = (x) => [x.nome_pt, x.nome, x.nome_cn].filter(Boolean).join(" ").toLowerCase();

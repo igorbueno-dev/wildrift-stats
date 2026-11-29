@@ -1,15 +1,13 @@
 // Tela Radar e linhas da "Leitura rápida": tudo vem de dados/radar.json (insights.py); a página só desenha.
 let radar = null; // só fica preenchido quando a data bate com a de ultimo.json (NOTAS.md)
 const corte = (n) => String(n).replace(".", ",") + "%";
-// duas casas: com uma, 2,48% viraria "2,5%" ao lado de um corte "abaixo de 2,5%"
-const fmt2 = (n) => n.toFixed(2).replace(".", ",") + "%";
 const pts = (n) => `${n > 0 ? "+" : ""}${n.toFixed(1).replace(".", ",")} pts`;
 
 // Um bloco por lista: título, explicação com os cortes do próprio radar.json, números que justificam cada entrada.
 const BLOCOS_RADAR = [
   { chave: "alto_elo", titulo: "Rende mais no alto elo",
     explica: (c) => `Vitória no Pico do Rift contra Diamante+, na mesma rota: ${String(c.alto_elo_dif).replace(".", ",")} pontos ou mais, com escolha de ${corte(c.alto_elo_pick)} ou mais nos dois. Não muda com o elo escolhido.`,
-    sub: (x) => `${fmt2(x.win_diamante)} → ${fmt2(x.win_pico)} no Pico`, valor: (x) => [pts(x.dif), "de vitória"] },
+    sub: (x) => `${nomeElo("diamante")} ${fmt2(x.win_diamante)} → ${nomeElo("pico")} ${fmt2(x.win_pico)}`, valor: (x) => [pts(x.dif), "de vitória"] },
   { chave: "banido", titulo: "Banido sem precisar",
     explica: (c) => `Ban de ${corte(c.banido_ban)} ou mais e vitória abaixo de ${corte(c.banido_win)} na rota mais escolhida.`,
     sub: (x) => `vitória ${fmt2(x.win)} · escolha ${fmt2(x.pick)}`, valor: (x) => [fmt2(x.ban), "de ban"] },
@@ -61,17 +59,17 @@ function htmlLeitura(id, elo, rota, linha) {
     const x = entradasRadar(b, elo).find((x) => x.id === id && (!["alto_elo", "joia"].includes(b.chave) || x.rota === rota));
     if (!x) continue;
     const [v, rot] = b.valor(x);
-    itens.push(`<li><b>${b.titulo}</b>${x.amostra_pequena && !pequenaAqui ? CHIP_AMOSTRA : ""}
+    itens.push(`<li><b>${b.titulo}</b>${x.amostra_pequena && !(pequenaAqui && x.rota === rota && x.elo === elo) ? CHIP_AMOSTRA : ""}
       <span class="leitura-sub"><b class="leitura-num">${v}</b> ${rot} · ${rotaRadar(b, x)}${esc(b.sub(x))}</span></li>`);
   }
-  if (pequenaAqui) // um aviso só, em vez de um selo por entrada
+  if (pequenaAqui) // um aviso só; entrada desta mesma rota e elo não repete o selo
     itens.push(`<li><span class="selo amostra">amostra pequena</span><span class="leitura-sub">Só ${fmt2(linha.pick)} de escolha nesta rota em ${esc(nomeElo(elo))}: os números oscilam mais.</span></li>`);
   const recente = seloRecente(id), nota = vigia.notas[0];
   if (recente) {
     const m = recente.mudancas[0];
     const linha1 = m ? `${m.titulo ? `${m.titulo}: ` : ""}${(m.linhas[0] ?? "").replace(/^•\s*/, "")}` : recente.resumo[0] ?? "";
     itens.push(`<li><span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span><span class="leitura-sub">${esc(linha1)}</span></li>`);
-  } else if (itens.length && nota && !nota.campeoes?.[id]) {
+  } else if (itens.length && nota && Object.keys(nota.campeoes || {}).length > 0 && !nota.campeoes[id]) { // nota sem campeões lidos: nada a afirmar
     itens.push(`<li><span class="leitura-sub">A atualização ${esc(nota.patch)} não mudou ${esc(nomeCamp(id))}.</span></li>`);
   }
   return itens.length ? `<div class="secao leitura"><h2>Leitura rápida <span class="data">${esc(nomeRota(rota))} · ${esc(nomeElo(elo))}</span></h2>

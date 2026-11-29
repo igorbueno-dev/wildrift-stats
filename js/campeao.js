@@ -37,7 +37,7 @@ function mostrarCampeao(s) {
   sec.hidden = false;
   window.scrollTo(0, 0);
   const voltar = `<a class="voltar" href="#${est.elo}/${est.rota}">← Voltar</a>`;
-  const id = Object.hasOwn(idPorSlug, s) ? idPorSlug[s] : null; // hasOwn: "constructor" e "__proto__" não são campeões
+  const id = Object.prototype.hasOwnProperty.call(idPorSlug, s) ? idPorSlug[s] : null; // "constructor" e "__proto__" não são campeões; Object.hasOwn falta no Safari antigo do iOS
   if (!id) {
     sec.innerHTML = `${voltar}<div class="secao vazio">Campeão não encontrado.</div>`;
     return;
@@ -106,8 +106,8 @@ function desenharNumeros(linhas) {
   const [pv, n] = lugar(l, "win"), [pp] = lugar(l, "pick"), [pb] = lugar(l, "ban");
   $("#cp-numeros").innerHTML = `<div class="blocos">
       ${bloco("Posição", `${l.posicao ?? "–"}${l.posicao != null ? "º" : ""}`, `de ${n} na rota ${seta(l.var_posicao)}`)}
-      ${bloco("Vitória", fmt(l.win), `${pv}º de ${n}`)}
-      ${bloco("Escolha", fmt(l.pick), `${pp}º de ${n}`)}
-      ${bloco("Ban", fmt(l.ban), `${pb}º de ${n}`)}
+      ${bloco("Vitória", fmt2(l.win), `${pv}º de ${n}`)}
+      ${bloco("Escolha", fmt2(l.pick), `${pp}º de ${n}`)}
+      ${bloco("Ban", fmt2(l.ban), `${pb}º de ${n}`)}
     </div>`;
 }

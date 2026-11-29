@@ -57,7 +57,7 @@ function desenharTabela() {
       <span class="pos">${l.posicao ?? "–"}${seta(l.var_posicao)}</span>
       <a class="camp" href="#campeao/${esc(slug(l.id))}"><img src="${esc(c.icone)}" alt="" loading="lazy"><span>${esc(pt(c))}</span>${selo}${marca}</a>
       ${seloTier(l.tier)}
-      <span class="num">${fmt(l.win)}</span><span class="num">${fmt(l.pick)}</span><span class="num">${fmt(l.ban)}</span>
+      <span class="num">${fmt2(l.win)}</span><span class="num">${fmt2(l.pick)}</span><span class="num">${fmt2(l.ban)}</span>
     </div>`);
   }
   $("#tabela").innerHTML = html.join("");
@@ -72,7 +72,7 @@ function htmlGrade(linhas) {
     ls.sort((a, b) => (a.posicao ?? Infinity) - (b.posicao ?? Infinity));
     const retratos = ls.map((l) => {
       const c = dia.campeoes[l.id];
-      const dica = `${pt(c)}: ${l.posicao ?? "–"}º na rota · ${fmt(l.win)} vitória · ${fmt(l.pick)} escolha · ${fmt(l.ban)} ban`;
+      const dica = `${pt(c)}: ${l.posicao ?? "–"}º na rota · ${fmt2(l.win)} vitória · ${fmt2(l.pick)} escolha · ${fmt2(l.ban)} ban`;
       // nome antes da imagem no HTML (o CSS põe a imagem em cima): o leitor de tela diz o nome e depois a seta
       return `<li><a class="retrato" href="#campeao/${esc(slug(l.id))}" title="${esc(dica)}">
         <span class="ret-nome">${esc(pt(c))}</span>
