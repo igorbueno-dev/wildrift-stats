@@ -110,7 +110,18 @@ Origem de cada requisito: **[visto]** em uso pelos concorrentes, **[pedido]** pe
 | 12 | Gráfico diário na página do campeão, com patches marcados | 4–6 | [visto] |
 | 13 | Tela de quem mais sobe e cai | 4–6 | [visto] |
 
-**Total:** 42–58 h (fase 1a 16–20, fase 1b 10–14, fase 2 16–24).
+**Fase 1c: alcance orgânico (13–19 h, custo zero).** Pedida pelo dono em 28/11/2026; vem antes da fase 2. Detalhe, política da Riot e escada de renda: `docs/product/proposal.html` § 11. Decisões aceitas ("Aceito as três"): publicar pelo GitHub Actions (trocar a fonte do Pages com o "vai" do dono na publicação da 1c), renda só com anúncio passivo a partir do degrau 2, domínio sem marca da Riot só no degrau 2.
+| Etapa | O que | Horas |
+|---|---|---|
+| 14 | `paginas.py`: HTML de verdade por campeão, Radar, itens e patches recentes, com o conteúdo principal no HTML e o JS por cima; endereços com caminho, links "#" antigos continuam valendo | 5–7 |
+| 15 | Título, descrição e prévia de compartilhamento por página, com os números do dia (sem palavras-chave de marca, política da Riot) | 2–3 |
+| 16 | `sitemap.xml` e `robots.txt` diários | 1 |
+| 17 | Compartilhar / copiar link em cada insight | 2 |
+| 18 | Publicação pelo GitHub Actions, sem commit diário das páginas | 2–3 |
+| 19 | Ícones no próprio site e aviso de fã exigido pela Riot | 1–2 |
+| 20 | Marcação de verificação do Google Search Console (cadastro do dono) | 0,5 |
+
+**Total:** 55–77 h (fase 1a 16–20, fase 1b 10–14, fase 1c 13–19, fase 2 16–24).
 
 **Verificação e revisões**
 - Cada etapa: `--teste` dos scripts tocados (regra nova = caso novo) e conferência no navegador. As medidas são: largura 375 px e de computador, temas claro e escuro, nenhum nome cortado nas 20 combinações de elo e rota, nenhuma rolagem lateral, console sem erro.

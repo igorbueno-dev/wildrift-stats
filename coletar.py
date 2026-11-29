@@ -88,6 +88,18 @@ def datas_altas(j):
     return datas
 
 
+def pares_do_dia(j, data):
+    """(elo, rota) que têm linhas com a data AAAAMMDD informada."""
+    pares = set()
+    for elo in ELOS:
+        bloco = j["data"].get(elo)
+        for r in ROTAS:
+            lista = bloco.get(r) if isinstance(bloco, dict) else None
+            if isinstance(lista, list) and any(isinstance(x, dict) and str(x.get("dtstatdate")) == data for x in lista):
+                pares.add((elo, r))
+    return pares
+
+
 def data_dos_dados(j):
     """Data mais recente (AAAA-MM-DD) das linhas do ranking já decodificado."""
     # a data do dia é a do Diamante+; elos altos podem trazer linhas velhas no reinício de temporada (descartadas)
@@ -211,16 +223,18 @@ def coletar(agora=None):
     base = dt.date.fromisoformat(pasta.name)
     # Tencent no meio da atualização: elos altos ainda em 1–2 dias antes do Diamante+ (data bem mais antiga é reinício)
     atrasado = lambda j: any(0 < (base - d).days <= MAX_ATRASO_DIAS for d in datas_altas(j))
-    if all((pasta / f"{n}.json").exists() for n in URLS):
-        # o dia foi guardado na primeira resposta válida (nunca espera: uma reserva pulada perderia o dia).
-        # Se aquela tinha elos altos atrasados e esta veio completa, guarda esta num arquivo extra, que o
-        # normalizar.py prefere; nada é reescrito.
-        completo = pasta / "ranking-completo.json"
-        if (not completo.exists() and not atrasado(json.loads(ranking))
-                and atrasado(json.loads((pasta / "ranking.json").read_bytes()))):
+    # O dia é guardado na primeira resposta válida (nunca espera: uma reserva pulada perderia o dia). Se uma
+    # resposta posterior cobre MAIS elos e rotas com a data do dia, sem perder nenhum, ela vai para um arquivo
+    # extra, que o normalizar.py prefere. Nada é reescrito; vale mesmo com o dia ainda sem os catálogos.
+    completo = pasta / "ranking-completo.json"
+    if (pasta / "ranking.json").exists() and not completo.exists():
+        dia = base.strftime("%Y%m%d")
+        guardados = pares_do_dia(json.loads((pasta / "ranking.json").read_bytes()), dia)
+        novos = pares_do_dia(json.loads(ranking), dia)
+        if novos > guardados:  # superconjunto estrito
             completo.write_bytes(ranking)
-            print(f"elos altos de {pasta.name} completos agora: guardado {completo.name}")
-            return 0
+            print(f"resposta mais completa para {pasta.name}: guardado {completo.name}")
+    if all((pasta / f"{n}.json").exists() for n in URLS):
         atraso = (hoje - dt.date.fromisoformat(pasta.name)).days
         if atraso >= 2:
             print(f"::warning::a Tencent ainda serve dados de {pasta.name} ({atraso} dias atrás)")
@@ -343,15 +357,23 @@ def teste():
             assert coletar(dt.datetime(2026, 12, 1, 3, 17, tzinfo=dt.timezone.utc)) == 1
             # meio de atualização: elos altos um dia atrás às 03h17 → guarda já (nunca espera);
             # às 09h17 chega completo → ranking-completo.json, sem reescrever o ranking.json
-            meio = json.loads(json.dumps(bom))
+            meio = json.loads(json.dumps(bom))  # Diamante+ e Mestre+ já no dia 28; Desafiante e Pico ainda no 27
             for r in ROTAS:
                 meio["data"]["1"][r] = [dict(linha, dtstatdate="20261128")]
+                meio["data"]["2"][r] = [dict(linha, dtstatdate="20261128")]
             respostas["ranking"] = json.dumps(meio).encode()
             assert coletar(dt.datetime(2026, 11, 29, 3, 17, tzinfo=dt.timezone.utc)) == 0
             primeiro = (RAIZ / "2026-11-28" / "ranking.json").read_bytes()
             inteiro_dia = json.dumps(bom).replace("20261127", "20261128").encode()
             respostas["ranking"] = inteiro_dia
+            # às 09h17 chega uma resposta que atualiza Desafiante mas perde Mestre+: não é "mais completa"
+            parcial = json.loads(inteiro_dia)
+            parcial["data"]["2"] = {r: [] for r in ROTAS}
+            respostas["ranking"] = json.dumps(parcial).encode()
             assert coletar(dt.datetime(2026, 11, 29, 9, 17, tzinfo=dt.timezone.utc)) == 0
+            assert not (RAIZ / "2026-11-28" / "ranking-completo.json").exists()
+            respostas["ranking"] = inteiro_dia
+            assert coletar(dt.datetime(2026, 11, 29, 15, 17, tzinfo=dt.timezone.utc)) == 0
             assert (RAIZ / "2026-11-28" / "ranking-completo.json").read_bytes() == inteiro_dia
             assert (RAIZ / "2026-11-28" / "ranking.json").read_bytes() == primeiro
             import shutil

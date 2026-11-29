@@ -36,6 +36,8 @@ SECAO_ITENS = re.compile(r"\b(ite(ms?|ns)|boots|botas)\b", re.I)
 # ---------- catálogo ----------
 
 def resumo_item(x):
+    if not isinstance(x.get("name"), str):
+        raise ValueError("nome do item em formato inesperado")
     componentes = x.get("from") or []
     return {"preco": int(x["price"]), "atributos": atributos(x),
             "componentes": sorted(str(c) for c in componentes) if isinstance(componentes, list) else [], "nome_cn": x["name"]}
@@ -324,6 +326,12 @@ def teste():
     assert diferencas(a, a, "x") == []
     assert [e["id"] for e in diferencas({"10": a["10"]}, {"10": a["10"], "": a["10"], "2104a": a["10"], "²": a["10"]}, "x")] == ["", "2104a", "²"]
     assert resumo_item(dict(item, **{"from": None}))["componentes"] == []
+    assert [e["id"] for e in diferencas({}, {"1" * 19: a["10"]}, "x")] == ["1" * 19]  # 19 dígitos: não vira int
+    try:
+        resumo_item(dict(item, name=float("inf")))
+        raise AssertionError("nome não textual deveria ser recusado")
+    except ValueError:
+        pass
 
     assert normalizar_nome("Luden&#x27;s Echo") == "luden's echo"
     assert normalizar_nome("Luden’s Echo") == "luden's echo"

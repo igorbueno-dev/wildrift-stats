@@ -65,7 +65,13 @@ def ultima_pasta(args):
 
 
 def ler(caminho):
-    return json.loads(Path(caminho).read_text(encoding="utf-8"))
+    # bytes: json.loads detecta a codificação e aceita BOM, como a validação do coletar.py
+    return json.loads(Path(caminho).read_bytes())
+
+
+def ler_ranking(pasta):
+    """ranking-completo.json (mesma data, guardado depois com mais elos e rotas) vence o ranking.json."""
+    return ler(pasta / "ranking-completo.json") if (pasta / "ranking-completo.json").exists() else ler(pasta / "ranking.json")
 
 
 def gravar(caminho, dados):
@@ -142,9 +148,10 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
     usados = sorted({l["id"] for l in linhas})
     campeoes = {}
     for i in usados:
-        h = herois.get(i, {})
-        nome = nomes.get(i) or h.get("name", i)
-        campeoes[i] = {"nome": nome, "nome_pt": (nomes_pt or {}).get(i, nome), "icone": h.get("avatar", "")}
+        h = herois.get(i) if isinstance(herois.get(i), dict) else {}
+        texto = lambda k, padrao: h.get(k) if isinstance(h.get(k), str) else padrao  # número ou nulo no catálogo vira o padrão
+        nome = nomes.get(i) or texto("name", i)
+        campeoes[i] = {"nome": nome, "nome_pt": (nomes_pt or {}).get(i, nome), "icone": texto("avatar", "")}
     sem_nome = [i for i in usados if i not in nomes]
     return f"{d[:4]}-{d[4:6]}-{d[6:]}", campeoes, linhas, sem_nome
 
@@ -168,6 +175,8 @@ def catalogo(equips, nomes, nomes_pt=None):
     for x in equips:
         try:  # um item com campo estranho é descartado com aviso, em vez de travar a publicação do dia
             i = str(x["equipId"])
+            if not all(isinstance(x.get(k), str) for k in ("name", "type", "iconPath")):
+                raise ValueError("campo de texto em formato inesperado")
             nome = nomes.get(i, x["name"])
             componentes = x.get("from") or []
             itens.append({
@@ -209,8 +218,7 @@ def validar_builds(builds, nomes_campeoes, itens):
 
 
 def main(pasta):
-    # ranking-completo.json: a mesma data, guardada depois que os elos altos se atualizaram (coletar.py)
-    bruto = ler(pasta / "ranking-completo.json") if (pasta / "ranking-completo.json").exists() else ler(pasta / "ranking.json")
+    bruto = ler_ranking(pasta)
     herois = ler(pasta / "campeoes.json")["heroList"]
     equips = ler(pasta / "itens.json")["equipList"]
     nomes_c = ler(RAIZ / "nomes_campeoes.json")
@@ -326,6 +334,39 @@ def teste():
         for n in ("ranking", "campeoes", "itens"):
             (raw / "2026-11-31" / f"{n}.json").write_text("{}", encoding="utf-8")
         assert [p.name for p in pastas_brutas(raw)] == ["2026-11-27", "2026-11-28"]  # sem incompletas, _rejeitado nem data inválida
+    # main(): ranking-completo.json vence; itens.json ganha "data"; catálogo em formato novo mantém o anterior
+    global RAIZ
+    raiz_original = RAIZ
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            RAIZ = Path(tmp)
+            for n in ("nomes_campeoes", "nomes_campeoes_pt", "nomes_itens", "nomes_itens_pt"):
+                (RAIZ / f"{n}.json").write_text("{}", encoding="utf-8")
+            (RAIZ / "builds.json").write_text('{"builds": []}', encoding="utf-8")
+            linha = {"hero_id": "1", "win_rate": "0.5", "appear_rate": "0.1", "forbid_rate": "0",
+                     "strength_level": "1", "strength": "2", "dtstatdate": "20261127"}
+            item = {"equipId": "10", "name": "x", "type": "Attack", "price": "300", "from": [], "iconPath": "i"}
+            def dia(nome, ranking, completo=None, itens=None):
+                pasta = RAIZ / "raw" / nome
+                pasta.mkdir(parents=True)
+                (pasta / "ranking.json").write_text(json.dumps(ranking), encoding="utf-8")
+                if completo:
+                    (pasta / "ranking-completo.json").write_text(json.dumps(completo), encoding="utf-8")
+                (pasta / "campeoes.json").write_text('{"heroList": {}}', encoding="utf-8")
+                (pasta / "itens.json").write_text(json.dumps({"equipList": itens or [item]}), encoding="utf-8")
+                return pasta
+            so_base = {"data": {"1": {r: [linha] for r in ROTAS}}}
+            cheio = {"data": {e: {r: [dict(linha, win_rate="0.6")] for r in ROTAS} for e in ELOS}}
+            main(dia("2026-11-27", so_base, completo=cheio))
+            ultimo = ler(RAIZ / "dados" / "ultimo.json")
+            assert {l["elo"] for l in ultimo["ranking"]} == set(ELOS.values()) and ultimo["ranking"][0]["win"] == 60.0
+            assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"
+            sem_icone = [{k: v for k, v in dict(item, equipId=str(n)).items() if k != "iconPath"} for n in range(10)]
+            main(dia("2026-11-28", json.loads(json.dumps(so_base).replace("20261127", "20261128")), itens=sem_icone))
+            assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"  # catálogo anterior mantido
+            assert ler(RAIZ / "dados" / "ultimo.json")["data"] == "2026-11-28"
+    finally:
+        RAIZ = raiz_original
     print("autoverificação ok")
     return 0
 

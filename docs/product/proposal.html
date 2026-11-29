@@ -134,7 +134,7 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
 <div class="pagina">
   <div class="eyebrow">Proposta · Wild Rift Stats</div>
   <h1>Radar do Rift: o site que explica o meta, não só lista</h1>
-  <p class="meta">Atualizada em 28/11/2026, com "O que já funciona nos concorrentes" (§ 2) e o plano de construção (§ 10). Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
+  <p class="meta">Atualizada em 28/11/2026, com "O que já funciona nos concorrentes" (§ 2), o plano de construção (§ 10) e alcance orgânico e renda (§ 11). Status: <b>aceita pelo dono em 28/11/2026</b>, com as cinco escolhas recomendadas. Pesquisa feita em 28/11/2026.</p>
 
   <div class="resumo leitura">
     <div><b>Recomendação em uma frase.</b> Em vez de competir como "mais uma tier list em português", que o Wild Legends e o Wild Rift Core já fazem, o produto passa a <b>explicar o meta com números</b>: quanto cada patch mexeu em cada campeão, quem rende mais no alto elo do que no seu, quem é banido sem precisar e quem vence muito sendo pouco escolhido. Sem anúncio.</div>
@@ -478,6 +478,75 @@ button.copiar:focus-visible, .opcao:focus-within { outline: 2px solid var(--ouro
     <button class="copiar" type="button">Copiar escolhas</button>
     <span class="aviso-copia" aria-live="polite"></span>
   </div>
+
+  <h2><span class="n">11</span>Alcance orgânico e renda</h2>
+  <div class="destaque leitura"><b>Pedido do dono (28/11/2026):</b> "quero que nosso produto tome alcance sozinho de forma orgânica sem precisar de divulgação pesada"; "vamos segurar o custo por enquanto, precisamos que o site comece a se sustentar sozinho para conseguirmos escalar ele para um produto e ele precisa me gerar uma renda consistente".</div>
+
+  <h3>O que a evidência diz</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>Afirmação</th><th>Tipo</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>E21</td><td>A política da Riot para projetos de fãs proíbe projeto comercial: arrecadar qualquer parte do financiamento com o público (doação, vaquinha), envolver empresa ou CNPJ, e conteúdo atrás de pagamento (Patreon e afins) sem licença escrita da Riot.</td><td><span class="tipo obs">observado</span></td><td class="fonte">riotgames.com/en/legal, lido em 28/11/2026</td></tr>
+      <tr><td>E22</td><td>Exceções: <b>receita passiva de anúncios</b> para jogadores individuais; doação e assinatura só em transmissão ao vivo; e projetos que usam a API oficial com chave própria. Wild Rift não tem API pública (nossos dados são da Tencent), então a terceira não se aplica.</td><td><span class="tipo obs">observado</span></td><td class="fonte">idem</td></tr>
+      <tr><td>E23</td><td>A política também proíbe usar marcas e nomes da Riot em nome de domínio, contas de redes sociais e como palavras-chave ou tags de busca, e exige um aviso de que o projeto é de fã e não é endossado pela Riot.</td><td><span class="tipo obs">observado</span></td><td class="fonte">idem</td></tr>
+      <tr><td>E24</td><td>Hoje o Google não indexa as páginas de campeão: tudo depois do "#" no endereço é a mesma página, e o conteúdo é montado no navegador.</td><td><span class="tipo obs">observado</span></td><td class="fonte">código do site</td></tr>
+      <tr><td>E25</td><td>O AdSense provavelmente não aceita um site em <code>usuario.github.io/projeto</code>; o caminho comum é domínio próprio. Não achei regra oficial.</td><td><span class="tipo inf">inferência</span></td><td class="fonte">developers.google.com/adsense (ads.txt) e resposta antiga do Stack Overflow</td></tr>
+    </tbody>
+  </table></div>
+  <div class="destaque leitura"><b>Onde a evidência discorda do pedido.</b> Pela política da Riot (E21, E22), a única renda permitida a um site de fã como o nosso é <b>anúncio passivo</b>. Doação, assinatura, conteúdo pago e transformar o site numa empresa exigem licença escrita da Riot. Renda consistente vem então de tráfego grande com anúncio discreto, ou de negociar uma licença mais tarde. Não tenho número confiável de quanto um site desse tamanho fatura por visita, então não prometo valor.</div>
+
+  <h3>Fase 1c: alcance orgânico (13–19 h, custo zero)</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>Etapa</th><th>O que</th><th>Horas</th><th>Origem</th></tr></thead>
+    <tbody>
+      <tr><td>14</td><td>Uma página HTML de verdade para cada campeão, o Radar, os itens e os patches recentes, gerada pelo Python todo dia, com o conteúdo principal já no HTML e o JavaScript de hoje por cima. Endereços com caminho (<code>/campeao/garen/</code>); os links antigos com "#" continuam funcionando.</td><td class="num">5–7</td><td>pedido (alcance), E24</td></tr>
+      <tr><td>15</td><td>Título, descrição e prévia de compartilhamento próprios em cada página, com os números do dia; o retrato do campeão como imagem da prévia. Sem palavras-chave de marca (E23).</td><td class="num">2–3</td><td>pedido</td></tr>
+      <tr><td>16</td><td><code>sitemap.xml</code> e <code>robots.txt</code> gerados todo dia.</td><td class="num">1</td><td>pedido</td></tr>
+      <tr><td>17</td><td>Botão "compartilhar / copiar link" em cada insight do Radar e na página do campeão, com uma frase pronta.</td><td class="num">2</td><td>suposto</td></tr>
+      <tr><td>18</td><td>Publicação pelo GitHub Actions: as ~150 páginas são geradas na hora de publicar, sem commit diário de 150 arquivos. Exige trocar a fonte do GitHub Pages para "GitHub Actions" (configuração do repositório).</td><td class="num">2–3</td><td>suposto</td></tr>
+      <tr><td>19</td><td>Ícones guardados no próprio site (mais rápido e sem mandar visitante para a Tencent) e o aviso de fã exigido pela Riot no rodapé.</td><td class="num">1–2</td><td>E23, revisão 009</td></tr>
+      <tr><td>20</td><td>Marcação de verificação do Google Search Console; o cadastro é seu.</td><td class="num">0,5</td><td>suposto</td></tr>
+    </tbody>
+  </table></div>
+  <p class="leitura">A fase 1c vem <b>antes</b> da fase 2: o Google leva semanas para começar a mandar visitas, então quanto antes as páginas existirem, melhor. A fase 2 continua esperando os 10 dias de coleta mesmo.</p>
+
+  <h3>Escada de renda</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>Degrau</th><th>Quando</th><th>O que</th><th>Custo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Agora</td><td>Nenhuma renda; tudo em tráfego (fase 1c) e retorno. Aviso de fã no rodapé.</td><td class="num">R$ 0</td></tr>
+      <tr><td>2</td><td>Quando o GoatCounter mostrar tráfego estável (gatilho sugerido: 300 visitas por dia durante 4 semanas; suposição a calibrar)</td><td>Domínio próprio <b>sem marcas da Riot no nome</b> (E23) e um único bloco de anúncio passivo fora do caminho, nunca entre o jogador e o número. O GitHub Pages redireciona o endereço antigo para o domínio novo, sem perder o que o Google já indexou (comportamento documentado pelo GitHub; confiro antes).</td><td class="num">domínio, dezenas de reais por ano</td></tr>
+      <tr><td>3</td><td>Se o anúncio sustentar o site e você quiser ir além</td><td>Pedir licença à Riot para um produto comercial, ou mudar a base do produto para algo que não dependa da propriedade intelectual dela.</td><td class="num">decisão futura</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Suposições para você revisar</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>#</th><th>O que estou supondo</th><th>Se estiver errado</th></tr></thead>
+    <tbody>
+      <tr><td>S9</td><td>Título de página que descreve o conteúdo ("Garen: build e estatísticas") é aceitável; o que a Riot proíbe é usar suas marcas como palavras-chave, tags de busca e nomes de domínio.</td><td>Teríamos que tirar nomes de campeão dos títulos, e o alcance orgânico cai muito.</td></tr>
+      <tr><td>S10</td><td>"Radar do Rift" serve como nome do site, mas não como domínio, porque "Rift" vem de Summoner's Rift e Wild Rift.</td><td>Se nem o nome do site puder usar "Rift", trocamos o nome antes de crescer.</td></tr>
+      <tr><td>S11</td><td>O gatilho de 300 visitas por dia em 4 semanas é um ponto de partida, sem fonte. Ajusto com os números do GoatCounter.</td><td>O degrau 2 começa cedo ou tarde demais.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Decisões</h3>
+  <div class="destaque leitura"><b>Decidido em 28/11/2026 pelo dono</b> ("Aceito as três"): Q1 publicar pelo GitHub Actions (com o "vai" para trocar a fonte do GitHub Pages quando a fase 1c for publicada); Q2 renda só com anúncio passivo, a partir do degrau 2; Q3 "Radar do Rift" como nome do site, domínio sem marca da Riot só no degrau 2.</div>
+  <ul class="leitura">
+    <li><b>Q1 · Publicar pelo GitHub Actions</b> (recomendado): exige trocar a fonte do GitHub Pages, uma configuração do repositório que eu faço com o seu "vai". Alternativa: gerar as páginas e fazer commit delas todo dia, o que dispensa a troca mas acumula ~150 arquivos alterados por dia no histórico.</li>
+    <li><b>Q2 · Renda só com anúncio passivo, no degrau 2</b> (recomendado, pela política da Riot), ou buscar licença da Riot desde já.</li>
+    <li><b>Q3 · Nome:</b> manter "Radar do Rift" como nome do site e escolher um domínio sem marcas da Riot só no degrau 2 (recomendado).</li>
+  </ul>
+
+  <h3>Novas hipóteses</h3>
+  <div class="rolar"><table>
+    <thead><tr><th>ID</th><th>Hipótese</th><th>Teste</th><th>Resultado que muda a recomendação</th></tr></thead>
+    <tbody>
+      <tr><td>H6</td><td>As páginas estáticas trazem visitas do Google sem divulgação.</td><td>Search Console e GoatCounter nas 8 semanas depois da fase 1c</td><td>Menos de 30 visitas por dia vindas de busca na 8ª semana</td></tr>
+      <tr><td>H7</td><td>Insights compartilhados (prévia com número) trazem visitas novas.</td><td>Origem das visitas no GoatCounter (WhatsApp, Discord)</td><td>Quase nenhuma visita vinda de links compartilhados em 4 semanas</td></tr>
+      <tr><td>H8</td><td>Um bloco de anúncio discreto paga o domínio e começa a dar renda sem afastar jogadores.</td><td>Degrau 2: receita do anúncio e retorno dos visitantes antes e depois</td><td>O retorno semanal cai mais de 20% depois do anúncio</td></tr>
+    </tbody>
+  </table></div>
 </div>
 
 <script>
