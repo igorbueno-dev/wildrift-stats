@@ -70,8 +70,11 @@ def ler(caminho):
 
 
 def ler_ranking(pasta):
-    """ranking-completo.json (mesma data, guardado depois com mais elos e rotas) vence o ranking.json."""
-    return ler(pasta / "ranking-completo.json") if (pasta / "ranking-completo.json").exists() else ler(pasta / "ranking.json")
+    """O ranking do dia que cobre mais (elo, rota) válidos; no empate, o gravado por último (coletar.py)."""
+    from coletar import pares_do_dia, rankings_do_dia
+    dia = pasta.name.replace("-", "")
+    candidatos = [ler(p) for p in rankings_do_dia(pasta)]
+    return max(reversed(candidatos), key=lambda j: len(pares_do_dia(j, dia)))  # reversed: empate fica com o último
 
 
 def gravar(caminho, dados):
@@ -175,8 +178,8 @@ def catalogo(equips, nomes, nomes_pt=None):
     for x in equips:
         try:  # um item com campo estranho é descartado com aviso, em vez de travar a publicação do dia
             i = str(x["equipId"])
-            if not all(isinstance(x.get(k), str) for k in ("name", "type", "iconPath")):
-                raise ValueError("campo de texto em formato inesperado")
+            if not isinstance(x.get("name"), str):
+                raise ValueError("nome em formato inesperado")
             nome = nomes.get(i, x["name"])
             componentes = x.get("from") or []
             itens.append({
@@ -184,10 +187,10 @@ def catalogo(equips, nomes, nomes_pt=None):
                 "nome": nome,
                 "nome_pt": (nomes_pt or {}).get(i, nome),
                 "nome_cn": x["name"],
-                "tipo": x["type"],
+                "tipo": x["type"] if isinstance(x.get("type"), str) else "",  # não textual vira vazio, não descarta o item
                 "preco": int(x["price"]),
                 "componentes": [str(c) for c in componentes] if isinstance(componentes, list) else [],
-                "icone": x["iconPath"],
+                "icone": x["iconPath"] if isinstance(x.get("iconPath"), str) else "",
                 "atributos": atributos(x),
             })
         except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
@@ -220,6 +223,7 @@ def validar_builds(builds, nomes_campeoes, itens):
 def main(pasta):
     bruto = ler_ranking(pasta)
     herois = ler(pasta / "campeoes.json")["heroList"]
+    herois = herois if isinstance(herois, dict) else {}  # formato novo: os nomes vêm de nomes_campeoes.json
     equips = ler(pasta / "itens.json")["equipList"]
     nomes_c = ler(RAIZ / "nomes_campeoes.json")
     nomes_i = ler(RAIZ / "nomes_itens.json")
@@ -351,7 +355,7 @@ def teste():
                 pasta.mkdir(parents=True)
                 (pasta / "ranking.json").write_text(json.dumps(ranking), encoding="utf-8")
                 if completo:
-                    (pasta / "ranking-completo.json").write_text(json.dumps(completo), encoding="utf-8")
+                    (pasta / "ranking-completo-091700Z.json").write_text(json.dumps(completo), encoding="utf-8")
                 (pasta / "campeoes.json").write_text('{"heroList": {}}', encoding="utf-8")
                 (pasta / "itens.json").write_text(json.dumps({"equipList": itens or [item]}), encoding="utf-8")
                 return pasta
@@ -361,7 +365,7 @@ def teste():
             ultimo = ler(RAIZ / "dados" / "ultimo.json")
             assert {l["elo"] for l in ultimo["ranking"]} == set(ELOS.values()) and ultimo["ranking"][0]["win"] == 60.0
             assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"
-            sem_icone = [{k: v for k, v in dict(item, equipId=str(n)).items() if k != "iconPath"} for n in range(10)]
+            sem_icone = [{k: v for k, v in dict(item, equipId=str(n)).items() if k != "name"} for n in range(10)]
             main(dia("2026-11-28", json.loads(json.dumps(so_base).replace("20261127", "20261128")), itens=sem_icone))
             assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"  # catálogo anterior mantido
             assert ler(RAIZ / "dados" / "ultimo.json")["data"] == "2026-11-28"

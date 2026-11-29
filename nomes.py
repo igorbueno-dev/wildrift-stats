@@ -31,7 +31,7 @@ def baixar_json(url):
 
 
 def ler(caminho):
-    return json.loads(Path(caminho).read_text(encoding="utf-8"))
+    return json.loads(Path(caminho).read_bytes())  # bytes: aceita BOM, como coletar.py e normalizar.py
 
 
 def gravar(caminho, dados):
