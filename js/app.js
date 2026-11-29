@@ -32,7 +32,9 @@ async function iniciar() {
     const [r1, r2] = await Promise.all([fetch("dados/ultimo.json"), fetch("dados/itens.json")]);
     if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
     dia = await r1.json();
-    itens = (await r2.json()).itens;
+    const cat = await r2.json();
+    itens = cat.itens;
+    itensData = cat.data; // dia do catálogo; anterior ao ranking quando o catálogo ficou congelado (formato novo)
   } catch (e) {
     $("#info").textContent = `Não consegui carregar os dados (${e.message}).`;
     return;

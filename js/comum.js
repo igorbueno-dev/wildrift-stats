@@ -40,7 +40,7 @@ const ICONE = {
 };
 
 const est = { elo: "diamante", rota: "topo", ordem: "posicao", desc: false, tipo: "", buscaItem: "", rolagem: 0, visao: "grade", radarElo: "diamante" };
-let dia, itens, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
+let dia, itens, itensData, itemPorId, itemPorNome, buildPor = {}, idPorSlug = {};
 const ABAS = ["campeoes", "radar", "itens", "patch"];
 // "Kai'Sa" -> "kaisa"; campeão ainda sem nome em inglês (nome em chinês) usa o id, senão dois deles dividiriam o mesmo endereço
 const slug = (id) => (dia.campeoes[id]?.nome ?? "").toLowerCase().replace(/[^a-z]/g, "") || id;

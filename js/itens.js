@@ -1,4 +1,8 @@
 function desenharItens() {
+  const aviso = $("#aviso-catalogo");
+  const congelado = itensData && dia && itensData < dia.data;
+  aviso.hidden = !congelado;
+  if (congelado) aviso.textContent = `Catálogo de ${dataBR(itensData)}: o catálogo da Tencent veio num formato que ainda não lemos, então preços e atributos podem estar desatualizados.`;
   const termo = est.buscaItem.trim().toLowerCase();
   const lista = itens.filter((x) => (!est.tipo || x.tipo === est.tipo) && (!termo || buscavel(x).includes(termo)));
   $("#lista-itens").innerHTML = lista.map((x) => {
