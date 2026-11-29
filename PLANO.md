@@ -77,7 +77,7 @@ Também extrai as mudanças de campeão de cada nota (732 em 76 notas). O vigia 
 Proposta aceita em 28/11/2026, com as cinco escolhas recomendadas. Pesquisa, telas e decisões em `docs/product/proposal.html`. O site passa a explicar o meta com números, em português, grátis e sem anúncio.
 - **Fase 1:** fundamentos que os concorrentes já resolvem (destaque no topo do campeão, abas de rota e elo, setas de mudança desde ontem, patch e data em todas as telas, tier list em grade de retratos, busca no cabeçalho, build em ordem com preço), tela Radar (quatro listas), "Leitura rápida" na página do campeão, clareza dos dados e contagem de visitas sem cookies.
 - **Fase 2:** tela Efeito do patch, gráfico diário na página do campeão e tela de quem mais sobe e cai, quando houver dias de coleta suficientes.
-- **Status:** plano aceito pelo dono em 28/11/2026 ("Aceito, pode construir"): suposições S1–S8 como estão, P1 GoatCounter, P2 cortes sugeridos, P3 letras S+ a D (`docs/product/proposal.html` § 10). Fase 1a em construção.
+- **Status:** plano aceito pelo dono em 28/11/2026 ("Aceito, pode construir"): suposições S1–S8 como estão, P1 GoatCounter, P2 cortes sugeridos, P3 letras S+ a D (`docs/product/proposal.html` § 10). Fases 1a e 1b publicadas em 28/11/2026, depois das revisões 007–017; aguardando a prévia do dono. Próxima: fase 1c.
 
 ### Plano de construção (para quem constrói)
 
@@ -151,9 +151,9 @@ Achados de gravidade baixa, registrados com o motivo de esperar e o que os traz 
 | 015 | Resposta com linha nova é pulada (só aviso) se `ranking-completo-<data e hora>.json` já existir | Exige duas coletas no mesmo segundo na mesma pasta; as execuções do workflow são em fila | aparecer o aviso "já existe" num log |
 | 015 | Elos altos ainda atrasados depois da reserva das 21h17 ficam fora de `dados/` daquele dia (os bytes ficam em `raw/` do dia seguinte) | Exige a Tencent atrasar os elos altos mais de ~19 h; nada se perde, dá para reprocessar | o aviso "elos altos ainda em data anterior" aparecer às 03h17 de dois dias seguidos |
 | 015 | No empate de linhas entre versões do dia, a lista da versão mais nova vence, mesmo com tier vazio | Para um mesmo dia a Tencent repete os números; precisa uma versão pior do mesmo tamanho | um dia com "–" no tier onde a versão anterior tinha tier |
-| 016 | Radar casado com o dia só pela data: se o `insights.py` falhar depois de uma reserva trazer o Pico, o Radar diz "nenhum campeão passa" no Pico | Exige o radar falhar justo na reserva que completa o dia; a execução fica vermelha e avisa | uma execução com o passo do radar vermelho |
+| 016, 017 | Radar casado com o dia só pela data: se o `insights.py` falhar depois de uma reserva completar o dia, qualquer lista do Radar fica com o cálculo antigo ("nenhum campeão passa" onde alguém passa, ou "banido" que já não cumpre o corte) até a próxima execução verde | Exige o radar falhar justo na reserva que completa o dia; a execução fica vermelha e avisa | uma execução com o passo do radar vermelho |
 | 016 | "Sem dados" do Radar olha o elo inteiro, não cada rota: Pico com algumas rotas vazias diz "nenhum campeão passa" | Só no reinício de temporada ou no meio da atualização da Tencent | o primeiro reinício de temporada |
-| 016 | Campeão sem nome em inglês quando a nota do patch sai fica sem selo de buff/nerf por 30 dias; o vigia não relê nota guardada | Exige campeão novo ou exclusivo do Wild Rift sem nome no dia da nota; aparece como aviso no log | o próximo campeão novo, ou um patch com campeão fora do `nomes_campeoes.json` |
+| 016, 017 | Campeão sem nome em inglês quando a nota do patch sai perde essa mudança de vez (selo, histórico e aba Patch), porque o vigia não relê nota guardada; só volta subindo `LEITOR` no `vigia.py` | Exige campeão novo ou exclusivo do Wild Rift sem nome no dia da nota; aparece como aviso no log | o próximo campeão novo, ou um patch com campeão fora do `nomes_campeoes.json` |
 
 ## Riscos
 

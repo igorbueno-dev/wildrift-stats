@@ -62,7 +62,7 @@ Este arquivo tem orçamento de palavras em `budgets.json`, conferido por `script
 
 ---
 
-# 2. Este produto: Wild Rift Stats
+# 2. Este produto: Radar do Rift
 
 ## 2.1 O que é
 
@@ -82,4 +82,4 @@ Estatística de uso ou vitória por item (não há fonte pública), dados de out
 
 ## 2.5 Status
 
-No ar desde 28/11/2026 com coleta diária, vigia de patch e páginas de campeão. Aguardando 7 coletas agendadas seguidas e uma semana de uso antes da próxima rodada. Detalhes: `PLANO.md`.
+No ar desde 28/11/2026. Fases 1a e 1b (visual novo, Radar, leitura rápida, visitas no GoatCounter) publicadas em 28/11/2026; aguardando a prévia do dono. Próxima: fase 1c. Detalhes: `PLANO.md`.
