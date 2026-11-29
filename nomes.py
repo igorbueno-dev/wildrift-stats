@@ -183,6 +183,10 @@ def teste():
     assert nome_campeao({"heroId": "2", "poster": poster.format("Norra")}, ids, {}) is None
     assert nome_campeao({"heroId": "2", "poster": poster.format("Norra")}, ids, {"2": "Norra"}) == "Norra"
     assert nome_campeao({"heroId": "3", "poster": "sem-poster"}, ids, {}) is None
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:  # arquivo salvo com BOM (Bloco de Notas) ainda é lido
+        (Path(tmp) / "bom.json").write_bytes(b"\xef\xbb\xbf" + b'{"1": "Norra"}')
+        assert ler(Path(tmp) / "bom.json") == {"1": "Norra"}
     print("autoverificação ok")
     return 0
 

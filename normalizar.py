@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -70,11 +71,21 @@ def ler(caminho):
 
 
 def ler_ranking(pasta):
-    """O ranking do dia que cobre mais (elo, rota) válidos; no empate, o gravado por último (coletar.py)."""
-    from coletar import pares_do_dia, rankings_do_dia
+    """Monta o ranking do dia lista a lista: cada (elo, rota) vem da versão guardada com mais linhas válidas do dia
+    (no empate, a gravada por último), para nenhuma cópia parcial apagar o que outra trouxe (coletar.py)."""
+    from coletar import linhas_do_dia, rankings_do_dia
     dia = pasta.name.replace("-", "")
-    candidatos = [ler(p) for p in rankings_do_dia(pasta)]
-    return max(reversed(candidatos), key=lambda j: len(pares_do_dia(j, dia)))  # reversed: empate fica com o último
+    contar = lambda j: Counter((e, r) for e, r, _ in linhas_do_dia(j, dia))
+    versoes = [ler(p) for p in rankings_do_dia(pasta)]
+    montado, melhor = versoes[0], contar(versoes[0])
+    for j in versoes[1:]:
+        for (e, r), n in contar(j).items():
+            if n >= melhor[(e, r)]:
+                melhor[(e, r)] = n
+                if not isinstance(montado["data"].get(e), dict):
+                    montado["data"][e] = {}
+                montado["data"][e][r] = j["data"][e][r]
+    return montado
 
 
 def gravar(caminho, dados):
@@ -174,7 +185,7 @@ def limite_ruins(total):
 
 def catalogo(equips, nomes, nomes_pt=None):
     """Devolve (itens, ids sem nome em inglês, quantos itens foram descartados)."""
-    itens, ruins = [], 0
+    itens, ruins, vazios = [], 0, 0
     for x in equips:
         try:  # um item com campo estranho é descartado com aviso, em vez de travar a publicação do dia
             i = str(x["equipId"])
@@ -193,10 +204,13 @@ def catalogo(equips, nomes, nomes_pt=None):
                 "icone": x["iconPath"] if isinstance(x.get("iconPath"), str) else "",
                 "atributos": atributos(x),
             })
+            vazios += not (isinstance(x.get("type"), str) and isinstance(x.get("iconPath"), str))
         except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
             ruins += 1
     if ruins:
         print(f"::warning::{ruins} itens do catálogo com campo inválido foram descartados")
+    if vazios > limite_ruins(len(equips)):  # poucos são item estranho; muitos é formato novo (filtro e ícones somem)
+        print(f"::warning::{vazios} itens do catálogo sem tipo ou ícone em texto (formato novo?); publicados com esses campos vazios")
     return itens, [x["id"] for x in itens if x["id"] not in nomes], ruins
 
 
@@ -223,7 +237,9 @@ def validar_builds(builds, nomes_campeoes, itens):
 def main(pasta):
     bruto = ler_ranking(pasta)
     herois = ler(pasta / "campeoes.json")["heroList"]
-    herois = herois if isinstance(herois, dict) else {}  # formato novo: os nomes vêm de nomes_campeoes.json
+    if not isinstance(herois, dict):  # formato novo: os nomes vêm de nomes_campeoes.json e os retratos somem
+        print(f"::warning::heroList em formato inesperado ({type(herois).__name__}); campeões sem retrato e com nome do arquivo de nomes")
+        herois = {}
     equips = ler(pasta / "itens.json")["equipList"]
     nomes_c = ler(RAIZ / "nomes_campeoes.json")
     nomes_i = ler(RAIZ / "nomes_itens.json")
@@ -328,6 +344,15 @@ def teste():
                                 {"equipId": "3", "name": "c", "type": "Attack", "price": float("inf"), "iconPath": "k"}], {"2": "Sword"})
     assert [(x["id"], x["nome"]) for x in cat] == [("2", "Sword")] and sem == [] and ruins == 1, (cat, sem, ruins)
     assert limite_ruins(186) == 9 and limite_ruins(40) == 5
+    # tipo/ícone não textual: item mantido com campo vazio; aviso só quando são muitos (formato novo)
+    import contextlib, io
+    estranho = lambda n: {"equipId": str(n), "name": "x", "type": 7, "price": "1", "iconPath": None}
+    with contextlib.redirect_stdout(io.StringIO()) as saida_cat:
+        cat, _, ruins = catalogo([estranho(1)], {})
+    assert [(x["tipo"], x["icone"]) for x in cat] == [("", "")] and ruins == 0 and "sem tipo" not in saida_cat.getvalue()
+    with contextlib.redirect_stdout(io.StringIO()) as saida_cat:
+        catalogo([estranho(n) for n in range(6)], {})
+    assert "::warning::6 itens do catálogo sem tipo ou ícone" in saida_cat.getvalue(), saida_cat.getvalue()
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         for nome, arquivos in [("2026-11-27", 3), ("2026-11-28", 3), ("2026-11-29", 2), ("_rejeitado", 3), ("notas", 3)]:
@@ -355,7 +380,7 @@ def teste():
                 pasta.mkdir(parents=True)
                 (pasta / "ranking.json").write_text(json.dumps(ranking), encoding="utf-8")
                 if completo:
-                    (pasta / "ranking-completo-091700Z.json").write_text(json.dumps(completo), encoding="utf-8")
+                    (pasta / "ranking-completo-2026-11-28T091700Z.json").write_text(json.dumps(completo), encoding="utf-8")
                 (pasta / "campeoes.json").write_text('{"heroList": {}}', encoding="utf-8")
                 (pasta / "itens.json").write_text(json.dumps({"equipList": itens or [item]}), encoding="utf-8")
                 return pasta
@@ -369,6 +394,21 @@ def teste():
             main(dia("2026-11-28", json.loads(json.dumps(so_base).replace("20261127", "20261128")), itens=sem_icone))
             assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"  # catálogo anterior mantido
             assert ler(RAIZ / "dados" / "ultimo.json")["data"] == "2026-11-28"
+            # cada lista vem da versão com mais linhas válidas dela: uma cópia que perde Mestre+ não apaga o Mestre+,
+            # e linhas com erro (taxa fora de 0..1) não contam
+            d29 = lambda e, n, **k: [dict(linha, hero_id=str(i), dtstatdate="20261129", **k) for i in range(1, n + 1)]
+            primeira = {"data": {"1": {r: d29("1", 1) for r in ROTAS}, "2": {r: d29("2", 2) for r in ROTAS}}}
+            depois = {"data": {"1": {r: d29("1", 2) for r in ROTAS}, "2": {r: [] for r in ROTAS},
+                               "3": {r: d29("3", 1) for r in ROTAS}, "4": {r: d29("4", 3, win_rate="7") for r in ROTAS}}}
+            pasta = dia("2026-11-29", primeira, completo=depois)
+            montado = ler_ranking(pasta)
+            assert {e: len(montado["data"][e]["1"]) for e in ("1", "2", "3")} == {"1": 2, "2": 2, "3": 1}, montado
+            assert "4" not in montado["data"]  # o Pico da cópia só tem linhas com erro: não entra
+            with contextlib.redirect_stdout(io.StringIO()) as saida_main:
+                (pasta / "campeoes.json").write_text('{"heroList": []}', encoding="utf-8")
+                main(pasta)
+            assert "heroList em formato inesperado" in saida_main.getvalue(), saida_main.getvalue()
+            assert {l["elo"] for l in ler(RAIZ / "dados" / "2026-11-29.json")["ranking"]} == {"diamante", "mestre", "desafiante"}
     finally:
         RAIZ = raiz_original
     print("autoverificação ok")
