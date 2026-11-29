@@ -4,7 +4,11 @@ const GOATCOUNTER = "igordsb";
 if (GOATCOUNTER) {
   const s = document.createElement("script");
   s.async = true;
-  s.src = "https://gc.zgo.at/count.js";
+  // versão fixa com verificação de integridade: um arquivo alterado no servidor deles não roda aqui
+  // (o navegador recusa e só a contagem para). Hash calculado do count.v4.js servido em 28/11/2026.
+  s.src = "https://gc.zgo.at/count.v4.js";
+  s.integrity = "sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+";
+  s.crossOrigin = "anonymous";
   s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
   document.head.append(s);
   document.getElementById("visitas").hidden = false;

@@ -38,6 +38,13 @@ function desenharRadar() {
   listasRadar();
 }
 
+// lista vazia por falta de dados (elo ainda não atualizado pela Tencent, reinício de temporada) não é "ninguém passa"
+function semDadosRadar(b) {
+  const tem = (elo) => dia.ranking.some((l) => l.elo === elo);
+  const faltando = b.chave === "alto_elo" ? ["diamante", "pico"].filter((e) => !tem(e)) : (tem(est.radarElo) ? [] : [est.radarElo]);
+  return faltando.length ? `Sem dados de ${faltando.map((e) => esc(nomeElo(e))).join(" e ")} hoje.` : "";
+}
+
 function listasRadar() {
   for (const b of BLOCOS_RADAR) {
     const ls = entradasRadar(b, est.radarElo);
@@ -47,7 +54,7 @@ function listasRadar() {
         <span class="radar-txt"><span class="radar-nome">${esc(nomeCamp(x.id))}</span>${x.amostra_pequena ? CHIP_AMOSTRA : ""}
           <span class="radar-sub">${rotaRadar(b, x)}${esc(b.sub(x))}</span></span>
         <span class="radar-valor"><b>${v}</b><span>${rot}</span></span></span>`)}</li>`;
-    }).join("")}</ul>` : `<div class="vazio">Nenhum campeão passa neste corte${b.chave === "alto_elo" ? "" : ` em ${esc(nomeElo(est.radarElo))}`} hoje.</div>`;
+    }).join("")}</ul>` : `<div class="vazio">${semDadosRadar(b) || `Nenhum campeão passa neste corte${b.chave === "alto_elo" ? "" : ` em ${esc(nomeElo(est.radarElo))}`} hoje.`}</div>`;
   }
 }
 
@@ -69,9 +76,9 @@ function htmlLeitura(id, elo, rota, linha) {
     const m = recente.mudancas[0];
     const linha1 = m ? `${m.titulo ? `${m.titulo}: ` : ""}${(m.linhas[0] ?? "").replace(/^•\s*/, "")}` : recente.resumo[0] ?? "";
     itens.push(`<li><span class="selo ${recente.tipo}">${TIPO[recente.tipo]} na ${esc(recente.patch)}</span><span class="leitura-sub">${esc(linha1)}</span></li>`);
-  } else if (itens.length && nota && Object.keys(nota.campeoes || {}).length > 0 && !nota.campeoes[id]) { // nota sem campeões lidos: nada a afirmar
-    itens.push(`<li><span class="leitura-sub">A atualização ${esc(nota.patch)} não mudou ${esc(nomeCamp(id))}.</span></li>`);
   }
+  // sem "a atualização X não mudou Y": o vigia descarta campeão ainda sem nome em inglês e não relê notas guardadas,
+  // então a ausência na nota não prova que não houve mudança
   return itens.length ? `<div class="secao leitura"><h2>Leitura rápida <span class="data">${esc(nomeRota(rota))} · ${esc(nomeElo(elo))}</span></h2>
     <ul>${itens.join("")}</ul></div>` : "";
 }

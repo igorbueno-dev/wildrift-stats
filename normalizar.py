@@ -144,9 +144,14 @@ def linhas_validas(bruto):
 
 def ranking(bruto, herois, nomes, nomes_pt=None):
     """Devolve (data ISO, {id: campeão}, [linhas], [ids sem nome em inglês])."""
-    linhas, datas = [], set()
+    linhas, datas, vistos, repetidas = [], set(), set(), 0
     for elo, rota, x in linhas_validas(bruto):
         rotulo_elo, rotulo_rota = ELOS[elo], ROTAS[rota]
+        chave = (elo, rota, str(x["hero_id"]))
+        if chave in vistos:  # linha repetida da Tencent: fica a primeira, para página, radar e variação lerem a mesma
+            repetidas += 1
+            continue
+        vistos.add(chave)
         datas.add(str(x["dtstatdate"]))
         linhas.append({
             "elo": rotulo_elo,
@@ -158,6 +163,8 @@ def ranking(bruto, herois, nomes, nomes_pt=None):
             "tier": inteiro(x["strength_level"]),
             "posicao": inteiro(x["strength"]),
         })
+    if repetidas:
+        print(f"::warning::{repetidas} linhas repetidas do ranking ignoradas (ficou a primeira de cada)")
     d = max(datas)
     usados = sorted({l["id"] for l in linhas})
     campeoes = {}
@@ -295,10 +302,11 @@ def main(pasta):
     historico = sorted(p.name for p in saida.glob("????-??-??.json"))
     if historico[-1] == f"{data}.json":
         gravar(saida / "ultimo.json", dia)
-    if catalogo_ok:
+    mais_novo = historico[-1] == f"{data}.json"
+    if catalogo_ok and mais_novo:  # reprocessar um dia antigo não troca o catálogo publicado
         # "data": de quando é o catálogo; se ele ficar congelado, a página compara com a data do ranking e avisa
         gravar(saida / "itens.json", {"data": data, "itens": itens})
-    else:
+    elif not catalogo_ok:
         print(f"::warning::catálogo com {ruins} de {len(equips)} itens inválidos (formato novo?); dados/itens.json mantido como estava")
 
     print(f"{data}: {len(linhas)} linhas, {len(campeoes)} campeões, {len(itens)} itens -> {saida}")
@@ -475,6 +483,15 @@ def teste():
             main(dia("2026-11-28", json.loads(json.dumps(so_base).replace("20261127", "20261128")), itens=sem_icone))
             assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-27"  # catálogo anterior mantido
             assert ler(RAIZ / "dados" / "ultimo.json")["data"] == "2026-11-28"
+            # reprocessar o dia 27 (mais antigo) não troca ultimo.json nem itens.json
+            (RAIZ / "dados" / "itens.json").write_text('{"data": "2026-11-28", "itens": []}', encoding="utf-8")
+            main(RAIZ / "raw" / "2026-11-27")
+            assert ler(RAIZ / "dados" / "itens.json")["data"] == "2026-11-28"
+            assert ler(RAIZ / "dados" / "ultimo.json")["data"] == "2026-11-28"
+            # linha repetida: fica a primeira
+            rep = {"data": {"1": {r: [linha, dict(linha, win_rate="0.9")] for r in ROTAS}}}
+            _, _, linhas_rep, _ = ranking(rep, {}, {})
+            assert len(linhas_rep) == 5 and {l["win"] for l in linhas_rep} == {50.0}
             # cada lista vem da versão com mais linhas válidas dela: uma cópia que perde Mestre+ não apaga o Mestre+,
             # e linhas com erro (taxa fora de 0..1) não contam
             d29 = lambda e, n, **k: [dict(linha, hero_id=str(i), dtstatdate="20261129", **k) for i in range(1, n + 1)]
