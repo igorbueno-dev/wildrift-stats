@@ -338,7 +338,7 @@ def teste():
         for n in ("ranking", "campeoes", "itens"):
             (raw / "2026-11-31" / f"{n}.json").write_text("{}", encoding="utf-8")
         assert [p.name for p in pastas_brutas(raw)] == ["2026-11-27", "2026-11-28"]  # sem incompletas, _rejeitado nem data inválida
-    # main(): ranking-completo.json vence; itens.json ganha "data"; catálogo em formato novo mantém o anterior
+    # main(): a cópia mais completa (ranking-completo-<hora>.json) vence; itens.json ganha "data"; catálogo em formato novo mantém o anterior
     global RAIZ
     raiz_original = RAIZ
     try:

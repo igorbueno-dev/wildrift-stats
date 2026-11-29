@@ -251,7 +251,7 @@ def coletar(agora=None):
         return 0
     if atrasado(json.loads(ranking)):
         print(f"::warning::elos altos ainda em data anterior ao Diamante+ ({base}); guardando assim mesmo. "
-              f"Uma reserva com os elos altos completos guarda ranking-completo.json")
+              f"Uma reserva mais completa grava ranking-completo-<hora>.json")
     pasta.mkdir(parents=True, exist_ok=True)
     if not (pasta / "ranking.json").exists():
         (pasta / "ranking.json").write_bytes(ranking)
@@ -365,7 +365,7 @@ def teste():
             respostas["ranking"] = json.dumps(bom).encode()
             assert coletar(dt.datetime(2026, 12, 1, 3, 17, tzinfo=dt.timezone.utc)) == 1
             # meio de atualização: elos altos um dia atrás às 03h17 → guarda já (nunca espera);
-            # às 09h17 chega completo → ranking-completo.json, sem reescrever o ranking.json
+            # as reservas seguintes gravam cópias mais completas, sem reescrever o ranking.json
             meio = json.loads(json.dumps(bom))  # Diamante+ e Mestre+ já no dia 28; Desafiante e Pico ainda no 27
             for r in ROTAS:
                 meio["data"]["1"][r] = [dict(linha, dtstatdate="20261128")]
