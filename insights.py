@@ -48,12 +48,14 @@ def radar(dia):
     banido, joia, flex = [], [], []
     for elo, ls in por_elo.items():
         campeoes = {}
-        for l in ls:
-            campeoes.setdefault(l["id"], []).append(l)
-            if l["win"] >= JOIA_WIN and l["pick"] < JOIA_PICK:
-                joia.append({"id": l["id"], "elo": elo, "rota": l["rota"], "win": l["win"], "pick": l["pick"],
-                             "amostra_pequena": pequena(l["pick"])})
-        for i, rotas in campeoes.items():
+        for l in ls:  # {id: {rota: linha}}: linha repetida (mesmo elo, rota e id) vale uma vez, a última
+            campeoes.setdefault(l["id"], {})[l["rota"]] = l
+        for i, por_rota in campeoes.items():
+            rotas = list(por_rota.values())
+            for l in rotas:
+                if l["win"] >= JOIA_WIN and l["pick"] < JOIA_PICK:
+                    joia.append({"id": i, "elo": elo, "rota": l["rota"], "win": l["win"], "pick": l["pick"],
+                                 "amostra_pequena": pequena(l["pick"])})
             principal = max(rotas, key=lambda l: l["pick"])
             if principal["ban"] >= BANIDO_BAN and principal["win"] < BANIDO_WIN:
                 banido.append({"id": i, "elo": elo, "rota": principal["rota"], "ban": principal["ban"],
@@ -100,6 +102,9 @@ def teste():
         l("10", "diamante", "topo", 50.0, 3.0), l("10", "diamante", "meio", 51.0, 8.0),
         l("11", "diamante", "topo", 55.0, 9.0), l("11", "diamante", "meio", 55.0, 2.9),
         l("12", "diamante", "topo", 55.0, 9.0), l("12", "diamante", "meio", 49.9, 9.0),
+        # linha repetida conta uma vez: 7 e 10 não aparecem duas vezes; 13 (uma rota só, repetida) não é flexível
+        l("7", "desafiante", "atirador", 52.5, 2.4), l("10", "diamante", "meio", 51.0, 8.0),
+        l("13", "diamante", "selva", 55.0, 9.0), l("13", "diamante", "selva", 55.0, 9.0),
     ]}
     r = radar(dia)
     assert [(x["id"], x["rota"], x["dif"], x["amostra_pequena"]) for x in r["alto_elo"]] == [("1", "selva", 3.0, True)], r["alto_elo"]

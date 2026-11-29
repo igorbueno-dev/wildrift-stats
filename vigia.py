@@ -14,7 +14,9 @@ Uso:
     python vigia.py --teste   # autoverificação
 """
 import datetime as dt
+import contextlib
 import html
+import io
 import json
 import re
 import sys
@@ -268,6 +270,8 @@ def notas_atualizadas(cache, en_por_nome, pt_por_nome, campeao_por_chave):
             print(f"  nota {n['patch']}: {len(n['itens'])} itens, {len(n['campeoes'])} campeões")
             if not n["itens"] and not n["campeoes"]:
                 print(f"::warning::nota {n['patch']} sem itens nem campeões; confira se o formato mudou ({n['url']})")
+            elif not n["campeoes"]:
+                print(f"::warning::nota {n['patch']} com itens mas sem campeões; confira se o formato mudou ({n['url']})")
         except Exception as e:
             print(f"::warning::nota {slug} indisponível: {e}")
     return sorted(notas.values(), key=lambda n: n["data"] or "", reverse=True)
@@ -390,8 +394,8 @@ def teste():
     assert versao_leitor({"campeoes": {}}) == 1 and versao_leitor({"itens": {}}) == 0
     assert versao_leitor({"campeoes": {}, "leitor": LEITOR}) == LEITOR
     # notas_atualizadas: falha de qualquer tipo na lista ou numa nota vira aviso e mantém o cache
-    global baixar
-    original = baixar
+    global baixar, ler_nota
+    original, ler_original = baixar, ler_nota
     try:
         def explode(url):
             raise ValueError("resposta cortada")
@@ -400,8 +404,16 @@ def teste():
         assert notas_atualizadas(cache, {}, {}, {}) == cache
         baixar = lambda url: 'href="/en-us/news/game-updates/wild-rift-patch-notes-7-4/"' if url == LISTA else explode(url)
         assert [n["slug"] for n in notas_atualizadas(cache, {}, {}, {})] == ["wild-rift-patch-notes-7-3g"]
+        # nota nova com itens e sem campeões: aviso (a página não diria "não mudou" com base nela)
+        ler_nota = lambda slug, *a: {"slug": slug, "patch": "7.4", "data": "2026-12-02", "url": "u",
+                                     "itens": {"1": {}}, "campeoes": {}, "leitor": LEITOR}
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            notas_atualizadas(cache, {}, {}, {})
+        assert "::warning::nota 7.4 com itens mas sem campeões" in saida.getvalue(), saida.getvalue()
     finally:
         baixar = original
+        ler_nota = ler_original
     assert patch_do_slug("wild-rift-patch-notes-5-2a") == "5.2a"
     assert patch_do_slug("wild-rift-patch-notes-52") == "5.2"
     assert patch_do_slug("wild-rift-patch-notes-71d-") == "7.1d"

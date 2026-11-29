@@ -43,6 +43,7 @@ jobs:
         if: steps.coleta.outcome == 'success'
         run: python normalizar.py
       - name: radar (falha aqui, inclusive no teste, não impede salvar os dados normalizados)
+        id: radar
         if: steps.coleta.outcome == 'success'
         continue-on-error: true
         run: |
@@ -66,4 +67,9 @@ jobs:
         if: steps.coleta.outcome != 'success'
         run: |
           echo "::error::a coleta falhou (resposta recusada ou download cortado; veja o log acima). O que veio fica em raw/_rejeitado/ e a próxima execução tenta de novo"
+          exit 1
+      - name: marcar a execução como falha quando o radar falhou (depois de salvar, com os dados já publicados)
+        if: steps.radar.outcome == 'failure'
+        run: |
+          echo '::error::o radar falhou; veja o passo "radar"'
           exit 1
