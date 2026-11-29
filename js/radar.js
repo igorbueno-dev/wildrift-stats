@@ -71,7 +71,7 @@ function htmlLeitura(id, elo, rota, linha) {
   }
   if (pequenaAqui) // um aviso só; entrada desta mesma rota e elo não repete o selo
     itens.push(`<li><span class="selo amostra">amostra pequena</span><span class="leitura-sub">Só ${fmt2(linha.pick)} de escolha nesta rota em ${esc(nomeElo(elo))}: os números oscilam mais.</span></li>`);
-  const recente = seloRecente(id), nota = vigia.notas[0];
+  const recente = seloRecente(id);
   if (recente) {
     const m = recente.mudancas[0];
     const linha1 = m ? `${m.titulo ? `${m.titulo}: ` : ""}${(m.linhas[0] ?? "").replace(/^•\s*/, "")}` : recente.resumo[0] ?? "";

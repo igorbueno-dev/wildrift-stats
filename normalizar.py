@@ -188,7 +188,9 @@ def variacao(linhas, anteriores):
     """Acrescenta var_posicao e var_tier a cada linha: positivo = melhorou desde o dia anterior.
     None quando não há dia anterior, o campeão não estava naquele elo e rota, ou um dos valores não é inteiro
     (vazio, NaN, True etc.)."""
-    antes = {(l["elo"], l["rota"], l["id"]): l for l in anteriores or []}
+    antes = {}
+    for l in anteriores or []:  # linha repetida no arquivo de ontem: fica a primeira, como em ranking()
+        antes.setdefault((l["elo"], l["rota"], l["id"]), l)
     for l in linhas:
         a = antes.get((l["elo"], l["rota"], l["id"]), {})
         for campo in ("posicao", "tier"):  # os dois: menor é melhor
@@ -416,6 +418,8 @@ def teste():
              {"elo": "diamante", "rota": "topo", "id": "5", "posicao": None, "tier": None}]  # vazios ontem
     v = {l["id"]: (l["var_posicao"], l["var_tier"]) for l in variacao(hoje(), ontem)}
     assert v == {"1": (3, 1), "2": (-4, -2), "3": (None, None), "4": (None, 0), "5": (None, None)}, v
+    repetida = ontem + [dict(ontem[0], posicao=1, tier=0)]  # cópia repetida no fim do arquivo de ontem: vale a primeira
+    assert variacao(hoje(), repetida)[0]["var_posicao"] == 3
     # valores que não são inteiros de verdade (NaN, True, 2.0) não viram seta
     estranho = [{"elo": "diamante", "rota": "topo", "id": i, "posicao": p, "tier": t}
                 for i, p, t in [("1", float("nan"), True), ("2", 2.0, float("inf"))]]

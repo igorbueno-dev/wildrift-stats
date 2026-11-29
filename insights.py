@@ -48,7 +48,7 @@ def radar(dia):
     banido, joia, flex = [], [], []
     for elo, ls in por_elo.items():
         campeoes = {}
-        for l in ls:  # {id: {rota: linha}}: linha repetida (mesmo elo, rota e id) vale uma vez, a última
+        for l in ls:  # {id: {rota: linha}}; linha repetida já sai do normalizar.py (fica a primeira)
             campeoes.setdefault(l["id"], {})[l["rota"]] = l
         for i, por_rota in campeoes.items():
             rotas = list(por_rota.values())
