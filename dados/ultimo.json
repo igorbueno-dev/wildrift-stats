@@ -722,7 +722,9 @@
    "pick": 2.19,
    "ban": 0.57,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -732,7 +734,9 @@
    "pick": 4.96,
    "ban": 24.61,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -742,7 +746,9 @@
    "pick": 5.48,
    "ban": 34.37,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -752,7 +758,9 @@
    "pick": 2.83,
    "ban": 1.2,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -762,7 +770,9 @@
    "pick": 8.29,
    "ban": 20.3,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -772,7 +782,9 @@
    "pick": 1.22,
    "ban": 1.81,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -782,7 +794,9 @@
    "pick": 12.84,
    "ban": 2.47,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -792,7 +806,9 @@
    "pick": 1.7,
    "ban": 0.45,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -802,7 +818,9 @@
    "pick": 10.31,
    "ban": 34.25,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -812,7 +830,9 @@
    "pick": 1.96,
    "ban": 5.52,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -822,7 +842,9 @@
    "pick": 1.8,
    "ban": 0.22,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -832,7 +854,9 @@
    "pick": 2.34,
    "ban": 14.93,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -842,7 +866,9 @@
    "pick": 4.52,
    "ban": 4.83,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -852,7 +878,9 @@
    "pick": 7.42,
    "ban": 1.35,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -862,7 +890,9 @@
    "pick": 7.35,
    "ban": 25.57,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -872,7 +902,9 @@
    "pick": 4.44,
    "ban": 0.6,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -882,7 +914,9 @@
    "pick": 4.28,
    "ban": 0.75,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -892,7 +926,9 @@
    "pick": 6.8,
    "ban": 9.23,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -902,7 +938,9 @@
    "pick": 1.14,
    "ban": 5.96,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -912,7 +950,9 @@
    "pick": 6.33,
    "ban": 2.15,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -922,7 +962,9 @@
    "pick": 14.81,
    "ban": 13.25,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -932,7 +974,9 @@
    "pick": 1.86,
    "ban": 0.22,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -942,7 +986,9 @@
    "pick": 3.24,
    "ban": 0.67,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -952,7 +998,9 @@
    "pick": 1.19,
    "ban": 3.08,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -962,7 +1010,9 @@
    "pick": 2.07,
    "ban": 0.28,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -972,7 +1022,9 @@
    "pick": 1.29,
    "ban": 7.03,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -982,7 +1034,9 @@
    "pick": 2.55,
    "ban": 0.14,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -992,7 +1046,9 @@
    "pick": 2.81,
    "ban": 0.89,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1002,7 +1058,9 @@
    "pick": 1.44,
    "ban": 0.23,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1012,7 +1070,9 @@
    "pick": 2.08,
    "ban": 0.43,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1022,7 +1082,9 @@
    "pick": 5.04,
    "ban": 5.36,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1032,7 +1094,9 @@
    "pick": 4.98,
    "ban": 6.54,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1042,7 +1106,9 @@
    "pick": 3.87,
    "ban": 3.48,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1052,7 +1118,9 @@
    "pick": 4.64,
    "ban": 0.5,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1062,7 +1130,9 @@
    "pick": 3.63,
    "ban": 2.03,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1072,7 +1142,9 @@
    "pick": 1.24,
    "ban": 3.31,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1082,7 +1154,9 @@
    "pick": 1.79,
    "ban": 0.34,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1092,7 +1166,9 @@
    "pick": 3.34,
    "ban": 66.47,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1102,7 +1178,9 @@
    "pick": 2.22,
    "ban": 9.87,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1112,7 +1190,9 @@
    "pick": 6.28,
    "ban": 2.47,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1122,7 +1202,9 @@
    "pick": 2.29,
    "ban": 1.04,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1132,7 +1214,9 @@
    "pick": 1.95,
    "ban": 21.38,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1142,7 +1226,9 @@
    "pick": 3.09,
    "ban": 0.09,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1152,7 +1238,9 @@
    "pick": 4.31,
    "ban": 5.74,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1162,7 +1250,9 @@
    "pick": 2.13,
    "ban": 0.7,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1172,7 +1262,9 @@
    "pick": 1.39,
    "ban": 0.57,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1182,7 +1274,9 @@
    "pick": 1.67,
    "ban": 0.67,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1192,7 +1286,9 @@
    "pick": 6.93,
    "ban": 0.53,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1202,7 +1298,9 @@
    "pick": 1.67,
    "ban": 2.15,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1212,7 +1310,9 @@
    "pick": 2.93,
    "ban": 4.83,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1222,7 +1322,9 @@
    "pick": 6.76,
    "ban": 1.52,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1232,7 +1334,9 @@
    "pick": 6.39,
    "ban": 58.56,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1242,7 +1346,9 @@
    "pick": 2.18,
    "ban": 0.77,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1252,7 +1358,9 @@
    "pick": 2.75,
    "ban": 0.92,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1262,7 +1370,9 @@
    "pick": 1.84,
    "ban": 1.81,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1272,7 +1382,9 @@
    "pick": 1.6,
    "ban": 0.63,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1282,7 +1394,9 @@
    "pick": 1.75,
    "ban": 1.2,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1292,7 +1406,9 @@
    "pick": 2.3,
    "ban": 2.35,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1302,7 +1418,9 @@
    "pick": 5.92,
    "ban": 2.17,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1312,7 +1430,9 @@
    "pick": 7.42,
    "ban": 25.57,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1322,7 +1442,9 @@
    "pick": 8.8,
    "ban": 1.56,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1332,7 +1454,9 @@
    "pick": 6.08,
    "ban": 13.25,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1342,7 +1466,9 @@
    "pick": 1.1,
    "ban": 0.13,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1352,7 +1478,9 @@
    "pick": 7.06,
    "ban": 4.3,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1362,7 +1490,9 @@
    "pick": 3.84,
    "ban": 0.45,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1372,7 +1502,9 @@
    "pick": 2.17,
    "ban": 2.49,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1382,7 +1514,9 @@
    "pick": 4.68,
    "ban": 0.37,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1392,7 +1526,9 @@
    "pick": 2.11,
    "ban": 0.32,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1402,7 +1538,9 @@
    "pick": 1.83,
    "ban": 0.42,
    "tier": 5,
-   "posicao": 44
+   "posicao": 44,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1412,7 +1550,9 @@
    "pick": 2.25,
    "ban": 0.6,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1422,7 +1562,9 @@
    "pick": 2.23,
    "ban": 1.14,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1432,7 +1574,9 @@
    "pick": 2.06,
    "ban": 0.99,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1442,7 +1586,9 @@
    "pick": 4.82,
    "ban": 0.59,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1452,7 +1598,9 @@
    "pick": 2.7,
    "ban": 5.36,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1462,7 +1610,9 @@
    "pick": 14.67,
    "ban": 11.83,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1472,7 +1622,9 @@
    "pick": 6.35,
    "ban": 21.38,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1482,7 +1634,9 @@
    "pick": 8.52,
    "ban": 0.98,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1492,7 +1646,9 @@
    "pick": 1.93,
    "ban": 1.52,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1502,7 +1658,9 @@
    "pick": 1.83,
    "ban": 2.91,
    "tier": 5,
-   "posicao": 43
+   "posicao": 43,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1512,7 +1670,9 @@
    "pick": 5.81,
    "ban": 66.47,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1522,7 +1682,9 @@
    "pick": 2.08,
    "ban": 1.03,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1532,7 +1694,9 @@
    "pick": 2.09,
    "ban": 6.54,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1542,7 +1706,9 @@
    "pick": 3.9,
    "ban": 2.34,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1552,7 +1718,9 @@
    "pick": 1.16,
    "ban": 0.34,
    "tier": 5,
-   "posicao": 45
+   "posicao": 45,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1562,7 +1730,9 @@
    "pick": 9.73,
    "ban": 46.68,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1572,7 +1742,9 @@
    "pick": 1.48,
    "ban": 3.33,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1582,7 +1754,9 @@
    "pick": 1.09,
    "ban": 9.23,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1592,7 +1766,9 @@
    "pick": 10.78,
    "ban": 4.72,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1602,7 +1778,9 @@
    "pick": 4.8,
    "ban": 3.08,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1612,7 +1790,9 @@
    "pick": 2.48,
    "ban": 36.01,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1622,7 +1802,9 @@
    "pick": 4.75,
    "ban": 39.76,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1632,7 +1814,9 @@
    "pick": 4.8,
    "ban": 23.46,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1642,7 +1826,9 @@
    "pick": 6.24,
    "ban": 0.69,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1652,7 +1838,9 @@
    "pick": 8.97,
    "ban": 11.97,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1662,7 +1850,9 @@
    "pick": 5.3,
    "ban": 1.08,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1672,7 +1862,9 @@
    "pick": 1.43,
    "ban": 0.36,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1682,7 +1874,9 @@
    "pick": 1.83,
    "ban": 24.61,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1692,7 +1886,9 @@
    "pick": 1.55,
    "ban": 0.89,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1702,7 +1898,9 @@
    "pick": 8.91,
    "ban": 13.52,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1712,7 +1910,9 @@
    "pick": 2.17,
    "ban": 3.52,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1722,7 +1922,9 @@
    "pick": 7.54,
    "ban": 17.74,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1732,7 +1934,9 @@
    "pick": 4.79,
    "ban": 2.15,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1742,7 +1946,9 @@
    "pick": 3.77,
    "ban": 5.67,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1752,7 +1958,9 @@
    "pick": 6.13,
    "ban": 0.31,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1762,7 +1970,9 @@
    "pick": 3.02,
    "ban": 0.92,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1772,7 +1982,9 @@
    "pick": 2.8,
    "ban": 1.09,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1782,7 +1994,9 @@
    "pick": 2.29,
    "ban": 0.17,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1792,7 +2006,9 @@
    "pick": 3.49,
    "ban": 4.88,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1802,7 +2018,9 @@
    "pick": 3.71,
    "ban": 2.35,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1812,7 +2030,9 @@
    "pick": 2.64,
    "ban": 0.71,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1822,7 +2042,9 @@
    "pick": 1.55,
    "ban": 1.76,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1832,7 +2054,9 @@
    "pick": 1.03,
    "ban": 5.66,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1842,7 +2066,9 @@
    "pick": 6.34,
    "ban": 0.91,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1852,7 +2078,9 @@
    "pick": 2.07,
    "ban": 0.57,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1862,7 +2090,9 @@
    "pick": 5.03,
    "ban": 17.3,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1872,7 +2102,9 @@
    "pick": 5.94,
    "ban": 2.76,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1882,7 +2114,9 @@
    "pick": 2.34,
    "ban": 1.21,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1892,7 +2126,9 @@
    "pick": 2.16,
    "ban": 2.91,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1902,7 +2138,9 @@
    "pick": 6.72,
    "ban": 3.31,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1912,7 +2150,9 @@
    "pick": 2.01,
    "ban": 3.48,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1922,7 +2162,9 @@
    "pick": 1.3,
    "ban": 0.43,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1932,7 +2174,9 @@
    "pick": 4.16,
    "ban": 6.54,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1942,7 +2186,9 @@
    "pick": 8.53,
    "ban": 9.87,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1952,7 +2198,9 @@
    "pick": 7.78,
    "ban": 66.47,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1962,7 +2210,9 @@
    "pick": 6.68,
    "ban": 20.15,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1972,7 +2222,9 @@
    "pick": 1.21,
    "ban": 1.04,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1982,7 +2234,9 @@
    "pick": 7.53,
    "ban": 7.03,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -1992,7 +2246,9 @@
    "pick": 12.73,
    "ban": 0.54,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2002,7 +2258,9 @@
    "pick": 6.12,
    "ban": 0.17,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2012,7 +2270,9 @@
    "pick": 2.46,
    "ban": 0.19,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2022,7 +2282,9 @@
    "pick": 1.94,
    "ban": 0.04,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2032,7 +2294,9 @@
    "pick": 7.49,
    "ban": 0.16,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2042,7 +2306,9 @@
    "pick": 12.31,
    "ban": 0.65,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2052,7 +2318,9 @@
    "pick": 7.61,
    "ban": 6.47,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2062,7 +2330,9 @@
    "pick": 5.8,
    "ban": 0.36,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2072,7 +2342,9 @@
    "pick": 12.8,
    "ban": 1.7,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2082,7 +2354,9 @@
    "pick": 7.44,
    "ban": 3.33,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2092,7 +2366,9 @@
    "pick": 6.01,
    "ban": 0.44,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2102,7 +2378,9 @@
    "pick": 18.77,
    "ban": 1.62,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2112,7 +2390,9 @@
    "pick": 12.14,
    "ban": 0.57,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2122,7 +2402,9 @@
    "pick": 18.98,
    "ban": 4.19,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2132,7 +2414,9 @@
    "pick": 5.97,
    "ban": 14.93,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2142,7 +2426,9 @@
    "pick": 6.86,
    "ban": 5.52,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2152,7 +2438,9 @@
    "pick": 4.83,
    "ban": 0.15,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2162,7 +2450,9 @@
    "pick": 1.4,
    "ban": 0.03,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2172,7 +2462,9 @@
    "pick": 6.54,
    "ban": 4.26,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2182,7 +2474,9 @@
    "pick": 6.42,
    "ban": 3.46,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2192,7 +2486,9 @@
    "pick": 8.51,
    "ban": 0.32,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2202,7 +2498,9 @@
    "pick": 4.98,
    "ban": 1.91,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2212,7 +2510,9 @@
    "pick": 1.64,
    "ban": 23.46,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2222,7 +2522,9 @@
    "pick": 3.04,
    "ban": 11.97,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2232,7 +2534,9 @@
    "pick": 3.24,
    "ban": 1.53,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2242,7 +2546,9 @@
    "pick": 3.2,
    "ban": 4.72,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2252,7 +2558,9 @@
    "pick": 4.8,
    "ban": 36.01,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2262,7 +2570,9 @@
    "pick": 3.17,
    "ban": 0.26,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2272,7 +2582,9 @@
    "pick": 4.47,
    "ban": 1.81,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2282,7 +2594,9 @@
    "pick": 15.45,
    "ban": 16.15,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2292,7 +2606,9 @@
    "pick": 1.91,
    "ban": 0.19,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2302,7 +2618,9 @@
    "pick": 10.61,
    "ban": 8.02,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2312,7 +2630,9 @@
    "pick": 4.94,
    "ban": 0.54,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2322,7 +2642,9 @@
    "pick": 1.53,
    "ban": 0.71,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2332,7 +2654,9 @@
    "pick": 6.24,
    "ban": 39.76,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2342,7 +2666,9 @@
    "pick": 1.38,
    "ban": 0.22,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2352,7 +2678,9 @@
    "pick": 1.01,
    "ban": 0.76,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2362,7 +2690,9 @@
    "pick": 9.46,
    "ban": 34.37,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2372,7 +2702,9 @@
    "pick": 5.7,
    "ban": 3.01,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2382,7 +2714,9 @@
    "pick": 4.18,
    "ban": 0.13,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2392,7 +2726,9 @@
    "pick": 1.55,
    "ban": 1.35,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2402,7 +2738,9 @@
    "pick": 4.58,
    "ban": 0.69,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2412,7 +2750,9 @@
    "pick": 3.58,
    "ban": 2.84,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2422,7 +2762,9 @@
    "pick": 8.91,
    "ban": 17.3,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2432,7 +2774,9 @@
    "pick": 3.57,
    "ban": 0.44,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2442,7 +2786,9 @@
    "pick": 8.16,
    "ban": 1.74,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2452,7 +2798,9 @@
    "pick": 14.8,
    "ban": 5.96,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2462,7 +2810,9 @@
    "pick": 2.72,
    "ban": 3.1,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2472,7 +2822,9 @@
    "pick": 4.37,
    "ban": 0.76,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2482,7 +2834,9 @@
    "pick": 3.59,
    "ban": 13.52,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2492,7 +2846,9 @@
    "pick": 7.25,
    "ban": 2.68,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2502,7 +2858,9 @@
    "pick": 3.41,
    "ban": 3.52,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2512,7 +2870,9 @@
    "pick": 8.04,
    "ban": 9.55,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "diamante",
@@ -2522,7 +2882,9 @@
    "pick": 7.8,
    "ban": 33.66,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2532,7 +2894,9 @@
    "pick": 2.21,
    "ban": 0.59,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2542,7 +2906,9 @@
    "pick": 5.02,
    "ban": 24.07,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2552,7 +2918,9 @@
    "pick": 5.73,
    "ban": 34.61,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2562,7 +2930,9 @@
    "pick": 2.84,
    "ban": 1.17,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2572,7 +2942,9 @@
    "pick": 8.33,
    "ban": 20.25,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2582,7 +2954,9 @@
    "pick": 1.75,
    "ban": 0.43,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2592,7 +2966,9 @@
    "pick": 1.23,
    "ban": 1.76,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2602,7 +2978,9 @@
    "pick": 13.05,
    "ban": 2.42,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2612,7 +2990,9 @@
    "pick": 1.97,
    "ban": 5.12,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2622,7 +3002,9 @@
    "pick": 10.17,
    "ban": 34.82,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2632,7 +3014,9 @@
    "pick": 1.85,
    "ban": 0.19,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2642,7 +3026,9 @@
    "pick": 4.48,
    "ban": 4.97,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2652,7 +3038,9 @@
    "pick": 4.35,
    "ban": 0.75,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2662,7 +3050,9 @@
    "pick": 2.24,
    "ban": 14.17,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2672,7 +3062,9 @@
    "pick": 4.45,
    "ban": 0.51,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2682,7 +3074,9 @@
    "pick": 7.33,
    "ban": 27.12,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2692,7 +3086,9 @@
    "pick": 7.39,
    "ban": 1.26,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2702,7 +3098,9 @@
    "pick": 1.2,
    "ban": 5.73,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2712,7 +3110,9 @@
    "pick": 6.69,
    "ban": 8.5,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2722,7 +3122,9 @@
    "pick": 1.33,
    "ban": 7.05,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2732,7 +3134,9 @@
    "pick": 1.79,
    "ban": 0.18,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2742,7 +3146,9 @@
    "pick": 3.25,
    "ban": 0.64,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2752,7 +3158,9 @@
    "pick": 6.31,
    "ban": 1.98,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2762,7 +3170,9 @@
    "pick": 1.2,
    "ban": 3.08,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2772,7 +3182,9 @@
    "pick": 14.65,
    "ban": 12.99,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2782,7 +3194,9 @@
    "pick": 2.59,
    "ban": 0.14,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2792,7 +3206,9 @@
    "pick": 2.15,
    "ban": 0.26,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2802,7 +3218,9 @@
    "pick": 1.51,
    "ban": 0.23,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2812,7 +3230,9 @@
    "pick": 2.91,
    "ban": 0.87,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2822,7 +3242,9 @@
    "pick": 4.91,
    "ban": 4.95,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2832,7 +3254,9 @@
    "pick": 2.11,
    "ban": 0.39,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2842,7 +3266,9 @@
    "pick": 4.92,
    "ban": 6.28,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2852,7 +3278,9 @@
    "pick": 3.94,
    "ban": 3.66,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2862,7 +3290,9 @@
    "pick": 4.56,
    "ban": 0.41,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2872,7 +3302,9 @@
    "pick": 3.65,
    "ban": 1.96,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2882,7 +3314,9 @@
    "pick": 1.23,
    "ban": 3.24,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2892,7 +3326,9 @@
    "pick": 1.73,
    "ban": 0.27,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2902,7 +3338,9 @@
    "pick": 2.17,
    "ban": 9.22,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2912,7 +3350,9 @@
    "pick": 3.22,
    "ban": 67.01,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2922,7 +3362,9 @@
    "pick": 6.19,
    "ban": 2.47,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2932,7 +3374,9 @@
    "pick": 2.25,
    "ban": 0.97,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2942,7 +3386,9 @@
    "pick": 1.86,
    "ban": 20.62,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2952,7 +3398,9 @@
    "pick": 3.14,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2962,7 +3410,9 @@
    "pick": 2.13,
    "ban": 0.67,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2972,7 +3422,9 @@
    "pick": 4.49,
    "ban": 6.07,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2982,7 +3434,9 @@
    "pick": 1.45,
    "ban": 0.59,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -2992,7 +3446,9 @@
    "pick": 1.71,
    "ban": 0.72,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3002,7 +3458,9 @@
    "pick": 7.09,
    "ban": 0.51,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3012,7 +3470,9 @@
    "pick": 1.67,
    "ban": 1.98,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3022,7 +3482,9 @@
    "pick": 6.31,
    "ban": 62.5,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3032,7 +3494,9 @@
    "pick": 2.9,
    "ban": 4.97,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3042,7 +3506,9 @@
    "pick": 6.76,
    "ban": 1.49,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3052,7 +3518,9 @@
    "pick": 2.21,
    "ban": 0.77,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3062,7 +3530,9 @@
    "pick": 2.78,
    "ban": 0.96,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3072,7 +3542,9 @@
    "pick": 1.85,
    "ban": 1.76,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3082,7 +3554,9 @@
    "pick": 1.64,
    "ban": 0.64,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3092,7 +3566,9 @@
    "pick": 2.4,
    "ban": 2.3,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3102,7 +3578,9 @@
    "pick": 7.54,
    "ban": 27.12,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3112,7 +3590,9 @@
    "pick": 1.76,
    "ban": 1.17,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3122,7 +3602,9 @@
    "pick": 5.87,
    "ban": 2.3,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3132,7 +3614,9 @@
    "pick": 8.8,
    "ban": 1.51,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3142,7 +3626,9 @@
    "pick": 1.1,
    "ban": 0.1,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3152,7 +3638,9 @@
    "pick": 3.89,
    "ban": 0.43,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3162,7 +3650,9 @@
    "pick": 6.37,
    "ban": 12.99,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3172,7 +3662,9 @@
    "pick": 7.12,
    "ban": 4.29,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3182,7 +3674,9 @@
    "pick": 2.16,
    "ban": 2.56,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3192,7 +3686,9 @@
    "pick": 1.81,
    "ban": 0.42,
    "tier": 5,
-   "posicao": 43
+   "posicao": 43,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3202,7 +3698,9 @@
    "pick": 4.53,
    "ban": 0.33,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3212,7 +3710,9 @@
    "pick": 2.06,
    "ban": 0.32,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3222,7 +3722,9 @@
    "pick": 2.26,
    "ban": 1.2,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3232,7 +3734,9 @@
    "pick": 2.23,
    "ban": 0.51,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3242,7 +3746,9 @@
    "pick": 2.62,
    "ban": 4.95,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3252,7 +3758,9 @@
    "pick": 2.08,
    "ban": 0.98,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3262,7 +3770,9 @@
    "pick": 14.7,
    "ban": 11.75,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3272,7 +3782,9 @@
    "pick": 4.81,
    "ban": 0.6,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3282,7 +3794,9 @@
    "pick": 6.34,
    "ban": 20.62,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3292,7 +3806,9 @@
    "pick": 1.92,
    "ban": 1.49,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3302,7 +3818,9 @@
    "pick": 8.29,
    "ban": 0.9,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3312,7 +3830,9 @@
    "pick": 1.86,
    "ban": 2.43,
    "tier": 5,
-   "posicao": 44
+   "posicao": 44,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3322,7 +3842,9 @@
    "pick": 5.63,
    "ban": 67.01,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3332,7 +3854,9 @@
    "pick": 2.07,
    "ban": 1.05,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3342,7 +3866,9 @@
    "pick": 2.06,
    "ban": 6.28,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3352,7 +3878,9 @@
    "pick": 3.64,
    "ban": 2.14,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3362,7 +3890,9 @@
    "pick": 1.15,
    "ban": 0.27,
    "tier": 5,
-   "posicao": 45
+   "posicao": 45,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3372,7 +3902,9 @@
    "pick": 9.39,
    "ban": 46.44,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3382,7 +3914,9 @@
    "pick": 1.55,
    "ban": 3.58,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3392,7 +3926,9 @@
    "pick": 1.04,
    "ban": 8.5,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3402,7 +3938,9 @@
    "pick": 10.8,
    "ban": 4.62,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3412,7 +3950,9 @@
    "pick": 4.88,
    "ban": 3.08,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3422,7 +3962,9 @@
    "pick": 2.52,
    "ban": 35.95,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3432,7 +3974,9 @@
    "pick": 4.71,
    "ban": 24.3,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3442,7 +3986,9 @@
    "pick": 4.91,
    "ban": 40.59,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3452,7 +3998,9 @@
    "pick": 6.29,
    "ban": 0.65,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3462,7 +4010,9 @@
    "pick": 9.14,
    "ban": 11.63,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3472,7 +4022,9 @@
    "pick": 1.87,
    "ban": 24.07,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3482,7 +4034,9 @@
    "pick": 5.34,
    "ban": 0.97,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3492,7 +4046,9 @@
    "pick": 1.47,
    "ban": 0.37,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3502,7 +4058,9 @@
    "pick": 8.88,
    "ban": 12.63,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3512,7 +4070,9 @@
    "pick": 1.58,
    "ban": 0.87,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3522,7 +4082,9 @@
    "pick": 2.2,
    "ban": 2.84,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3532,7 +4094,9 @@
    "pick": 3.08,
    "ban": 0.96,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3542,7 +4106,9 @@
    "pick": 4.9,
    "ban": 2.22,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3552,7 +4118,9 @@
    "pick": 7.57,
    "ban": 18.69,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3562,7 +4130,9 @@
    "pick": 5.99,
    "ban": 0.26,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3572,7 +4142,9 @@
    "pick": 3.88,
    "ban": 5.9,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3582,7 +4154,9 @@
    "pick": 2.83,
    "ban": 1.09,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3592,7 +4166,9 @@
    "pick": 2.33,
    "ban": 0.16,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3602,7 +4178,9 @@
    "pick": 3.56,
    "ban": 4.98,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3612,7 +4190,9 @@
    "pick": 3.72,
    "ban": 2.3,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3622,7 +4202,9 @@
    "pick": 2.71,
    "ban": 0.72,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3632,7 +4214,9 @@
    "pick": 6.43,
    "ban": 0.93,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3642,7 +4226,9 @@
    "pick": 1.54,
    "ban": 1.65,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3652,7 +4238,9 @@
    "pick": 1.02,
    "ban": 5.58,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3662,7 +4250,9 @@
    "pick": 2.0,
    "ban": 0.52,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3672,7 +4262,9 @@
    "pick": 6.06,
    "ban": 2.66,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3682,7 +4274,9 @@
    "pick": 5.03,
    "ban": 16.35,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3692,7 +4286,9 @@
    "pick": 2.12,
    "ban": 2.43,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3702,7 +4298,9 @@
    "pick": 1.29,
    "ban": 0.39,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3712,7 +4310,9 @@
    "pick": 6.56,
    "ban": 3.24,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3722,7 +4322,9 @@
    "pick": 2.0,
    "ban": 3.66,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3732,7 +4334,9 @@
    "pick": 2.31,
    "ban": 1.13,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3742,7 +4346,9 @@
    "pick": 4.04,
    "ban": 6.28,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3752,7 +4358,9 @@
    "pick": 8.31,
    "ban": 9.22,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3762,7 +4370,9 @@
    "pick": 7.36,
    "ban": 67.01,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3772,7 +4382,9 @@
    "pick": 6.75,
    "ban": 20.17,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3782,7 +4394,9 @@
    "pick": 1.12,
    "ban": 0.97,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3792,7 +4406,9 @@
    "pick": 7.8,
    "ban": 7.05,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3802,7 +4418,9 @@
    "pick": 12.8,
    "ban": 0.49,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3812,7 +4430,9 @@
    "pick": 6.27,
    "ban": 0.16,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3822,7 +4442,9 @@
    "pick": 2.48,
    "ban": 0.18,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3832,7 +4454,9 @@
    "pick": 1.98,
    "ban": 0.03,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3842,7 +4466,9 @@
    "pick": 12.54,
    "ban": 0.6,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3852,7 +4478,9 @@
    "pick": 7.39,
    "ban": 0.14,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3862,7 +4490,9 @@
    "pick": 7.52,
    "ban": 6.29,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3872,7 +4502,9 @@
    "pick": 5.73,
    "ban": 0.33,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3882,7 +4514,9 @@
    "pick": 12.7,
    "ban": 1.66,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3892,7 +4526,9 @@
    "pick": 6.07,
    "ban": 0.4,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3902,7 +4538,9 @@
    "pick": 7.77,
    "ban": 3.58,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3912,7 +4550,9 @@
    "pick": 18.97,
    "ban": 1.67,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3922,7 +4562,9 @@
    "pick": 12.43,
    "ban": 0.52,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3932,7 +4574,9 @@
    "pick": 18.76,
    "ban": 3.91,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3942,7 +4586,9 @@
    "pick": 6.88,
    "ban": 5.12,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3952,7 +4598,9 @@
    "pick": 5.69,
    "ban": 14.17,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3962,7 +4610,9 @@
    "pick": 1.32,
    "ban": 0.03,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3972,7 +4622,9 @@
    "pick": 4.68,
    "ban": 0.12,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3982,7 +4634,9 @@
    "pick": 6.16,
    "ban": 2.64,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -3992,7 +4646,9 @@
    "pick": 8.53,
    "ban": 0.3,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4002,7 +4658,9 @@
    "pick": 6.17,
    "ban": 3.89,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4012,7 +4670,9 @@
    "pick": 5.04,
    "ban": 1.83,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4022,7 +4682,9 @@
    "pick": 1.55,
    "ban": 24.3,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4032,7 +4694,9 @@
    "pick": 3.03,
    "ban": 11.63,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4042,7 +4706,9 @@
    "pick": 3.16,
    "ban": 4.62,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4052,7 +4718,9 @@
    "pick": 4.52,
    "ban": 1.74,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4062,7 +4730,9 @@
    "pick": 3.25,
    "ban": 1.48,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4072,7 +4742,9 @@
    "pick": 1.97,
    "ban": 0.19,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4082,7 +4754,9 @@
    "pick": 4.83,
    "ban": 35.95,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4092,7 +4766,9 @@
    "pick": 3.27,
    "ban": 0.24,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4102,7 +4778,9 @@
    "pick": 10.6,
    "ban": 7.81,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4112,7 +4790,9 @@
    "pick": 15.57,
    "ban": 15.99,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4122,7 +4802,9 @@
    "pick": 4.94,
    "ban": 0.52,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4132,7 +4814,9 @@
    "pick": 6.33,
    "ban": 40.59,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4142,7 +4826,9 @@
    "pick": 1.54,
    "ban": 0.72,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4152,7 +4838,9 @@
    "pick": 4.31,
    "ban": 0.11,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4162,7 +4850,9 @@
    "pick": 1.04,
    "ban": 0.76,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4172,7 +4862,9 @@
    "pick": 1.37,
    "ban": 0.19,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4182,7 +4874,9 @@
    "pick": 9.44,
    "ban": 34.61,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4192,7 +4886,9 @@
    "pick": 5.54,
    "ban": 3.02,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4202,7 +4898,9 @@
    "pick": 3.47,
    "ban": 2.62,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4212,7 +4910,9 @@
    "pick": 1.57,
    "ban": 1.26,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4222,7 +4922,9 @@
    "pick": 4.75,
    "ban": 0.65,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4232,7 +4934,9 @@
    "pick": 8.77,
    "ban": 16.35,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4242,7 +4946,9 @@
    "pick": 3.54,
    "ban": 0.39,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4252,7 +4958,9 @@
    "pick": 7.84,
    "ban": 1.35,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4262,7 +4970,9 @@
    "pick": 14.67,
    "ban": 5.73,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4272,7 +4982,9 @@
    "pick": 2.89,
    "ban": 3.3,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4282,7 +4994,9 @@
    "pick": 3.44,
    "ban": 12.63,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4292,7 +5006,9 @@
    "pick": 4.39,
    "ban": 0.69,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4302,7 +5018,9 @@
    "pick": 7.12,
    "ban": 2.29,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4312,7 +5030,9 @@
    "pick": 3.31,
    "ban": 2.84,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4322,7 +5042,9 @@
    "pick": 8.26,
    "ban": 9.91,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "mestre",
@@ -4332,7 +5054,9 @@
    "pick": 7.92,
    "ban": 34.26,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4342,7 +5066,9 @@
    "pick": 2.47,
    "ban": 0.78,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4352,7 +5078,9 @@
    "pick": 4.9,
    "ban": 18.39,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4362,7 +5090,9 @@
    "pick": 3.09,
    "ban": 1.43,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4372,7 +5102,9 @@
    "pick": 6.46,
    "ban": 36.12,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4382,7 +5114,9 @@
    "pick": 1.29,
    "ban": 1.93,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4392,7 +5126,9 @@
    "pick": 2.05,
    "ban": 0.44,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4402,7 +5138,9 @@
    "pick": 1.52,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4412,7 +5150,9 @@
    "pick": 8.92,
    "ban": 20.07,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4422,7 +5162,9 @@
    "pick": 9.74,
    "ban": 36.05,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4432,7 +5174,9 @@
    "pick": 13.37,
    "ban": 2.02,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4442,7 +5186,9 @@
    "pick": 1.86,
    "ban": 3.91,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4452,7 +5198,9 @@
    "pick": 4.38,
    "ban": 6.02,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4462,7 +5210,9 @@
    "pick": 2.05,
    "ban": 0.12,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4472,7 +5222,9 @@
    "pick": 7.11,
    "ban": 31.47,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4482,7 +5234,9 @@
    "pick": 4.32,
    "ban": 0.64,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4492,7 +5246,9 @@
    "pick": 1.23,
    "ban": 3.44,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4502,7 +5258,9 @@
    "pick": 1.78,
    "ban": 8.47,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4512,7 +5270,9 @@
    "pick": 1.4,
    "ban": 4.77,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4522,7 +5282,9 @@
    "pick": 4.58,
    "ban": 0.37,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4532,7 +5294,9 @@
    "pick": 1.79,
    "ban": 0.23,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4542,7 +5306,9 @@
    "pick": 6.9,
    "ban": 6.94,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4552,7 +5318,9 @@
    "pick": 1.74,
    "ban": 9.17,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4562,7 +5330,9 @@
    "pick": 2.95,
    "ban": 0.15,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4572,7 +5342,9 @@
    "pick": 13.87,
    "ban": 11.35,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4582,7 +5354,9 @@
    "pick": 1.75,
    "ban": 0.24,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4592,7 +5366,9 @@
    "pick": 7.78,
    "ban": 1.0,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4602,7 +5378,9 @@
    "pick": 3.52,
    "ban": 0.63,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4612,7 +5390,9 @@
    "pick": 3.42,
    "ban": 1.02,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4622,7 +5402,9 @@
    "pick": 4.65,
    "ban": 3.36,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4632,7 +5414,9 @@
    "pick": 2.51,
    "ban": 0.22,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4642,7 +5426,9 @@
    "pick": 4.53,
    "ban": 5.25,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4652,7 +5438,9 @@
    "pick": 5.0,
    "ban": 5.27,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4662,7 +5450,9 @@
    "pick": 5.67,
    "ban": 1.25,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4672,7 +5462,9 @@
    "pick": 2.08,
    "ban": 0.3,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4682,7 +5474,9 @@
    "pick": 3.18,
    "ban": 1.24,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4692,7 +5486,9 @@
    "pick": 4.49,
    "ban": 0.3,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4702,7 +5498,9 @@
    "pick": 1.29,
    "ban": 2.93,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4712,7 +5510,9 @@
    "pick": 5.66,
    "ban": 2.27,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4722,7 +5522,9 @@
    "pick": 2.3,
    "ban": 0.87,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4732,7 +5534,9 @@
    "pick": 2.11,
    "ban": 6.96,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4742,7 +5546,9 @@
    "pick": 3.07,
    "ban": 69.11,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4752,7 +5558,9 @@
    "pick": 1.58,
    "ban": 13.94,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4762,7 +5570,9 @@
    "pick": 3.43,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4772,7 +5582,9 @@
    "pick": 5.33,
    "ban": 8.8,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4782,7 +5594,9 @@
    "pick": 2.27,
    "ban": 0.54,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4792,7 +5606,9 @@
    "pick": 1.71,
    "ban": 0.78,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4802,7 +5618,9 @@
    "pick": 1.96,
    "ban": 1.31,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4812,7 +5630,9 @@
    "pick": 1.31,
    "ban": 1.25,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4822,7 +5642,9 @@
    "pick": 7.57,
    "ban": 0.51,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4832,7 +5654,9 @@
    "pick": 6.52,
    "ban": 1.27,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4842,7 +5666,9 @@
    "pick": 1.93,
    "ban": 0.76,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4852,7 +5678,9 @@
    "pick": 2.78,
    "ban": 6.02,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4862,7 +5690,9 @@
    "pick": 2.99,
    "ban": 2.69,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4872,7 +5702,9 @@
    "pick": 3.06,
    "ban": 1.2,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4882,7 +5714,9 @@
    "pick": 2.4,
    "ban": 0.82,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4892,7 +5726,9 @@
    "pick": 1.84,
    "ban": 1.93,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4902,7 +5738,9 @@
    "pick": 2.3,
    "ban": 3.56,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4912,7 +5750,9 @@
    "pick": 1.97,
    "ban": 1.43,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4922,7 +5762,9 @@
    "pick": 5.28,
    "ban": 77.82,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4932,7 +5774,9 @@
    "pick": 7.54,
    "ban": 31.47,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4942,7 +5786,9 @@
    "pick": 6.25,
    "ban": 3.18,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4952,7 +5798,9 @@
    "pick": 8.44,
    "ban": 1.31,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4962,7 +5810,9 @@
    "pick": 7.21,
    "ban": 11.35,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4972,7 +5822,9 @@
    "pick": 1.81,
    "ban": 0.42,
    "tier": 5,
-   "posicao": 43
+   "posicao": 43,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4982,7 +5834,9 @@
    "pick": 6.86,
    "ban": 3.86,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -4992,7 +5846,9 @@
    "pick": 4.06,
    "ban": 0.44,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5002,7 +5858,9 @@
    "pick": 1.98,
    "ban": 0.37,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5012,7 +5870,9 @@
    "pick": 1.2,
    "ban": 0.06,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5022,7 +5882,9 @@
    "pick": 4.25,
    "ban": 0.26,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5032,7 +5894,9 @@
    "pick": 2.85,
    "ban": 2.04,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5042,7 +5906,9 @@
    "pick": 1.96,
    "ban": 0.33,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5052,7 +5918,9 @@
    "pick": 2.18,
    "ban": 1.01,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5062,7 +5930,9 @@
    "pick": 15.74,
    "ban": 13.26,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5072,7 +5942,9 @@
    "pick": 2.05,
    "ban": 1.57,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5082,7 +5954,9 @@
    "pick": 2.34,
    "ban": 1.42,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5092,7 +5966,9 @@
    "pick": 4.7,
    "ban": 0.6,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5102,7 +5978,9 @@
    "pick": 5.54,
    "ban": 13.94,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5112,7 +5990,9 @@
    "pick": 2.22,
    "ban": 3.36,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5122,7 +6002,9 @@
    "pick": 7.33,
    "ban": 0.57,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5132,7 +6014,9 @@
    "pick": 1.84,
    "ban": 1.38,
    "tier": 5,
-   "posicao": 44
+   "posicao": 44,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5142,7 +6026,9 @@
    "pick": 5.4,
    "ban": 69.11,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5152,7 +6038,9 @@
    "pick": 1.3,
    "ban": 0.23,
    "tier": 5,
-   "posicao": 45
+   "posicao": 45,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5162,7 +6050,9 @@
    "pick": 3.24,
    "ban": 1.38,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5172,7 +6062,9 @@
    "pick": 1.95,
    "ban": 5.27,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5182,7 +6074,9 @@
    "pick": 8.24,
    "ban": 38.28,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5192,7 +6086,9 @@
    "pick": 1.79,
    "ban": 5.2,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5202,7 +6098,9 @@
    "pick": 1.04,
    "ban": 6.94,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5212,7 +6110,9 @@
    "pick": 5.65,
    "ban": 3.44,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5222,7 +6122,9 @@
    "pick": 10.84,
    "ban": 4.69,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5232,7 +6134,9 @@
    "pick": 4.88,
    "ban": 27.62,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5242,7 +6146,9 @@
    "pick": 1.78,
    "ban": 1.02,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5252,7 +6158,9 @@
    "pick": 2.55,
    "ban": 29.39,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5262,7 +6170,9 @@
    "pick": 1.99,
    "ban": 18.39,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5272,7 +6182,9 @@
    "pick": 2.55,
    "ban": 0.16,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5282,7 +6194,9 @@
    "pick": 2.94,
    "ban": 1.02,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5292,7 +6206,9 @@
    "pick": 4.87,
    "ban": 43.24,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5302,7 +6218,9 @@
    "pick": 6.36,
    "ban": 0.62,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5312,7 +6230,9 @@
    "pick": 5.28,
    "ban": 0.61,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5322,7 +6242,9 @@
    "pick": 4.55,
    "ban": 7.87,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5332,7 +6254,9 @@
    "pick": 3.32,
    "ban": 1.2,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5342,7 +6266,9 @@
    "pick": 1.76,
    "ban": 0.57,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5352,7 +6278,9 @@
    "pick": 8.47,
    "ban": 7.97,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5362,7 +6290,9 @@
    "pick": 8.8,
    "ban": 8.45,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5372,7 +6302,9 @@
    "pick": 2.41,
    "ban": 1.43,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5382,7 +6314,9 @@
    "pick": 5.63,
    "ban": 2.58,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5392,7 +6326,9 @@
    "pick": 4.02,
    "ban": 2.69,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5402,7 +6338,9 @@
    "pick": 4.07,
    "ban": 5.69,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5412,7 +6350,9 @@
    "pick": 7.87,
    "ban": 26.86,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5422,7 +6362,9 @@
    "pick": 5.64,
    "ban": 0.19,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5432,7 +6374,9 @@
    "pick": 2.61,
    "ban": 0.51,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5442,7 +6386,9 @@
    "pick": 1.08,
    "ban": 2.27,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5452,7 +6398,9 @@
    "pick": 1.47,
    "ban": 0.33,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5462,7 +6410,9 @@
    "pick": 2.09,
    "ban": 5.25,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5472,7 +6422,9 @@
    "pick": 6.99,
    "ban": 1.26,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5482,7 +6434,9 @@
    "pick": 1.02,
    "ban": 0.07,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5492,7 +6446,9 @@
    "pick": 6.1,
    "ban": 1.98,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5502,7 +6458,9 @@
    "pick": 1.86,
    "ban": 0.35,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5512,7 +6470,9 @@
    "pick": 1.43,
    "ban": 0.95,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5522,7 +6482,9 @@
    "pick": 1.02,
    "ban": 4.57,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5532,7 +6494,9 @@
    "pick": 2.01,
    "ban": 1.38,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5542,7 +6506,9 @@
    "pick": 6.21,
    "ban": 2.93,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5552,7 +6518,9 @@
    "pick": 2.21,
    "ban": 0.85,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5562,7 +6530,9 @@
    "pick": 4.91,
    "ban": 9.98,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5572,7 +6542,9 @@
    "pick": 3.65,
    "ban": 5.27,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5582,7 +6554,9 @@
    "pick": 7.63,
    "ban": 6.96,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5592,7 +6566,9 @@
    "pick": 6.46,
    "ban": 69.11,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5602,7 +6578,9 @@
    "pick": 6.6,
    "ban": 16.92,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5612,7 +6590,9 @@
    "pick": 9.7,
    "ban": 9.17,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5622,7 +6602,9 @@
    "pick": 13.13,
    "ban": 0.38,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5632,7 +6614,9 @@
    "pick": 6.95,
    "ban": 0.15,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5642,7 +6626,9 @@
    "pick": 12.9,
    "ban": 0.4,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5652,7 +6638,9 @@
    "pick": 2.56,
    "ban": 0.14,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5662,7 +6650,9 @@
    "pick": 6.5,
    "ban": 0.07,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5672,7 +6662,9 @@
    "pick": 7.78,
    "ban": 5.21,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5682,7 +6674,9 @@
    "pick": 1.38,
    "ban": 0.02,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5692,7 +6686,9 @@
    "pick": 6.0,
    "ban": 0.37,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5702,7 +6698,9 @@
    "pick": 6.23,
    "ban": 0.31,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5712,7 +6710,9 @@
    "pick": 10.5,
    "ban": 0.94,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5722,7 +6722,9 @@
    "pick": 2.3,
    "ban": 0.03,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5732,7 +6734,9 @@
    "pick": 8.99,
    "ban": 5.2,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5742,7 +6746,9 @@
    "pick": 13.34,
    "ban": 0.45,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5752,7 +6758,9 @@
    "pick": 20.83,
    "ban": 2.22,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5762,7 +6770,9 @@
    "pick": 5.87,
    "ban": 0.93,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5772,7 +6782,9 @@
    "pick": 16.49,
    "ban": 2.39,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5782,7 +6794,9 @@
    "pick": 7.29,
    "ban": 3.91,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5792,7 +6806,9 @@
    "pick": 4.91,
    "ban": 0.07,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5802,7 +6818,9 @@
    "pick": 4.78,
    "ban": 8.47,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5812,7 +6830,9 @@
    "pick": 7.88,
    "ban": 0.18,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5822,7 +6842,9 @@
    "pick": 5.83,
    "ban": 3.32,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5832,7 +6854,9 @@
    "pick": 5.07,
    "ban": 1.75,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5842,7 +6866,9 @@
    "pick": 1.43,
    "ban": 27.62,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5852,7 +6878,9 @@
    "pick": 2.52,
    "ban": 8.45,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5862,7 +6890,9 @@
    "pick": 2.69,
    "ban": 0.23,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5872,7 +6902,9 @@
    "pick": 3.42,
    "ban": 1.92,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5882,7 +6914,9 @@
    "pick": 4.52,
    "ban": 0.32,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5892,7 +6926,9 @@
    "pick": 3.12,
    "ban": 1.2,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5902,7 +6938,9 @@
    "pick": 2.76,
    "ban": 4.69,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5912,7 +6950,9 @@
    "pick": 5.1,
    "ban": 1.54,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5922,7 +6962,9 @@
    "pick": 1.33,
    "ban": 0.51,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5932,7 +6974,9 @@
    "pick": 15.92,
    "ban": 16.64,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5942,7 +6986,9 @@
    "pick": 4.54,
    "ban": 2.63,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5952,7 +6998,9 @@
    "pick": 9.65,
    "ban": 6.23,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5962,7 +7010,9 @@
    "pick": 6.12,
    "ban": 43.24,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5972,7 +7022,9 @@
    "pick": 5.41,
    "ban": 0.47,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5982,7 +7034,9 @@
    "pick": 4.54,
    "ban": 29.39,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -5992,7 +7046,9 @@
    "pick": 7.98,
    "ban": 36.12,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6002,7 +7058,9 @@
    "pick": 5.5,
    "ban": 0.1,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6012,7 +7070,9 @@
    "pick": 1.2,
    "ban": 0.8,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6022,7 +7082,9 @@
    "pick": 1.39,
    "ban": 0.12,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6032,7 +7094,9 @@
    "pick": 3.65,
    "ban": 0.31,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6042,7 +7106,9 @@
    "pick": 5.11,
    "ban": 0.59,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6052,7 +7118,9 @@
    "pick": 1.69,
    "ban": 1.0,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6062,7 +7130,9 @@
    "pick": 13.56,
    "ban": 4.77,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6072,7 +7142,9 @@
    "pick": 7.69,
    "ban": 9.98,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6082,7 +7154,9 @@
    "pick": 7.09,
    "ban": 0.63,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6092,7 +7166,9 @@
    "pick": 4.44,
    "ban": 0.59,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6102,7 +7178,9 @@
    "pick": 6.72,
    "ban": 1.42,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6112,7 +7190,9 @@
    "pick": 4.62,
    "ban": 5.29,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6122,7 +7202,9 @@
    "pick": 2.45,
    "ban": 7.97,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6132,7 +7214,9 @@
    "pick": 2.76,
    "ban": 1.43,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6142,7 +7226,9 @@
    "pick": 11.1,
    "ban": 13.56,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "desafiante",
@@ -6152,7 +7238,9 @@
    "pick": 10.05,
    "ban": 43.4,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6162,7 +7250,9 @@
    "pick": 1.13,
    "ban": 0.06,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6172,7 +7262,9 @@
    "pick": 10.62,
    "ban": 22.16,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6182,7 +7274,9 @@
    "pick": 1.1,
    "ban": 4.27,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6192,7 +7286,9 @@
    "pick": 1.85,
    "ban": 0.81,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6202,7 +7298,9 @@
    "pick": 5.78,
    "ban": 32.22,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6212,7 +7310,9 @@
    "pick": 6.04,
    "ban": 30.12,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6222,7 +7322,9 @@
    "pick": 4.25,
    "ban": 0.22,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6232,7 +7334,9 @@
    "pick": 4.46,
    "ban": 3.12,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6242,7 +7346,9 @@
    "pick": 1.46,
    "ban": 0.58,
    "tier": 5,
-   "posicao": 44
+   "posicao": 44,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6252,7 +7358,9 @@
    "pick": 1.55,
    "ban": 3.88,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6262,7 +7370,9 @@
    "pick": 2.19,
    "ban": 0.45,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6272,7 +7382,9 @@
    "pick": 9.19,
    "ban": 6.56,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6282,7 +7394,9 @@
    "pick": 1.38,
    "ban": 0.55,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6292,7 +7406,9 @@
    "pick": 3.92,
    "ban": 0.61,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6302,7 +7418,9 @@
    "pick": 10.13,
    "ban": 32.22,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6312,7 +7430,9 @@
    "pick": 13.39,
    "ban": 11.28,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6322,7 +7442,9 @@
    "pick": 5.14,
    "ban": 0.45,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6332,7 +7454,9 @@
    "pick": 4.28,
    "ban": 11.3,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6342,7 +7466,9 @@
    "pick": 11.76,
    "ban": 1.67,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6352,7 +7478,9 @@
    "pick": 1.63,
    "ban": 1.86,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6362,7 +7490,9 @@
    "pick": 1.96,
    "ban": 0.18,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6372,7 +7502,9 @@
    "pick": 4.58,
    "ban": 1.13,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6382,7 +7514,9 @@
    "pick": 1.95,
    "ban": 0.27,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6392,7 +7526,9 @@
    "pick": 1.94,
    "ban": 73.83,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6402,7 +7538,9 @@
    "pick": 4.75,
    "ban": 2.24,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6412,7 +7550,9 @@
    "pick": 5.87,
    "ban": 11.59,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6422,7 +7562,9 @@
    "pick": 6.23,
    "ban": 5.83,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6432,7 +7574,9 @@
    "pick": 1.97,
    "ban": 16.81,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6442,7 +7586,9 @@
    "pick": 8.98,
    "ban": 0.75,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6452,7 +7598,9 @@
    "pick": 4.44,
    "ban": 0.61,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6462,7 +7610,9 @@
    "pick": 1.58,
    "ban": 0.3,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6472,7 +7622,9 @@
    "pick": 3.25,
    "ban": 1.1,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6482,7 +7634,9 @@
    "pick": 5.15,
    "ban": 0.41,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6492,7 +7646,9 @@
    "pick": 2.81,
    "ban": 0.16,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6502,7 +7658,9 @@
    "pick": 1.93,
    "ban": 0.22,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6512,7 +7670,9 @@
    "pick": 2.5,
    "ban": 1.26,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6522,7 +7682,9 @@
    "pick": 4.87,
    "ban": 6.48,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6532,7 +7694,9 @@
    "pick": 1.3,
    "ban": 5.41,
    "tier": 5,
-   "posicao": 43
+   "posicao": 43,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6542,7 +7706,9 @@
    "pick": 4.57,
    "ban": 1.96,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6552,7 +7718,9 @@
    "pick": 1.37,
    "ban": 4.58,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6562,7 +7730,9 @@
    "pick": 1.73,
    "ban": 9.38,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6572,7 +7742,9 @@
    "pick": 1.09,
    "ban": 3.36,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6582,7 +7754,9 @@
    "pick": 2.17,
    "ban": 0.46,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6592,7 +7766,9 @@
    "pick": 1.61,
    "ban": 0.1,
    "tier": 5,
-   "posicao": 45
+   "posicao": 45,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6602,7 +7778,9 @@
    "pick": 2.45,
    "ban": 7.63,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6612,7 +7790,9 @@
    "pick": 1.78,
    "ban": 0.55,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6622,7 +7802,9 @@
    "pick": 2.84,
    "ban": 8.66,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6632,7 +7814,9 @@
    "pick": 4.54,
    "ban": 6.0,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6642,7 +7826,9 @@
    "pick": 4.96,
    "ban": 10.6,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6652,7 +7838,9 @@
    "pick": 2.58,
    "ban": 2.38,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6662,7 +7850,9 @@
    "pick": 3.23,
    "ban": 2.61,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6672,7 +7862,9 @@
    "pick": 1.74,
    "ban": 1.86,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6682,7 +7874,9 @@
    "pick": 1.55,
    "ban": 0.81,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6692,7 +7886,9 @@
    "pick": 2.5,
    "ban": 3.12,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6702,7 +7898,9 @@
    "pick": 2.51,
    "ban": 0.56,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6712,7 +7910,9 @@
    "pick": 3.05,
    "ban": 0.85,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6722,7 +7922,9 @@
    "pick": 3.89,
    "ban": 1.83,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6732,7 +7934,9 @@
    "pick": 4.24,
    "ban": 80.22,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6742,7 +7946,9 @@
    "pick": 3.04,
    "ban": 6.48,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6752,7 +7958,9 @@
    "pick": 2.36,
    "ban": 1.06,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6762,7 +7970,9 @@
    "pick": 3.82,
    "ban": 4.3,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6772,7 +7982,9 @@
    "pick": 15.76,
    "ban": 25.07,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6782,7 +7994,9 @@
    "pick": 3.17,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6792,7 +8006,9 @@
    "pick": 7.13,
    "ban": 0.47,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6802,7 +8018,9 @@
    "pick": 2.43,
    "ban": 0.48,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6812,7 +8030,9 @@
    "pick": 6.31,
    "ban": 1.03,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6822,7 +8042,9 @@
    "pick": 4.62,
    "ban": 0.22,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6832,7 +8054,9 @@
    "pick": 7.43,
    "ban": 11.28,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6842,7 +8066,9 @@
    "pick": 1.85,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6852,7 +8078,9 @@
    "pick": 9.09,
    "ban": 1.08,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6862,7 +8090,9 @@
    "pick": 6.4,
    "ban": 3.57,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6872,7 +8102,9 @@
    "pick": 2.43,
    "ban": 2.28,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6882,7 +8114,9 @@
    "pick": 3.7,
    "ban": 73.83,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6892,7 +8126,9 @@
    "pick": 4.32,
    "ban": 0.27,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6902,7 +8138,9 @@
    "pick": 5.7,
    "ban": 32.22,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6912,7 +8150,9 @@
    "pick": 7.03,
    "ban": 3.07,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6922,7 +8162,9 @@
    "pick": 1.97,
    "ban": 0.45,
    "tier": 5,
-   "posicao": 41
+   "posicao": 41,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6932,7 +8174,9 @@
    "pick": 2.32,
    "ban": 1.07,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6942,7 +8186,9 @@
    "pick": 4.75,
    "ban": 0.78,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6952,7 +8198,9 @@
    "pick": 2.24,
    "ban": 2.24,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6962,7 +8210,9 @@
    "pick": 4.58,
    "ban": 1.29,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6972,7 +8222,9 @@
    "pick": 1.92,
    "ban": 0.45,
    "tier": 5,
-   "posicao": 42
+   "posicao": 42,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6982,7 +8234,9 @@
    "pick": 2.46,
    "ban": 5.83,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -6992,7 +8246,9 @@
    "pick": 1.93,
    "ban": 0.68,
    "tier": 5,
-   "posicao": 43
+   "posicao": 43,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7002,7 +8258,9 @@
    "pick": 5.79,
    "ban": 0.38,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7012,7 +8270,9 @@
    "pick": 1.25,
    "ban": 6.56,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7022,7 +8282,9 @@
    "pick": 4.36,
    "ban": 9.38,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7032,7 +8294,9 @@
    "pick": 7.53,
    "ban": 28.34,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7042,7 +8306,9 @@
    "pick": 1.23,
    "ban": 4.03,
    "tier": 5,
-   "posicao": 44
+   "posicao": 44,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7052,7 +8318,9 @@
    "pick": 1.2,
    "ban": 0.44,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7062,7 +8330,9 @@
    "pick": 2.12,
    "ban": 0.31,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7072,7 +8342,9 @@
    "pick": 8.33,
    "ban": 43.67,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7082,7 +8354,9 @@
    "pick": 1.76,
    "ban": 16.91,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7092,7 +8366,9 @@
    "pick": 6.37,
    "ban": 34.49,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7102,7 +8378,9 @@
    "pick": 7.55,
    "ban": 4.27,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7112,7 +8390,9 @@
    "pick": 2.9,
    "ban": 1.87,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7122,7 +8402,9 @@
    "pick": 2.97,
    "ban": 0.18,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7132,7 +8414,9 @@
    "pick": 1.36,
    "ban": 0.37,
    "tier": 5,
-   "posicao": 36
+   "posicao": 36,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7142,7 +8426,9 @@
    "pick": 2.04,
    "ban": 11.3,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7152,7 +8438,9 @@
    "pick": 7.49,
    "ban": 0.8,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7162,7 +8450,9 @@
    "pick": 6.56,
    "ban": 0.2,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7172,7 +8462,9 @@
    "pick": 10.09,
    "ban": 5.23,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7182,7 +8474,9 @@
    "pick": 4.84,
    "ban": 9.59,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7192,7 +8486,9 @@
    "pick": 7.14,
    "ban": 2.35,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7202,7 +8498,9 @@
    "pick": 3.77,
    "ban": 1.83,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7212,7 +8510,9 @@
    "pick": 5.29,
    "ban": 0.46,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7222,7 +8522,9 @@
    "pick": 4.86,
    "ban": 6.76,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7232,7 +8534,9 @@
    "pick": 1.04,
    "ban": 1.96,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7242,7 +8546,9 @@
    "pick": 3.55,
    "ban": 43.9,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7252,7 +8558,9 @@
    "pick": 2.86,
    "ban": 1.23,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7262,7 +8570,9 @@
    "pick": 5.21,
    "ban": 4.3,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7272,7 +8582,9 @@
    "pick": 8.3,
    "ban": 2.31,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7282,7 +8594,9 @@
    "pick": 3.09,
    "ban": 0.88,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7292,7 +8606,9 @@
    "pick": 6.88,
    "ban": 4.43,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7302,7 +8618,9 @@
    "pick": 1.4,
    "ban": 0.08,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7312,7 +8630,9 @@
    "pick": 1.83,
    "ban": 0.19,
    "tier": 5,
-   "posicao": 38
+   "posicao": 38,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7322,7 +8642,9 @@
    "pick": 2.27,
    "ban": 1.1,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7332,7 +8654,9 @@
    "pick": 5.37,
    "ban": 4.57,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7342,7 +8666,9 @@
    "pick": 7.87,
    "ban": 4.58,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7352,7 +8678,9 @@
    "pick": 2.75,
    "ban": 11.59,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7362,7 +8690,9 @@
    "pick": 4.75,
    "ban": 73.83,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7372,7 +8702,9 @@
    "pick": 1.64,
    "ban": 0.24,
    "tier": 5,
-   "posicao": 37
+   "posicao": 37,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7382,7 +8714,9 @@
    "pick": 4.69,
    "ban": 0.81,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7392,7 +8726,9 @@
    "pick": 2.73,
    "ban": 0.79,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7402,7 +8738,9 @@
    "pick": 5.32,
    "ban": 5.83,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7412,7 +8750,9 @@
    "pick": 1.87,
    "ban": 0.68,
    "tier": 5,
-   "posicao": 40
+   "posicao": 40,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7422,7 +8762,9 @@
    "pick": 8.2,
    "ban": 7.63,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7432,7 +8774,9 @@
    "pick": 2.65,
    "ban": 5.11,
    "tier": 5,
-   "posicao": 39
+   "posicao": 39,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7442,7 +8786,9 @@
    "pick": 4.88,
    "ban": 11.24,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7452,7 +8798,9 @@
    "pick": 3.17,
    "ban": 0.05,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7462,7 +8810,9 @@
    "pick": 9.4,
    "ban": 4.03,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7472,7 +8822,9 @@
    "pick": 2.27,
    "ban": 0.13,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7482,7 +8834,9 @@
    "pick": 1.86,
    "ban": 0.0,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7492,7 +8846,9 @@
    "pick": 15.98,
    "ban": 0.75,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7502,7 +8858,9 @@
    "pick": 13.33,
    "ban": 16.81,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7512,7 +8870,9 @@
    "pick": 13.11,
    "ban": 0.35,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7522,7 +8882,9 @@
    "pick": 7.28,
    "ban": 0.13,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7532,7 +8894,9 @@
    "pick": 7.59,
    "ban": 3.88,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7542,7 +8906,9 @@
    "pick": 25.41,
    "ban": 3.23,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7552,7 +8918,9 @@
    "pick": 7.29,
    "ban": 0.4,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7562,7 +8930,9 @@
    "pick": 5.46,
    "ban": 0.06,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7572,7 +8942,9 @@
    "pick": 11.64,
    "ban": 0.33,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7582,7 +8954,9 @@
    "pick": 5.22,
    "ban": 0.05,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7592,7 +8966,9 @@
    "pick": 6.28,
    "ban": 0.23,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7602,7 +8978,9 @@
    "pick": 13.5,
    "ban": 1.89,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7612,7 +8990,9 @@
    "pick": 6.56,
    "ban": 3.19,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7622,7 +9002,9 @@
    "pick": 8.23,
    "ban": 4.03,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7632,7 +9014,9 @@
    "pick": 6.5,
    "ban": 0.46,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7642,7 +9026,9 @@
    "pick": 6.14,
    "ban": 0.78,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7652,7 +9038,9 @@
    "pick": 6.04,
    "ban": 0.14,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7662,7 +9050,9 @@
    "pick": 3.98,
    "ban": 5.41,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7672,7 +9062,9 @@
    "pick": 1.36,
    "ban": 9.59,
    "tier": 4,
-   "posicao": 25
+   "posicao": 25,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7682,7 +9074,9 @@
    "pick": 1.94,
    "ban": 34.49,
    "tier": 1,
-   "posicao": 5
+   "posicao": 5,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7692,7 +9086,9 @@
    "pick": 5.8,
    "ban": 1.49,
    "tier": 3,
-   "posicao": 17
+   "posicao": 17,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7702,7 +9098,9 @@
    "pick": 1.6,
    "ban": 1.04,
    "tier": 5,
-   "posicao": 33
+   "posicao": 33,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7712,7 +9110,9 @@
    "pick": 7.36,
    "ban": 0.77,
    "tier": 4,
-   "posicao": 20
+   "posicao": 20,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7722,7 +9122,9 @@
    "pick": 1.35,
    "ban": 0.26,
    "tier": 5,
-   "posicao": 31
+   "posicao": 31,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7732,7 +9134,9 @@
    "pick": 4.52,
    "ban": 0.93,
    "tier": 5,
-   "posicao": 34
+   "posicao": 34,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7742,7 +9146,9 @@
    "pick": 4.26,
    "ban": 0.32,
    "tier": 5,
-   "posicao": 32
+   "posicao": 32,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7752,7 +9158,9 @@
    "pick": 7.85,
    "ban": 0.54,
    "tier": 2,
-   "posicao": 8
+   "posicao": 8,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7762,7 +9170,9 @@
    "pick": 3.17,
    "ban": 0.77,
    "tier": 5,
-   "posicao": 28
+   "posicao": 28,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7772,7 +9182,9 @@
    "pick": 2.58,
    "ban": 0.18,
    "tier": 4,
-   "posicao": 24
+   "posicao": 24,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7782,7 +9194,9 @@
    "pick": 5.15,
    "ban": 0.37,
    "tier": 4,
-   "posicao": 22
+   "posicao": 22,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7792,7 +9206,9 @@
    "pick": 5.95,
    "ban": 2.66,
    "tier": 2,
-   "posicao": 9
+   "posicao": 9,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7802,7 +9218,9 @@
    "pick": 6.0,
    "ban": 0.15,
    "tier": 5,
-   "posicao": 29
+   "posicao": 29,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7812,7 +9230,9 @@
    "pick": 16.15,
    "ban": 15.46,
    "tier": 0,
-   "posicao": 1
+   "posicao": 1,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7822,7 +9242,9 @@
    "pick": 6.94,
    "ban": 2.58,
    "tier": 3,
-   "posicao": 13
+   "posicao": 13,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7832,7 +9254,9 @@
    "pick": 3.88,
    "ban": 5.23,
    "tier": 3,
-   "posicao": 15
+   "posicao": 15,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7842,7 +9266,9 @@
    "pick": 1.0,
    "ban": 0.19,
    "tier": 5,
-   "posicao": 26
+   "posicao": 26,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7852,7 +9278,9 @@
    "pick": 4.66,
    "ban": 2.17,
    "tier": 4,
-   "posicao": 23
+   "posicao": 23,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7862,7 +9290,9 @@
    "pick": 6.92,
    "ban": 30.12,
    "tier": 1,
-   "posicao": 3
+   "posicao": 3,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7872,7 +9302,9 @@
    "pick": 7.44,
    "ban": 43.9,
    "tier": 0,
-   "posicao": 2
+   "posicao": 2,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7882,7 +9314,9 @@
    "pick": 5.6,
    "ban": 0.51,
    "tier": 3,
-   "posicao": 12
+   "posicao": 12,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7892,7 +9326,9 @@
    "pick": 1.78,
    "ban": 0.75,
    "tier": 3,
-   "posicao": 14
+   "posicao": 14,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7902,7 +9338,9 @@
    "pick": 11.7,
    "ban": 3.36,
    "tier": 1,
-   "posicao": 4
+   "posicao": 4,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7912,7 +9350,9 @@
    "pick": 9.2,
    "ban": 11.66,
    "tier": 2,
-   "posicao": 11
+   "posicao": 11,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7922,7 +9362,9 @@
    "pick": 3.36,
    "ban": 4.08,
    "tier": 5,
-   "posicao": 35
+   "posicao": 35,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7932,7 +9374,9 @@
    "pick": 7.37,
    "ban": 0.49,
    "tier": 3,
-   "posicao": 18
+   "posicao": 18,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7942,7 +9386,9 @@
    "pick": 4.66,
    "ban": 0.49,
    "tier": 5,
-   "posicao": 27
+   "posicao": 27,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7952,7 +9398,9 @@
    "pick": 6.14,
    "ban": 0.94,
    "tier": 4,
-   "posicao": 21
+   "posicao": 21,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7962,7 +9410,9 @@
    "pick": 6.0,
    "ban": 5.11,
    "tier": 2,
-   "posicao": 10
+   "posicao": 10,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7972,7 +9422,9 @@
    "pick": 2.78,
    "ban": 1.23,
    "tier": 3,
-   "posicao": 16
+   "posicao": 16,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7982,7 +9434,9 @@
    "pick": 2.05,
    "ban": 4.43,
    "tier": 4,
-   "posicao": 19
+   "posicao": 19,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -7992,7 +9446,9 @@
    "pick": 4.28,
    "ban": 16.91,
    "tier": 2,
-   "posicao": 7
+   "posicao": 7,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -8002,7 +9458,9 @@
    "pick": 1.78,
    "ban": 4.57,
    "tier": 5,
-   "posicao": 30
+   "posicao": 30,
+   "var_posicao": null,
+   "var_tier": null
   },
   {
    "elo": "pico",
@@ -8012,7 +9470,9 @@
    "pick": 7.39,
    "ban": 38.48,
    "tier": 1,
-   "posicao": 6
+   "posicao": 6,
+   "var_posicao": null,
+   "var_tier": null
   }
  ]
 }
