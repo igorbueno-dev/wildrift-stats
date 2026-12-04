@@ -1,5 +1,5 @@
 {
- "data": "2026-12-02",
+ "data": "2026-12-03",
  "itens": [
   {
    "id": "2104",
@@ -352,7 +352,7 @@
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
    "atributos": {
     "hp": 300,
-    "magicAttack": 70
+    "magicAttack": 60
    }
   },
   {
@@ -389,7 +389,7 @@
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png",
    "atributos": {
     "magicAttack": 100,
-    "moveRate": 5,
+    "moveRate": 6,
     "haste": 10
    }
   },
@@ -450,7 +450,7 @@
    "nome_pt": "Bastão das Eras",
    "nome_cn": "时光之杖",
    "tipo": "Spell",
-   "preco": 2700,
+   "preco": 2600,
    "componentes": [
     "2125",
     "2126"
@@ -486,7 +486,7 @@
    "nome_pt": "Morellonomicon",
    "nome_cn": "莫雷洛秘典",
    "tipo": "Spell",
-   "preco": 2650,
+   "preco": 2550,
    "componentes": [
     "2104",
     "2153",
@@ -1770,7 +1770,7 @@
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xingshi.png",
    "atributos": {
-    "ad": 65,
+    "ad": 60,
     "haste": 20
    }
   },
@@ -1901,8 +1901,8 @@
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
    "atributos": {
-    "ad": 40,
-    "hp": 350,
+    "ad": 45,
+    "hp": 400,
     "haste": 15
    }
   },
@@ -2638,7 +2638,7 @@
    "nome_pt": "Explocinturão Hextec",
    "nome_cn": "海克斯科技火箭腰带",
    "tipo": "Spell",
-   "preco": 2700,
+   "preco": 2650,
    "componentes": [
     "2104",
     "2136",
@@ -2646,7 +2646,7 @@
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_hjyd.png",
    "atributos": {
-    "hp": 250,
+    "hp": 300,
     "magicAttack": 70,
     "haste": 20
    }
