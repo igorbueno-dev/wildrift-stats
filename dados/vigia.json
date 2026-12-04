@@ -1,6 +1,92 @@
 {
- "gerado": "2026-12-03",
- "mudancas": [],
+ "gerado": "2026-12-04",
+ "mudancas": [
+  {
+   "data": "2026-12-04",
+   "id": "2141",
+   "tipo": "alterado",
+   "campos": {
+    "magicAttack": [
+     70,
+     60
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2143",
+   "tipo": "alterado",
+   "campos": {
+    "moveRate": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2147",
+   "tipo": "alterado",
+   "campos": {
+    "preco": [
+     2700,
+     2600
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2149",
+   "tipo": "alterado",
+   "campos": {
+    "preco": [
+     2650,
+     2550
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2286",
+   "tipo": "alterado",
+   "campos": {
+    "ad": [
+     65,
+     60
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2294",
+   "tipo": "alterado",
+   "campos": {
+    "ad": [
+     40,
+     45
+    ],
+    "hp": [
+     350,
+     400
+    ]
+   }
+  },
+  {
+   "data": "2026-12-04",
+   "id": "2385",
+   "tipo": "alterado",
+   "campos": {
+    "preco": [
+     2700,
+     2650
+    ],
+    "hp": [
+     250,
+     300
+    ]
+   }
+  }
+ ],
  "notas": [
   {
    "slug": "wild-rift-patch-notes-7-3g",
@@ -20978,5 +21064,22 @@
    }
   }
  ],
- "alertas": {}
+ "alertas": {
+  "Mordekaiser|topo": [
+   {
+    "data": "2026-12-04",
+    "id": "2141",
+    "fonte": "catálogo",
+    "tipo": "alterado"
+   }
+  ],
+  "Brand|meio": [
+   {
+    "data": "2026-12-04",
+    "id": "2141",
+    "fonte": "catálogo",
+    "tipo": "alterado"
+   }
+  ]
+ }
 }
