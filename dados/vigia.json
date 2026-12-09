@@ -89,6 +89,241 @@
  ],
  "notas": [
   {
+   "slug": "wild-rift-patch-notes-7-3h",
+   "patch": "7.3h",
+   "data": "2026-12-09",
+   "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3h/",
+   "itens": {
+    "2242": {
+     "linhas": [
+      "A Espada do Rei Destruído está com desempenho abaixo do esperado em Campeões corpo a corpo, então trouxemos um fortalecimento para torná-la uma opção mais atraente para essa galera.",
+      "Golpes Destrutivos",
+      "• Dano (corpo a corpo): 8% → 9%"
+     ],
+     "idioma": "pt"
+    },
+    "2138": {
+     "linhas": [
+      "Trouxemos um enfraquecimento para que Cinzas do Destino não seja o item ideal para maximizar seu Poder de Habilidade.",
+      "Atributos base",
+      "• Preço: 900 de ouro → 800 de ouro",
+      "• Poder de Habilidade: 40 → 30"
+     ],
+     "idioma": "pt"
+    }
+   },
+   "campeoes": {
+    "10015": {
+     "tipo": "buff",
+     "resumo": [
+      "Tryndamere ainda está tendo dificuldades na rota. Vamos melhorar a sustentação e a geração de Fúria para ajudá-lo a se manter firme durante a fase de rotas."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Sanguinário",
+       "linhas": [
+        "• Tempo de Recarga: 12s → 10,5s"
+       ]
+      },
+      {
+       "titulo": "Corte Giratório",
+       "linhas": [
+        "• Fúria recebida por inimigo atingido: 2 → 4"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10086": {
+     "tipo": "buff",
+     "resumo": [
+      "Fizz anda tendo dificuldades tanto na selva quanto na rota. Trouxemos alguns fortalecimentos para ajudá-lo a passar pela fase de rotas e causar dano mais consistente sem precisar do efeito bola de neve no início do jogo."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Armadura base: 30 → 34"
+       ]
+      },
+      {
+       "titulo": "Onda Devastadora",
+       "linhas": [
+        "• Tempo de Recarga: 10/9,5/9/8,5s → 8/7/6/5s"
+       ]
+      },
+      {
+       "titulo": "Lançar Isca",
+       "linhas": [
+        "• Dano base: 150/250/350–300/400/500 (com base na distância) → 175/275/375–350/450/550 (com base na distância)"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10057": {
+     "tipo": "buff",
+     "resumo": [
+      "O Viego ainda está com dificuldades na selva, então trouxemos um fortalecimento simples para ajudá-lo."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Dano de Ataque base: 60 → 64"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10048": {
+     "tipo": "buff",
+     "resumo": [
+      "A Lulu não anda muito bem das pernas, então trouxemos mais poder de poke na rota e permitiremos que ela proteja seus aliados com mais frequência no fim de jogo."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Lança-Purpurina",
+       "linhas": [
+        "• Dano: 50/85/120/155 + 30% do Poder de Habilidade → 60/105/150/195 + 50% do Poder de Habilidade"
+       ]
+      },
+      {
+       "titulo": "Caprichos",
+       "linhas": [
+        "• Velocidade do projétil: 12 → 16"
+       ]
+      },
+      {
+       "titulo": "Socorro, Pix!",
+       "linhas": [
+        "• Tempo de Recarga: 10/10/10/10s → 10/9,5/9/8,5s"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10045": {
+     "tipo": "ajuste",
+     "resumo": [
+      "Tristana é uma potência no fim de jogo, mas chegar lá pode ser um belo desafio. Vamos aumentar o Alcance de Ataque base para que ela fique mais forte no início/meio de jogo. Em compensação, vamos reduzir um pouquinho o crescimento de Dano de Ataque, que atualmente está bem acima dos outros atiradores."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Alcance de Ataque Base: 5,45 → 5,75",
+        "• Dano de Ataque por nível: 5 → 4,5"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10148": {
+     "tipo": "buff",
+     "resumo": [
+      "Yunara anda sofrendo desde os enfraquecimentos gerais na Velocidade de Ataque, então trouxemos uma forcinha para ajudá-la a se recuperar."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Voto às Primeiras Terras",
+       "linhas": [
+        "• Dano adicional de Acerto Crítico: 8% → 10%"
+       ]
+      },
+      {
+       "titulo": "Cultivação do Espírito",
+       "linhas": [
+        "• Velocidade de Ataque: 25/35/45/55% → 30/40/50/60%"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10065": {
+     "tipo": "buff",
+     "resumo": [
+      "O escalamento do Nasus tem ficado para trás, então vamos focar no que ele faz de melhor: acumular Ataque Sifão e ficar mais forte conforme a partida avança."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Ataque Sifão",
+       "linhas": [
+        "• Acúmulos: 5 → 6"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10147": {
+     "tipo": "ajuste",
+     "resumo": [
+      "Estamos limitando a frequência com que o Hwei pode conjurar habilidades no início do jogo e dando aos oponentes mais oportunidades de puni-lo por seus erros para reduzir o poder opressivo do Campeão."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Vida base: 630 → 600",
+        "• Regeneração de Mana base: 12 → 10"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10090": {
+     "tipo": "nerf",
+     "resumo": [
+      "O Vladimir está com muita facilidade em ignorar a pressão e dominar as partidas no fim de jogo, então chegamos com um enfraquecimento."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Armadura base: 37 → 34"
+       ]
+      },
+      {
+       "titulo": "Maré de Sangue",
+       "linhas": [
+        "• Multiplicador de dano com base na Vida máxima: 3% → 2%"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10151": {
+     "tipo": "ajuste",
+     "resumo": [
+      "As taxas de vitória e banimento do Nocturne ainda estão bem altas, então vamos reduzir sua capacidade de perseguir inimigos e criar efeito bola de neve para que a presa tenha um pouco mais de espaço para respirar."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Dano de Ataque base: 54 → 56",
+        "• Dano de Ataque por nível: 5 → 4"
+       ]
+      },
+      {
+       "titulo": "Proteção das Trevas",
+       "linhas": [
+        "• Lentidão: 20/25/30/35% → 20% em todos os níveis"
+       ]
+      },
+      {
+       "titulo": "Paranoia",
+       "linhas": [
+        "• Multiplicador de Dano de Ataque adicional: 120% → 110%"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    }
+   },
+   "leitor": 1
+  },
+  {
    "slug": "wild-rift-patch-notes-7-3g",
    "patch": "7.3g",
    "data": "2026-11-25",
@@ -21071,6 +21306,14 @@
     "id": "2141",
     "fonte": "catálogo",
     "tipo": "alterado"
+   }
+  ],
+  "Master Yi|selva": [
+   {
+    "data": "2026-12-09",
+    "id": "2242",
+    "fonte": "nota 7.3h",
+    "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3h/"
    }
   ],
   "Brand|meio": [
