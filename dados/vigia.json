@@ -89,6 +89,183 @@
  ],
  "notas": [
   {
+   "slug": "wild-rift-patch-notes-7-3i",
+   "patch": "7.3i",
+   "data": "2026-12-23",
+   "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3i/",
+   "itens": {
+    "2701": {
+     "linhas": [
+      "O Ápice da Tempestade se tornou o item preferido de Campeões demais, de modo que até mesmo aqueles que em geral não se destacam em dano explosivo no início de jogo eliminem os oponentes de uma tacada só. Vamos reverter a redução de preço anterior para colocar o poder do item de volta nos eixos.",
+      "Atributos base",
+      "• Preço: 2.800 de ouro → 2.900 de ouro"
+     ],
+     "idioma": "pt"
+    },
+    "2377": {
+     "linhas": [
+      "Virtude Radiante anda meio forte demais nos confrontos de equipe, ainda mais no fim de jogo. Vamos dar uma maneirada no item para que as equipes adversárias tenham mais margem para revidar.",
+      "Luz-guia",
+      "• Cura por segundo: 2,5% da Vida máxima → 2% da Vida máxima"
+     ],
+     "idioma": "pt"
+    },
+    "2379": {
+     "linhas": [
+      "Juramento do Cavaleiro está deixando os atiradores seguros até demais, então estamos reduzindo o poder de proteção para proporcionar aos oponentes mais oportunidades de abatê-los.",
+      "Sacrifício",
+      "• Dano redirecionado: 12% → 10%"
+     ],
+     "idioma": "pt"
+    }
+   },
+   "campeoes": {
+    "10086": {
+     "tipo": "nerf",
+     "resumo": [
+      "Ficamos felizes em ver o Fizz fazendo sucesso na selva de novo, mas ele está passando um pouco dos limites. Vamos maneirar essa força toda, mas sem inviabilizar o estilo de jogo."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Tridente da Pedra do Mar",
+       "linhas": [
+        "• Dano contra monstros: 100% → 85%"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10098": {
+     "tipo": "buff",
+     "resumo": [
+      "As itemizações do Ezreal focadas em Dano de Ataque estão dominando a atualização. Resolvemos redistribuir parte do escalamento de Dano de Ataque do Disparo Místico para as outras Habilidades, de modo a recompensar combos habilidosos, acertar as Habilidades e causar dano contínuo em lutas prolongadas, em vez de depender do Dano de Ataque bruto para causar dano explosivo aos oponentes."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Disparo Místico",
+       "linhas": [
+        "• Dano: 25/55/85/115 + 135% de Dano do Ataque + 30% do Poder de Habilidade → 25/55/85/115 + 125% do Dano de Ataque + 40% do Poder de Habilidade"
+       ]
+      },
+      {
+       "titulo": "Fluxo Essencial",
+       "linhas": [
+        "• Tempo de Recarga: 10s → 7s",
+        "• Dano: 80/155/230/305 + 60% do Dano de Ataque adicional + 75%/80%/85%/90% do Poder de Habilidade → 80/155/230/305 + 85% do Dano de Ataque adicional + 90% do Poder de Habilidade"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10041": {
+     "tipo": "buff",
+     "resumo": [
+      "Kayle anda com dificuldades para bater de frente com lutadores no início da partida e fica atrás dos atiradores tanto em dano quanto na condução no fim da partida. Fortalecemos o escalamento dela para garantir que ascender à forma final faça jus à espera."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Ascensão Divina",
+       "linhas": [
+        "• Alcance de Ataque a partir do nível 5: 525 → 550",
+        "• Alcance de Ataque a partir do nível 13: 575 → 600"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10108": {
+     "tipo": "buff",
+     "resumo": [
+      "Milio tem brilhado um pouco menos desde a nossa última rodada de enfraquecimentos nos itens de suporte, então vamos devolver um pouco do poder dele."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Abraços Quentinhos",
+       "linhas": [
+        "• Multiplicador de Poder de Habilidade do Escudo: 30% do Poder de Habilidade → 40% do Poder de Habilidade"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10087": {
+     "tipo": "buff",
+     "resumo": [
+      "Ziggs tem se divertido muito com o dano, mas anda com dificuldade para sobreviver contra assassinos e lutadores no fim de jogo. Vamos aumentar a durabilidade para que ele consiga aguentar um pouco mais."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Armadura por nível: 4 → 5"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10034": {
+     "tipo": "buff",
+     "resumo": [
+      "Faz um tempo que a Seraphine está com dificuldade para acertar as devidas notas, então vamos dar um fortalecimento no poke e na capacidade dela de perseguir inimigos."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Nota Aguda",
+       "linhas": [
+        "• Tempo de Recarga: 11/9/7/5s → 9/8/7/6s",
+        "• Dano: 60/75/90/105 + 45% do Poder de Habilidade → 60/85/110/135 + 45% do Poder de Habilidade"
+       ]
+      },
+      {
+       "titulo": "Ritmo Contagiante",
+       "linhas": [
+        "• Duração da Lentidão: 1s → 1,2s"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10081": {
+     "tipo": "buff",
+     "resumo": [
+      "Vamos deixar o Alistar mais forte, melhorando sua capacidade de se aproximar rápido de inimigos e fortalecendo a sustentação na fase de rotas."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Atributos base",
+       "linhas": [
+        "• Velocidade de Movimento: 3,4 → 3,45"
+       ]
+      },
+      {
+       "titulo": "Urro Triunfante",
+       "linhas": [
+        "• Autocura: 27–160 (com base no nível) → 30–226 (com base no nível)",
+        "• Cura aos aliados: 54–320 (com base no nível) → 45–339 (com base no nível)"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    },
+    "10013": {
+     "tipo": "buff",
+     "resumo": [
+      "A Diana anda meio ofuscada pela concorrência, tanto na trocação nas rotas quanto nos confrontos de equipe, então vamos aumentar sua capacidade de sobrevivência para ajudá-la a continuar na luta por mais tempo."
+     ],
+     "mudancas": [
+      {
+       "titulo": "Cascata Lívida",
+       "linhas": [
+        "• Escudo base: 50/70/90/110 → 50/80/110/140"
+       ]
+      }
+     ],
+     "idioma": "pt"
+    }
+   },
+   "leitor": 1
+  },
+  {
    "slug": "wild-rift-patch-notes-7-3h",
    "patch": "7.3h",
    "data": "2026-12-09",
@@ -21322,6 +21499,30 @@
     "id": "2141",
     "fonte": "catálogo",
     "tipo": "alterado"
+   }
+  ],
+  "Thresh|suporte": [
+   {
+    "data": "2026-12-23",
+    "id": "2379",
+    "fonte": "nota 7.3i",
+    "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3i/"
+   }
+  ],
+  "Nautilus|suporte": [
+   {
+    "data": "2026-12-23",
+    "id": "2379",
+    "fonte": "nota 7.3i",
+    "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3i/"
+   }
+  ],
+  "Leona|suporte": [
+   {
+    "data": "2026-12-23",
+    "id": "2379",
+    "fonte": "nota 7.3i",
+    "url": "https://wildrift.leagueoflegends.com/pt-br/news/game-updates/wild-rift-patch-notes-7-3i/"
    }
   ]
  }
