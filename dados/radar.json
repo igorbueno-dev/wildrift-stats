@@ -1,5 +1,5 @@
 {
- "data": "2026-12-23",
+ "data": "2026-12-24",
  "cortes": {
   "amostra_pequena_pick": 2.0,
   "alto_elo_dif": 3.0,
@@ -14,92 +14,48 @@
  },
  "alto_elo": [
   {
-   "id": "10019",
+   "id": "10127",
    "elo": "pico",
-   "rota": "selva",
-   "dif": 4.84,
-   "win_diamante": 47.69,
-   "win_pico": 52.53,
-   "pick_diamante": 1.92,
-   "pick_pico": 3.07,
+   "rota": "meio",
+   "dif": 4.02,
+   "win_diamante": 48.65,
+   "win_pico": 52.67,
+   "pick_diamante": 1.61,
+   "pick_pico": 1.22,
    "amostra_pequena": true
   },
   {
-   "id": "10145",
+   "id": "10094",
    "elo": "pico",
-   "rota": "selva",
-   "dif": 3.91,
-   "win_diamante": 51.63,
-   "win_pico": 55.54,
-   "pick_diamante": 4.92,
-   "pick_pico": 5.42,
-   "amostra_pequena": false
+   "rota": "topo",
+   "dif": 3.82,
+   "win_diamante": 48.67,
+   "win_pico": 52.49,
+   "pick_diamante": 1.19,
+   "pick_pico": 1.78,
+   "amostra_pequena": true
   },
   {
-   "id": "10084",
-   "elo": "pico",
-   "rota": "selva",
-   "dif": 3.64,
-   "win_diamante": 50.87,
-   "win_pico": 54.51,
-   "pick_diamante": 2.17,
-   "pick_pico": 2.96,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10047",
+   "id": "10136",
    "elo": "pico",
    "rota": "suporte",
-   "dif": 3.46,
-   "win_diamante": 51.13,
-   "win_pico": 54.59,
-   "pick_diamante": 3.07,
-   "pick_pico": 6.33,
+   "dif": 3.25,
+   "win_diamante": 49.72,
+   "win_pico": 52.97,
+   "pick_diamante": 1.59,
+   "pick_pico": 2.53,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10046",
+   "elo": "pico",
+   "rota": "meio",
+   "dif": 3.06,
+   "win_diamante": 50.64,
+   "win_pico": 53.7,
+   "pick_diamante": 2.22,
+   "pick_pico": 2.39,
    "amostra_pequena": false
-  },
-  {
-   "id": "10141",
-   "elo": "pico",
-   "rota": "meio",
-   "dif": 3.29,
-   "win_diamante": 49.32,
-   "win_pico": 52.61,
-   "pick_diamante": 2.03,
-   "pick_pico": 1.94,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10036",
-   "elo": "pico",
-   "rota": "meio",
-   "dif": 3.23,
-   "win_diamante": 50.91,
-   "win_pico": 54.14,
-   "pick_diamante": 2.24,
-   "pick_pico": 2.72,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10095",
-   "elo": "pico",
-   "rota": "meio",
-   "dif": 3.16,
-   "win_diamante": 48.16,
-   "win_pico": 51.32,
-   "pick_diamante": 1.32,
-   "pick_pico": 2.04,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10006",
-   "elo": "pico",
-   "rota": "selva",
-   "dif": 3.04,
-   "win_diamante": 48.08,
-   "win_pico": 51.12,
-   "pick_diamante": 1.7,
-   "pick_pico": 2.61,
-   "amostra_pequena": true
   }
  ],
  "banido": [
@@ -107,194 +63,273 @@
    "id": "10120",
    "elo": "pico",
    "rota": "meio",
-   "ban": 64.11,
+   "ban": 63.72,
+   "win": 49.33,
+   "pick": 4.42,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10120",
+   "elo": "desafiante",
+   "rota": "meio",
+   "ban": 58.12,
+   "win": 49.9,
+   "pick": 5.42,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10120",
+   "elo": "mestre",
+   "rota": "meio",
+   "ban": 57.99,
+   "win": 49.06,
+   "pick": 5.76,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10120",
+   "elo": "diamante",
+   "rota": "meio",
+   "ban": 57.36,
+   "win": 49.07,
+   "pick": 5.98,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10028",
+   "elo": "pico",
+   "rota": "suporte",
+   "ban": 46.12,
+   "win": 49.87,
+   "pick": 6.41,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10070",
+   "elo": "diamante",
+   "rota": "selva",
+   "ban": 40.66,
+   "win": 43.78,
+   "pick": 10.55,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10020",
+   "elo": "desafiante",
+   "rota": "suporte",
+   "ban": 40.34,
    "win": 49.48,
-   "pick": 4.55,
+   "pick": 9.23,
    "amostra_pequena": false
   },
   {
-   "id": "10120",
+   "id": "10070",
+   "elo": "mestre",
+   "rota": "selva",
+   "ban": 40.32,
+   "win": 43.41,
+   "pick": 10.24,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10070",
    "elo": "desafiante",
-   "rota": "meio",
-   "ban": 57.73,
-   "win": 47.58,
-   "pick": 5.17,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10120",
-   "elo": "mestre",
-   "rota": "meio",
-   "ban": 57.67,
-   "win": 47.49,
-   "pick": 5.62,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10120",
-   "elo": "diamante",
-   "rota": "meio",
-   "ban": 57.09,
-   "win": 47.62,
-   "pick": 5.88,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10070",
-   "elo": "diamante",
    "rota": "selva",
-   "ban": 40.5,
-   "win": 46.32,
-   "pick": 9.67,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10070",
-   "elo": "mestre",
-   "rota": "selva",
-   "ban": 40.05,
-   "win": 46.1,
-   "pick": 9.32,
+   "ban": 34.43,
+   "win": 42.38,
+   "pick": 9.16,
    "amostra_pequena": false
   },
   {
    "id": "10020",
-   "elo": "desafiante",
+   "elo": "pico",
    "rota": "suporte",
-   "ban": 38.92,
-   "win": 47.38,
-   "pick": 8.93,
+   "ban": 33.78,
+   "win": 43.97,
+   "pick": 6.4,
    "amostra_pequena": false
   },
   {
-   "id": "10035",
-   "elo": "pico",
-   "rota": "topo",
-   "ban": 34.66,
+   "id": "10063",
+   "elo": "desafiante",
+   "rota": "suporte",
+   "ban": 33.37,
    "win": 49.47,
-   "pick": 9.37,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10070",
-   "elo": "desafiante",
-   "rota": "selva",
-   "ban": 34.46,
-   "win": 45.45,
-   "pick": 8.02,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10020",
-   "elo": "pico",
-   "rota": "suporte",
-   "ban": 34.36,
-   "win": 43.79,
-   "pick": 6.5,
+   "pick": 4.34,
    "amostra_pequena": false
   },
   {
    "id": "10020",
    "elo": "mestre",
    "rota": "suporte",
-   "ban": 32.64,
-   "win": 47.17,
-   "pick": 7.48,
+   "ban": 33.31,
+   "win": 48.9,
+   "pick": 7.61,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10083",
+   "elo": "diamante",
+   "rota": "suporte",
+   "ban": 33.3,
+   "win": 49.7,
+   "pick": 10.09,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10083",
+   "elo": "desafiante",
+   "rota": "suporte",
+   "ban": 33.29,
+   "win": 48.77,
+   "pick": 8.73,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10083",
+   "elo": "mestre",
+   "rota": "suporte",
+   "ban": 33.25,
+   "win": 49.74,
+   "pick": 10.02,
    "amostra_pequena": false
   },
   {
    "id": "10020",
    "elo": "diamante",
    "rota": "suporte",
-   "ban": 32.22,
-   "win": 47.22,
-   "pick": 7.38,
+   "ban": 32.87,
+   "win": 48.88,
+   "pick": 7.5,
    "amostra_pequena": false
   },
   {
    "id": "10088",
-   "elo": "pico",
+   "elo": "desafiante",
    "rota": "selva",
-   "ban": 27.54,
-   "win": 49.38,
-   "pick": 5.36,
+   "ban": 27.0,
+   "win": 49.72,
+   "pick": 7.64,
    "amostra_pequena": false
   },
   {
    "id": "10083",
    "elo": "pico",
    "rota": "suporte",
-   "ban": 26.13,
-   "win": 49.48,
-   "pick": 7.53,
+   "ban": 25.93,
+   "win": 49.99,
+   "pick": 7.55,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10046",
+   "elo": "desafiante",
+   "rota": "topo",
+   "ban": 23.39,
+   "win": 49.51,
+   "pick": 5.4,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10088",
+   "elo": "mestre",
+   "rota": "selva",
+   "ban": 23.28,
+   "win": 49.92,
+   "pick": 7.58,
    "amostra_pequena": false
   },
   {
    "id": "10070",
    "elo": "pico",
    "rota": "selva",
-   "ban": 22.68,
-   "win": 43.41,
-   "pick": 6.49,
+   "ban": 23.05,
+   "win": 42.87,
+   "pick": 6.92,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10088",
+   "elo": "diamante",
+   "rota": "selva",
+   "ban": 22.21,
+   "win": 49.98,
+   "pick": 7.45,
    "amostra_pequena": false
   },
   {
    "id": "10015",
    "elo": "diamante",
    "rota": "selva",
-   "ban": 21.8,
-   "win": 49.1,
-   "pick": 8.54,
+   "ban": 22.1,
+   "win": 47.49,
+   "pick": 8.19,
    "amostra_pequena": false
   },
   {
    "id": "10015",
    "elo": "mestre",
    "rota": "selva",
-   "ban": 21.07,
-   "win": 49.21,
-   "pick": 8.41,
+   "ban": 21.43,
+   "win": 47.46,
+   "pick": 8.12,
    "amostra_pequena": false
   }
  ],
  "joia": [
   {
    "id": "10117",
-   "elo": "desafiante",
+   "elo": "pico",
    "rota": "selva",
-   "win": 56.49,
-   "pick": 2.17,
+   "win": 57.89,
+   "pick": 2.01,
    "amostra_pequena": false
   },
   {
-   "id": "10117",
-   "elo": "pico",
-   "rota": "selva",
-   "win": 55.64,
-   "pick": 1.92,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10117",
-   "elo": "mestre",
-   "rota": "selva",
-   "win": 55.47,
-   "pick": 1.88,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10117",
+   "id": "10118",
    "elo": "diamante",
    "rota": "selva",
-   "win": 55.34,
-   "pick": 1.82,
+   "win": 56.2,
+   "pick": 1.4,
    "amostra_pequena": true
   },
   {
    "id": "10118",
-   "elo": "pico",
+   "elo": "mestre",
    "rota": "selva",
-   "win": 55.27,
+   "win": 56.2,
+   "pick": 1.46,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10118",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 56.08,
+   "pick": 1.68,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10014",
+   "elo": "pico",
+   "rota": "meio",
+   "win": 55.95,
+   "pick": 1.05,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10008",
+   "elo": "diamante",
+   "rota": "selva",
+   "win": 55.72,
+   "pick": 1.72,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10008",
+   "elo": "mestre",
+   "rota": "selva",
+   "win": 55.61,
    "pick": 1.74,
    "amostra_pequena": true
   },
@@ -302,193 +337,305 @@
    "id": "10008",
    "elo": "desafiante",
    "rota": "selva",
-   "win": 54.81,
-   "pick": 1.92,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10008",
-   "elo": "mestre",
-   "rota": "selva",
-   "win": 54.78,
-   "pick": 1.78,
+   "win": 55.61,
+   "pick": 1.91,
    "amostra_pequena": true
   },
   {
    "id": "10118",
-   "elo": "desafiante",
-   "rota": "selva",
-   "win": 54.47,
-   "pick": 1.69,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10008",
-   "elo": "diamante",
-   "rota": "selva",
-   "win": 54.45,
-   "pick": 1.74,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10118",
-   "elo": "desafiante",
-   "rota": "topo",
-   "win": 54.37,
-   "pick": 2.36,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10118",
-   "elo": "mestre",
-   "rota": "selva",
-   "win": 54.27,
-   "pick": 1.48,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10118",
-   "elo": "diamante",
-   "rota": "selva",
-   "win": 54.21,
-   "pick": 1.42,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10133",
    "elo": "pico",
    "rota": "selva",
-   "win": 53.77,
-   "pick": 1.84,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10118",
-   "elo": "mestre",
-   "rota": "topo",
-   "win": 53.73,
-   "pick": 2.16,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10118",
-   "elo": "diamante",
-   "rota": "topo",
-   "win": 53.68,
-   "pick": 2.1,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10106",
-   "elo": "desafiante",
-   "rota": "topo",
-   "win": 53.35,
-   "pick": 1.13,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10082",
-   "elo": "pico",
-   "rota": "selva",
-   "win": 53.1,
-   "pick": 2.05,
-   "amostra_pequena": false
-  },
-  {
-   "id": "10147",
-   "elo": "desafiante",
-   "rota": "suporte",
-   "win": 53.07,
-   "pick": 1.03,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10106",
-   "elo": "pico",
-   "rota": "topo",
-   "win": 53.06,
-   "pick": 1.42,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10147",
-   "elo": "pico",
-   "rota": "suporte",
-   "win": 53.05,
-   "pick": 1.5,
+   "win": 55.44,
+   "pick": 1.62,
    "amostra_pequena": true
   },
   {
    "id": "10109",
    "elo": "pico",
    "rota": "suporte",
-   "win": 53.03,
-   "pick": 1.31,
+   "win": 55.33,
+   "pick": 1.19,
    "amostra_pequena": true
   },
   {
-   "id": "10131",
-   "elo": "pico",
+   "id": "10117",
+   "elo": "mestre",
    "rota": "selva",
-   "win": 52.85,
-   "pick": 2.49,
+   "win": 55.24,
+   "pick": 1.88,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10117",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 55.06,
+   "pick": 2.1,
    "amostra_pequena": false
   },
   {
-   "id": "10089",
-   "elo": "pico",
-   "rota": "topo",
-   "win": 52.8,
-   "pick": 1.39,
+   "id": "10117",
+   "elo": "diamante",
+   "rota": "selva",
+   "win": 55.04,
+   "pick": 1.82,
    "amostra_pequena": true
   },
   {
    "id": "10082",
    "elo": "desafiante",
+   "rota": "selva",
+   "win": 54.89,
+   "pick": 1.47,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10118",
+   "elo": "pico",
    "rota": "topo",
-   "win": 52.65,
+   "win": 54.86,
+   "pick": 2.04,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10082",
+   "elo": "desafiante",
+   "rota": "topo",
+   "win": 54.74,
    "pick": 2.46,
    "amostra_pequena": false
   },
   {
-   "id": "10141",
+   "id": "10082",
+   "elo": "mestre",
+   "rota": "topo",
+   "win": 54.52,
+   "pick": 2.28,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10118",
+   "elo": "diamante",
+   "rota": "topo",
+   "win": 54.48,
+   "pick": 2.07,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10118",
+   "elo": "mestre",
+   "rota": "topo",
+   "win": 54.43,
+   "pick": 2.13,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10118",
+   "elo": "desafiante",
+   "rota": "topo",
+   "win": 54.33,
+   "pick": 2.33,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10082",
+   "elo": "diamante",
+   "rota": "topo",
+   "win": 54.32,
+   "pick": 2.26,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10103",
+   "elo": "desafiante",
+   "rota": "meio",
+   "win": 54.28,
+   "pick": 1.81,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10082",
+   "elo": "mestre",
+   "rota": "selva",
+   "win": 53.89,
+   "pick": 1.34,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10082",
+   "elo": "diamante",
+   "rota": "selva",
+   "win": 53.82,
+   "pick": 1.33,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10060",
+   "elo": "desafiante",
+   "rota": "atirador",
+   "win": 53.73,
+   "pick": 2.18,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10046",
    "elo": "pico",
    "rota": "meio",
-   "win": 52.61,
-   "pick": 1.94,
+   "win": 53.7,
+   "pick": 2.39,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10133",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 53.62,
+   "pick": 1.56,
    "amostra_pequena": true
   },
   {
-   "id": "10105",
-   "elo": "pico",
-   "rota": "suporte",
-   "win": 52.6,
-   "pick": 1.5,
-   "amostra_pequena": true
-  },
-  {
-   "id": "10147",
+   "id": "10135",
    "elo": "mestre",
-   "rota": "suporte",
-   "win": 52.59,
-   "pick": 1.12,
+   "rota": "selva",
+   "win": 53.59,
+   "pick": 2.31,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10117",
+   "elo": "pico",
+   "rota": "topo",
+   "win": 53.58,
+   "pick": 1.95,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10096",
+   "elo": "pico",
+   "rota": "topo",
+   "win": 53.53,
+   "pick": 1.43,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10135",
+   "elo": "diamante",
+   "rota": "selva",
+   "win": 53.48,
+   "pick": 2.28,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10146",
+   "elo": "desafiante",
+   "rota": "meio",
+   "win": 53.33,
+   "pick": 2.47,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10084",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 53.29,
+   "pick": 2.28,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10128",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 53.28,
+   "pick": 2.46,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10103",
+   "elo": "mestre",
+   "rota": "meio",
+   "win": 52.82,
+   "pick": 1.57,
    "amostra_pequena": true
   },
   {
    "id": "10106",
-   "elo": "mestre",
-   "rota": "topo",
-   "win": 52.56,
-   "pick": 1.08,
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 52.8,
+   "pick": 1.56,
    "amostra_pequena": true
   },
   {
-   "id": "10046",
+   "id": "10054",
+   "elo": "diamante",
+   "rota": "selva",
+   "win": 52.79,
+   "pick": 2.05,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10103",
    "elo": "diamante",
    "rota": "meio",
-   "win": 52.51,
-   "pick": 2.27,
+   "win": 52.77,
+   "pick": 1.53,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10060",
+   "elo": "mestre",
+   "rota": "atirador",
+   "win": 52.77,
+   "pick": 1.91,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10054",
+   "elo": "mestre",
+   "rota": "selva",
+   "win": 52.71,
+   "pick": 2.05,
    "amostra_pequena": false
+  },
+  {
+   "id": "10127",
+   "elo": "pico",
+   "rota": "meio",
+   "win": 52.67,
+   "pick": 1.22,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10060",
+   "elo": "diamante",
+   "rota": "atirador",
+   "win": 52.64,
+   "pick": 1.87,
+   "amostra_pequena": true
+  },
+  {
+   "id": "10036",
+   "elo": "desafiante",
+   "rota": "meio",
+   "win": 52.63,
+   "pick": 2.37,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10146",
+   "elo": "diamante",
+   "rota": "meio",
+   "win": 52.53,
+   "pick": 2.21,
+   "amostra_pequena": false
+  },
+  {
+   "id": "10131",
+   "elo": "desafiante",
+   "rota": "selva",
+   "win": 52.53,
+   "pick": 1.7,
+   "amostra_pequena": true
   }
  ],
  "flexivel": [
@@ -499,121 +646,31 @@
    "rotas": [
     {
      "rota": "topo",
-     "win": 50.48,
-     "pick": 15.43
+     "win": 50.05,
+     "pick": 15.11
     },
     {
      "rota": "selva",
-     "win": 51.19,
-     "pick": 7.63
+     "win": 51.37,
+     "pick": 7.52
     }
    ],
    "amostra_pequena": false
   },
   {
-   "id": "10071",
-   "elo": "desafiante",
-   "rota": "topo",
-   "rotas": [
-    {
-     "rota": "topo",
-     "win": 50.08,
-     "pick": 14.89
-    },
-    {
-     "rota": "selva",
-     "win": 50.69,
-     "pick": 7.24
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10083",
+   "id": "10099",
    "elo": "mestre",
-   "rota": "suporte",
+   "rota": "meio",
    "rotas": [
+    {
+     "rota": "meio",
+     "win": 51.83,
+     "pick": 9.82
+    },
     {
      "rota": "suporte",
-     "win": 50.59,
-     "pick": 10.1
-    },
-    {
-     "rota": "topo",
-     "win": 51.48,
-     "pick": 5.34
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10083",
-   "elo": "diamante",
-   "rota": "suporte",
-   "rotas": [
-    {
-     "rota": "suporte",
-     "win": 50.55,
-     "pick": 10.13
-    },
-    {
-     "rota": "topo",
-     "win": 51.42,
-     "pick": 5.18
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10083",
-   "elo": "desafiante",
-   "rota": "suporte",
-   "rotas": [
-    {
-     "rota": "suporte",
-     "win": 50.59,
-     "pick": 8.98
-    },
-    {
-     "rota": "topo",
-     "win": 51.28,
-     "pick": 5.81
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10088",
-   "elo": "mestre",
-   "rota": "selva",
-   "rotas": [
-    {
-     "rota": "selva",
-     "win": 50.84,
-     "pick": 7.39
-    },
-    {
-     "rota": "topo",
-     "win": 50.09,
-     "pick": 6.82
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10088",
-   "elo": "desafiante",
-   "rota": "selva",
-   "rotas": [
-    {
-     "rota": "selva",
-     "win": 50.66,
-     "pick": 7.42
-    },
-    {
-     "rota": "topo",
-     "win": 50.2,
-     "pick": 6.54
+     "win": 52.02,
+     "pick": 3.03
     }
    ],
    "amostra_pequena": false
@@ -625,49 +682,13 @@
    "rotas": [
     {
      "rota": "meio",
-     "win": 51.49,
-     "pick": 10.24
+     "win": 51.87,
+     "pick": 9.75
     },
     {
      "rota": "suporte",
-     "win": 51.19,
-     "pick": 3.0
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10119",
-   "elo": "mestre",
-   "rota": "meio",
-   "rotas": [
-    {
-     "rota": "meio",
-     "win": 51.61,
-     "pick": 9.86
-    },
-    {
-     "rota": "suporte",
-     "win": 52.33,
-     "pick": 3.03
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10119",
-   "elo": "diamante",
-   "rota": "meio",
-   "rotas": [
-    {
-     "rota": "meio",
-     "win": 51.65,
-     "pick": 9.8
-    },
-    {
-     "rota": "suporte",
-     "win": 52.48,
-     "pick": 3.06
+     "win": 51.98,
+     "pick": 3.04
     }
    ],
    "amostra_pequena": false
@@ -679,31 +700,31 @@
    "rotas": [
     {
      "rota": "suporte",
-     "win": 51.02,
-     "pick": 6.22
+     "win": 50.5,
+     "pick": 6.08
     },
     {
      "rota": "meio",
-     "win": 51.79,
-     "pick": 5.41
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10028",
-   "elo": "diamante",
-   "rota": "suporte",
-   "rotas": [
-    {
-     "rota": "suporte",
      "win": 51.05,
-     "pick": 6.16
+     "pick": 5.16
+    }
+   ],
+   "amostra_pequena": false
+  },
+  {
+   "id": "10028",
+   "elo": "diamante",
+   "rota": "suporte",
+   "rotas": [
+    {
+     "rota": "suporte",
+     "win": 50.61,
+     "pick": 6.02
     },
     {
      "rota": "meio",
-     "win": 51.77,
-     "pick": 5.3
+     "win": 51.13,
+     "pick": 5.06
     }
    ],
    "amostra_pequena": false
@@ -715,13 +736,13 @@
    "rotas": [
     {
      "rota": "suporte",
-     "win": 50.84,
-     "pick": 6.07
+     "win": 50.59,
+     "pick": 5.92
     },
     {
      "rota": "meio",
-     "win": 52.06,
-     "pick": 5.31
+     "win": 50.55,
+     "pick": 4.97
     }
    ],
    "amostra_pequena": false
@@ -733,13 +754,13 @@
    "rotas": [
     {
      "rota": "topo",
-     "win": 51.08,
-     "pick": 5.46
+     "win": 50.48,
+     "pick": 5.43
     },
     {
      "rota": "meio",
-     "win": 50.17,
-     "pick": 4.65
+     "win": 50.35,
+     "pick": 4.8
     }
    ],
    "amostra_pequena": false
@@ -751,13 +772,13 @@
    "rotas": [
     {
      "rota": "meio",
-     "win": 50.2,
-     "pick": 5.27
+     "win": 51.28,
+     "pick": 5.31
     },
     {
      "rota": "selva",
-     "win": 52.08,
-     "pick": 4.3
+     "win": 52.03,
+     "pick": 4.42
     }
    ],
    "amostra_pequena": false
@@ -769,67 +790,13 @@
    "rotas": [
     {
      "rota": "meio",
-     "win": 51.82,
-     "pick": 4.53
+     "win": 51.79,
+     "pick": 4.3
     },
     {
      "rota": "selva",
-     "win": 50.94,
-     "pick": 3.67
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10086",
-   "elo": "diamante",
-   "rota": "meio",
-   "rotas": [
-    {
-     "rota": "meio",
-     "win": 50.25,
-     "pick": 3.92
-    },
-    {
-     "rota": "selva",
-     "win": 51.38,
-     "pick": 3.91
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10086",
-   "elo": "mestre",
-   "rota": "selva",
-   "rotas": [
-    {
-     "rota": "selva",
-     "win": 51.33,
-     "pick": 3.96
-    },
-    {
-     "rota": "meio",
-     "win": 50.24,
-     "pick": 3.85
-    }
-   ],
-   "amostra_pequena": false
-  },
-  {
-   "id": "10086",
-   "elo": "desafiante",
-   "rota": "selva",
-   "rotas": [
-    {
-     "rota": "selva",
-     "win": 51.08,
-     "pick": 4.03
-    },
-    {
-     "rota": "meio",
-     "win": 50.57,
-     "pick": 3.78
+     "win": 53.32,
+     "pick": 3.39
     }
    ],
    "amostra_pequena": false

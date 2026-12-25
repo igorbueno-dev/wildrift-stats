@@ -1,5 +1,5 @@
 {
- "data": "2026-12-23",
+ "data": "2026-12-24",
  "itens": [
   {
    "id": "2104",
@@ -312,13 +312,13 @@
    "nome_pt": "Cinzas do Destino",
    "nome_cn": "命定灰烬",
    "tipo": "Spell",
-   "preco": 900,
+   "preco": 800,
    "componentes": [
     "2104"
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mdhj.png",
    "atributos": {
-    "magicAttack": 40
+    "magicAttack": 30
    }
   },
   {
@@ -584,7 +584,7 @@
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlld.png",
    "atributos": {
     "hp": 200,
-    "magicAttack": 40,
+    "magicAttack": 25,
     "mpRegen": 50,
     "haste": 20
    }
@@ -1846,7 +1846,7 @@
    "atributos": {
     "ad": 35,
     "magicAttack": 30,
-    "attackSpeed": 30
+    "attackSpeed": 25
    }
   },
   {
@@ -2699,7 +2699,7 @@
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
    "atributos": {
-    "attackSpeed": 35,
+    "attackSpeed": 30,
     "moveSpeed": 45
    }
   },
@@ -2821,7 +2821,7 @@
    ],
    "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ptjj.png",
    "atributos": {
-    "attackSpeed": 50,
+    "attackSpeed": 45,
     "moveSpeed": 45
    }
   },
@@ -2965,7 +2965,7 @@
    "nome_pt": "Ápice da Tempestade",
    "nome_cn": "风暴狂涌",
    "tipo": "Spell",
-   "preco": 2800,
+   "preco": 2900,
    "componentes": [
     "2105",
     "2136"
@@ -2975,6 +2975,45 @@
     "magicAttack": 90,
     "magicPene": 15,
     "moveRate": 6
+   }
+  },
+  {
+   "id": "2702",
+   "nome": "残疫",
+   "nome_pt": "残疫",
+   "nome_cn": "残疫",
+   "tipo": "Spell",
+   "preco": 3688,
+   "componentes": [
+    "2108",
+    "2127",
+    "2127"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cy.png",
+   "atributos": {
+    "magicAttack": 95,
+    "mp": 600,
+    "magicPeneRate": 7,
+    "haste": 25
+   }
+  },
+  {
+   "id": "2703",
+   "nome": "狂妄",
+   "nome_pt": "狂妄",
+   "nome_cn": "狂妄",
+   "tipo": "Attack",
+   "preco": 3888,
+   "componentes": [
+    "2207",
+    "2209",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kw.png",
+   "atributos": {
+    "ad": 65,
+    "armorPene": 18,
+    "haste": 15
    }
   },
   {
@@ -2992,6 +3031,291 @@
    "atributos": {
     "hp": 350,
     "magicBlock": 45,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2705",
+   "nome": "幽魂弯刀",
+   "nome_pt": "幽魂弯刀",
+   "nome_cn": "幽魂弯刀",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2201",
+    "2201",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_2705.png",
+   "atributos": {
+    "ad": 55,
+    "armorPene": 20
+   }
+  },
+  {
+   "id": "2706",
+   "nome": "实现器",
+   "nome_pt": "实现器",
+   "nome_cn": "实现器",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2125",
+    "2127"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_2706.png",
+   "atributos": {
+    "magicAttack": 80,
+    "mp": 400,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2707",
+   "nome": "杜朗之锐",
+   "nome_pt": "杜朗之锐",
+   "nome_cn": "杜朗之锐",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2208",
+    "2233"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_2707.png",
+   "atributos": {
+    "ad": 40,
+    "attackSpeed": 25,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2708",
+   "nome": "无穷饥渴",
+   "nome_pt": "无穷饥渴",
+   "nome_cn": "无穷饥渴",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2221",
+    "2224"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xdjts.png",
+   "atributos": {
+    "ad": 65
+   }
+  },
+  {
+   "id": "2709",
+   "nome": "亵渎九头蛇",
+   "nome_pt": "亵渎九头蛇",
+   "nome_cn": "亵渎九头蛇",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wqjk.png",
+   "atributos": {
+    "ad": 55,
+    "armorPene": 18,
+    "haste": 10
+   }
+  },
+  {
+   "id": "2711",
+   "nome": "钢铁合剂",
+   "nome_pt": "钢铁合剂",
+   "nome_cn": "钢铁合剂",
+   "tipo": "Recommend",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gthj.png",
+   "atributos": {}
+  },
+  {
+   "id": "2712",
+   "nome": "巫术合剂",
+   "nome_pt": "巫术合剂",
+   "nome_cn": "巫术合剂",
+   "tipo": "Recommend",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wshj.png",
+   "atributos": {}
+  },
+  {
+   "id": "2713",
+   "nome": "愤怒合剂",
+   "nome_pt": "愤怒合剂",
+   "nome_cn": "愤怒合剂",
+   "tipo": "Recommend",
+   "preco": 500,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fnhj.png",
+   "atributos": {}
+  },
+  {
+   "id": "2751",
+   "nome": "来一张",
+   "nome_pt": "来一张",
+   "nome_cn": "来一张",
+   "tipo": "Recommend",
+   "preco": 3000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_runeCard.png",
+   "atributos": {}
+  },
+  {
+   "id": "2752",
+   "nome": "再来一张",
+   "nome_pt": "再来一张",
+   "nome_cn": "再来一张",
+   "tipo": "Recommend",
+   "preco": 6000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_runeCard.png",
+   "atributos": {}
+  },
+  {
+   "id": "2753",
+   "nome": "再来亿张",
+   "nome_pt": "再来亿张",
+   "nome_cn": "再来亿张",
+   "tipo": "Recommend",
+   "preco": 9000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_runeCard.png",
+   "atributos": {}
+  },
+  {
+   "id": "2771",
+   "nome": "金币饮品",
+   "nome_pt": "金币饮品",
+   "nome_cn": "金币饮品",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_goldrain.png",
+   "atributos": {}
+  },
+  {
+   "id": "2772",
+   "nome": "帽子饮品",
+   "nome_pt": "帽子饮品",
+   "nome_cn": "帽子饮品",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_hat.png",
+   "atributos": {}
+  },
+  {
+   "id": "2773",
+   "nome": "击倒饮品",
+   "nome_pt": "击倒饮品",
+   "nome_cn": "击倒饮品",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_ko.png",
+   "atributos": {}
+  },
+  {
+   "id": "2774",
+   "nome": "护盾饮品",
+   "nome_pt": "护盾饮品",
+   "nome_cn": "护盾饮品",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_shield.png",
+   "atributos": {}
+  },
+  {
+   "id": "2775",
+   "nome": "生命饮品",
+   "nome_pt": "生命饮品",
+   "nome_cn": "生命饮品",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_addhp.png",
+   "atributos": {}
+  },
+  {
+   "id": "2776",
+   "nome": "贪吃魄罗",
+   "nome_pt": "贪吃魄罗",
+   "nome_cn": "贪吃魄罗",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_snake.png",
+   "atributos": {}
+  },
+  {
+   "id": "2778",
+   "nome": "变大变小",
+   "nome_pt": "变大变小",
+   "nome_cn": "变大变小",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_saiyan.png",
+   "atributos": {}
+  },
+  {
+   "id": "2779",
+   "nome": "超级数值",
+   "nome_pt": "超级数值",
+   "nome_cn": "超级数值",
+   "tipo": "Arcade",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/ggshop_supervalue.png",
+   "atributos": {}
+  },
+  {
+   "id": "2783",
+   "nome": "应援棒",
+   "nome_pt": "应援棒",
+   "nome_cn": "应援棒",
+   "tipo": "Medicine",
+   "preco": 6,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sngw.png",
+   "atributos": {}
+  },
+  {
+   "id": "2801",
+   "nome": "黎明核心",
+   "nome_pt": "黎明核心",
+   "nome_cn": "黎明核心",
+   "tipo": "Spell",
+   "preco": 2700,
+   "componentes": [
+    "2127",
+    "2127"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmhx.png",
+   "atributos": {
+    "magicAttack": 70,
+    "mp": 400,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2802",
+   "nome": "钻头长矛",
+   "nome_pt": "钻头长矛",
+   "nome_cn": "钻头长矛",
+   "tipo": "Attack",
+   "preco": 4000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ztcm.png",
+   "atributos": {
+    "attackSpeed": 30,
     "haste": 10
    }
   },
@@ -3034,6 +3358,24 @@
    }
   },
   {
+   "id": "2805",
+   "nome": "公理圆弧",
+   "nome_pt": "公理圆弧",
+   "nome_cn": "公理圆弧",
+   "tipo": "Attack",
+   "preco": 3200,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_glyh.png",
+   "atributos": {
+    "ad": 55,
+    "armorPene": 18,
+    "haste": 20
+   }
+  },
+  {
    "id": "2806",
    "nome": "Experimental Hexplate",
    "nome_pt": "Hexoplaca Experimental",
@@ -3050,6 +3392,102 @@
     "ad": 35,
     "hp": 400,
     "attackSpeed": 20
+   }
+  },
+  {
+   "id": "2807",
+   "nome": "大亨之铠",
+   "nome_pt": "大亨之铠",
+   "nome_cn": "大亨之铠",
+   "tipo": "Defence",
+   "preco": 2500,
+   "componentes": [
+    "2305",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dhzk.png",
+   "atributos": {
+    "hp": 400,
+    "armor": 40,
+    "hpRegen": 100
+   }
+  },
+  {
+   "id": "2902",
+   "nome": "金铲铲",
+   "nome_pt": "金铲铲",
+   "nome_cn": "金铲铲",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcc.png",
+   "atributos": {
+    "ad": 20,
+    "hp": 100,
+    "armor": 20,
+    "magicBlock": 20,
+    "magicAttack": 40,
+    "mp": 100,
+    "attackSpeed": 20,
+    "critRate": 20,
+    "armorPeneRate": 7,
+    "magicPeneRate": 7,
+    "moveSpeed": 10,
+    "hpRegen": 100,
+    "mpRegen": 100,
+    "haste": 20
+   }
+  },
+  {
+   "id": "2903",
+   "nome": "困惑",
+   "nome_pt": "困惑",
+   "nome_cn": "困惑",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2105",
+    "2125"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kh.png",
+   "atributos": {
+    "magicAttack": 85,
+    "critRate": 7
+   }
+  },
+  {
+   "id": "2904",
+   "nome": "灵恸",
+   "nome_pt": "灵恸",
+   "nome_cn": "灵恸",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2210",
+    "2233"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hysteria_equip.png",
+   "atributos": {
+    "ad": 40,
+    "attackSpeed": 25,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "2905",
+   "nome": "恶火小斧",
+   "nome_pt": "恶火小斧",
+   "nome_cn": "恶火小斧",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ehxf.png",
+   "atributos": {
+    "ad": 55,
+    "haste": 15
    }
   },
   {
@@ -3141,6 +3579,36 @@
    "atributos": {}
   },
   {
+   "id": "2914",
+   "nome": "金锅锅",
+   "nome_pt": "金锅锅",
+   "nome_cn": "金锅锅",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_2902.png",
+   "atributos": {}
+  },
+  {
+   "id": "2952",
+   "nome": "心之钢",
+   "nome_pt": "心之钢",
+   "nome_cn": "心之钢",
+   "tipo": "Defence",
+   "preco": 2800,
+   "componentes": [
+    "2302",
+    "2306",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Heartsteel.png",
+   "atributos": {
+    "hp": 700,
+    "hpRegen": 150,
+    "haste": 20
+   }
+  },
+  {
    "id": "2963",
    "nome": "Bloodletter's Curse",
    "nome_pt": "Maldição Sanguinária",
@@ -3157,6 +3625,695 @@
     "magicAttack": 65,
     "haste": 15
    }
+  },
+  {
+   "id": "3421",
+   "nome": "毁坏仪式",
+   "nome_pt": "毁坏仪式",
+   "nome_cn": "毁坏仪式",
+   "tipo": "Spell",
+   "preco": 3000,
+   "componentes": [
+    "2108",
+    "2108",
+    "2202"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hmys.png",
+   "atributos": {
+    "magicAttack": 60,
+    "critRate": 25,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3422",
+   "nome": "暗钢利爪",
+   "nome_pt": "暗钢利爪",
+   "nome_cn": "暗钢利爪",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3422.png",
+   "atributos": {
+    "armor": 40,
+    "attackSpeed": 40,
+    "moveRate": 8
+   }
+  },
+  {
+   "id": "3423",
+   "nome": "爆鸣",
+   "nome_pt": "爆鸣",
+   "nome_cn": "爆鸣",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Fulmination.png",
+   "atributos": {
+    "ad": 30,
+    "attackSpeed": 35,
+    "moveRate": 5
+   }
+  },
+  {
+   "id": "3424",
+   "nome": "魔王之冕",
+   "nome_pt": "魔王之冕",
+   "nome_cn": "魔王之冕",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DemonKingsCrown.png",
+   "atributos": {}
+  },
+  {
+   "id": "3425",
+   "nome": "熔石之盾",
+   "nome_pt": "熔石之盾",
+   "nome_cn": "熔石之盾",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3425.png",
+   "atributos": {
+    "hp": 200,
+    "armor": 75
+   }
+  },
+  {
+   "id": "3426",
+   "nome": "星夜斗篷",
+   "nome_pt": "星夜斗篷",
+   "nome_cn": "星夜斗篷",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_CloakofStarryNight.png",
+   "atributos": {
+    "hp": 200,
+    "magicBlock": 75
+   }
+  },
+  {
+   "id": "3427",
+   "nome": "神圣之剑",
+   "nome_pt": "神圣之剑",
+   "nome_cn": "神圣之剑",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_SwordOfTheDivine.png",
+   "atributos": {
+    "critRate": 25
+   }
+  },
+  {
+   "id": "3428",
+   "nome": "熵之力",
+   "nome_pt": "熵之力",
+   "nome_cn": "熵之力",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ForceofEntropy.png",
+   "atributos": {
+    "hp": 300,
+    "critRate": 25,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3429",
+   "nome": "血色赠礼",
+   "nome_pt": "血色赠礼",
+   "nome_cn": "血色赠礼",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_SanguineGift.png",
+   "atributos": {
+    "magicAttack": 60,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3430",
+   "nome": "艾莉莎的奇迹",
+   "nome_pt": "艾莉莎的奇迹",
+   "nome_cn": "艾莉莎的奇迹",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3430.png",
+   "atributos": {
+    "hp": 200,
+    "attackSpeed": 40
+   }
+  },
+  {
+   "id": "3431",
+   "nome": "断筋者",
+   "nome_pt": "断筋者",
+   "nome_cn": "断筋者",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3431.png",
+   "atributos": {
+    "ad": 20,
+    "attackSpeed": 20,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "3432",
+   "nome": "涡轮炼金罐",
+   "nome_pt": "涡轮炼金罐",
+   "nome_cn": "涡轮炼金罐",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_TurboChemtank.png",
+   "atributos": {
+    "hp": 400
+   }
+  },
+  {
+   "id": "3433",
+   "nome": "双生面具",
+   "nome_pt": "双生面具",
+   "nome_cn": "双生面具",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3433.png",
+   "atributos": {}
+  },
+  {
+   "id": "3434",
+   "nome": "海克斯弹丸配枪",
+   "nome_pt": "海克斯弹丸配枪",
+   "nome_cn": "海克斯弹丸配枪",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3434.png",
+   "atributos": {
+    "hp": 400,
+    "attackSpeed": 40
+   }
+  },
+  {
+   "id": "3435",
+   "nome": "收割者的过路费",
+   "nome_pt": "收割者的过路费",
+   "nome_cn": "收割者的过路费",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3435.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "moveRate": 8
+   }
+  },
+  {
+   "id": "3436",
+   "nome": "天神石板甲",
+   "nome_pt": "天神石板甲",
+   "nome_cn": "天神石板甲",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sxg_color.png",
+   "atributos": {
+    "armor": 55,
+    "magicBlock": 55
+   }
+  },
+  {
+   "id": "3437",
+   "nome": "暗夜收割者",
+   "nome_pt": "暗夜收割者",
+   "nome_cn": "暗夜收割者",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_NightHarvester.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 40,
+    "moveSpeed": 20,
+    "haste": 25
+   }
+  },
+  {
+   "id": "3438",
+   "nome": "恶魔之拥",
+   "nome_pt": "恶魔之拥",
+   "nome_cn": "恶魔之拥",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DemonicEmbrace.png",
+   "atributos": {
+    "hp": 500
+   }
+  },
+  {
+   "id": "3440",
+   "nome": "台风之力",
+   "nome_pt": "台风之力",
+   "nome_cn": "台风之力",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kfzl_color.png",
+   "atributos": {
+    "ad": 30,
+    "attackSpeed": 30,
+    "moveRate": 5
+   }
+  },
+  {
+   "id": "3442",
+   "nome": "幻境之刃",
+   "nome_pt": "幻境之刃",
+   "nome_cn": "幻境之刃",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3442.png",
+   "atributos": {
+    "attackSpeed": 40,
+    "moveRate": 8
+   }
+  },
+  {
+   "id": "3444",
+   "nome": "海克斯召唤装置",
+   "nome_pt": "海克斯召唤装置",
+   "nome_cn": "海克斯召唤装置",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hkskjsp.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 60,
+    "attackSpeed": 30
+   }
+  },
+  {
+   "id": "3445",
+   "nome": "血术师之盔",
+   "nome_pt": "血术师之盔",
+   "nome_cn": "血术师之盔",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_HemomancersHelm.png",
+   "atributos": {
+    "ad": 40,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3446",
+   "nome": "激发之匣",
+   "nome_pt": "激发之匣",
+   "nome_cn": "激发之匣",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InnervatingLocket.png",
+   "atributos": {
+    "hp": 250,
+    "magicAttack": 60,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3447",
+   "nome": "龙心",
+   "nome_pt": "龙心",
+   "nome_cn": "龙心",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Dragonheart.png",
+   "atributos": {}
+  },
+  {
+   "id": "3448",
+   "nome": "斩首者",
+   "nome_pt": "斩首者",
+   "nome_cn": "斩首者",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Decapitator.png",
+   "atributos": {
+    "attackSpeed": 35,
+    "moveRate": 5
+   }
+  },
+  {
+   "id": "3449",
+   "nome": "符文雕刻者",
+   "nome_pt": "符文雕刻者",
+   "nome_cn": "符文雕刻者",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Runecarver.png",
+   "atributos": {
+    "moveRate": 8,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3450",
+   "nome": "残忍",
+   "nome_pt": "残忍",
+   "nome_cn": "残忍",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Cruelt.png",
+   "atributos": {
+    "armor": 30,
+    "magicBlock": 30,
+    "magicAttack": 60
+   }
+  },
+  {
+   "id": "3451",
+   "nome": "月华咒刃",
+   "nome_pt": "月华咒刃",
+   "nome_cn": "月华咒刃",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_MoonflairSpellblade.png",
+   "atributos": {
+    "hp": 300,
+    "magicAttack": 60
+   }
+  },
+  {
+   "id": "3452",
+   "nome": "食肉斧剑",
+   "nome_pt": "食肉斧剑",
+   "nome_cn": "食肉斧剑",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Flesheater.png",
+   "atributos": {
+    "hp": 400
+   }
+  },
+  {
+   "id": "3453",
+   "nome": "爆炸之球",
+   "nome_pt": "爆炸之球",
+   "nome_cn": "爆炸之球",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3453.png",
+   "atributos": {
+    "magicAttack": 60,
+    "mp": 400,
+    "magicPene": 12,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3454",
+   "nome": "混响之刃",
+   "nome_pt": "混响之刃",
+   "nome_cn": "混响之刃",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3454.png",
+   "atributos": {
+    "armor": 35,
+    "magicBlock": 35,
+    "attackSpeed": 30
+   }
+  },
+  {
+   "id": "3455",
+   "nome": "弑王",
+   "nome_pt": "弑王",
+   "nome_cn": "弑王",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3455.png",
+   "atributos": {
+    "ad": 45,
+    "armorPene": 18,
+    "moveRate": 8
+   }
+  },
+  {
+   "id": "3456",
+   "nome": "均衡十手",
+   "nome_pt": "均衡十手",
+   "nome_cn": "均衡十手",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3456.png",
+   "atributos": {
+    "hp": 300,
+    "haste": 15
+   }
+  },
+  {
+   "id": "3457",
+   "nome": "炎术师的披风",
+   "nome_pt": "炎术师的披风",
+   "nome_cn": "炎术师的披风",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3457.png",
+   "atributos": {
+    "hp": 300,
+    "haste": 15
+   }
+  },
+  {
+   "id": "3458",
+   "nome": "闪电杖",
+   "nome_pt": "闪电杖",
+   "nome_cn": "闪电杖",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3458.png",
+   "atributos": {
+    "hp": 300,
+    "armor": 30,
+    "magicBlock": 30,
+    "moveRate": 5
+   }
+  },
+  {
+   "id": "3460",
+   "nome": "暮色之锋",
+   "nome_pt": "暮色之锋",
+   "nome_cn": "暮色之锋",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3460.png",
+   "atributos": {
+    "ad": 40,
+    "magicAttack": 70
+   }
+  },
+  {
+   "id": "3461",
+   "nome": "黑洞护手",
+   "nome_pt": "黑洞护手",
+   "nome_cn": "黑洞护手",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3461.png",
+   "atributos": {
+    "hp": 600,
+    "haste": 25
+   }
+  },
+  {
+   "id": "3462",
+   "nome": "傀儡操纵器",
+   "nome_pt": "傀儡操纵器",
+   "nome_cn": "傀儡操纵器",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_Puppeteer.png",
+   "atributos": {
+    "attackSpeed": 25,
+    "mpRegen": 150,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3463",
+   "nome": "花晓之剑",
+   "nome_pt": "花晓之剑",
+   "nome_cn": "花晓之剑",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_SwordofBlossomingDawn.png",
+   "atributos": {
+    "hp": 200,
+    "magicAttack": 30,
+    "haste": 15
+   }
+  },
+  {
+   "id": "3465",
+   "nome": "阿塔玛的清算",
+   "nome_pt": "阿塔玛的清算",
+   "nome_cn": "阿塔玛的清算",
+   "tipo": "Defence",
+   "preco": 2000,
+   "componentes": [
+    "2202",
+    "2202",
+    "2322"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_liquidation.png",
+   "atributos": {
+    "hp": 500,
+    "critRate": 25
+   }
+  },
+  {
+   "id": "3472",
+   "nome": "棱彩球",
+   "nome_pt": "棱彩球",
+   "nome_cn": "棱彩球",
+   "tipo": "Recommend",
+   "preco": 4000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/cherry_equip_forging_2.png",
+   "atributos": {}
+  },
+  {
+   "id": "3473",
+   "nome": "冥火之拥",
+   "nome_pt": "冥火之拥",
+   "nome_cn": "冥火之拥",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DeathfireGrasp.png",
+   "atributos": {
+    "hp": 300,
+    "haste": 15
+   }
+  },
+  {
+   "id": "3477",
+   "nome": "竞技场之靴",
+   "nome_pt": "竞技场之靴",
+   "nome_cn": "竞技场之靴",
+   "tipo": "Active",
+   "preco": 250,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dkzs.png",
+   "atributos": {
+    "hp": 50,
+    "armor": 10,
+    "magicBlock": 10,
+    "attackSpeed": 10,
+    "moveSpeed": 45
+   }
+  },
+  {
+   "id": "3478",
+   "nome": "永霜",
+   "nome_pt": "永霜",
+   "nome_cn": "永霜",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3478.png",
+   "atributos": {
+    "hp": 250,
+    "magicAttack": 70,
+    "mp": 600,
+    "haste": 20
+   }
+  },
+  {
+   "id": "3479",
+   "nome": "至高天诺言",
+   "nome_pt": "至高天诺言",
+   "nome_cn": "至高天诺言",
+   "tipo": "Spell",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3479.png",
+   "atributos": {
+    "magicAttack": 60,
+    "haste": 30
+   }
+  },
+  {
+   "id": "3480",
+   "nome": "暗行者之爪",
+   "nome_pt": "暗行者之爪",
+   "nome_cn": "暗行者之爪",
+   "tipo": "Attack",
+   "preco": 2000,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_axzzz.png",
+   "atributos": {
+    "ad": 45,
+    "armorPene": 15,
+    "haste": 15
+   }
+  },
+  {
+   "id": "3482",
+   "nome": "德拉克萨的暮刃",
+   "nome_pt": "德拉克萨的暮刃",
+   "nome_cn": "德拉克萨的暮刃",
+   "tipo": "Attack",
+   "preco": 3000,
+   "componentes": [
+    "2207",
+    "2209"
+   ],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dlks.png",
+   "atributos": {
+    "ad": 55,
+    "haste": 10
+   }
+  },
+  {
+   "id": "3483",
+   "nome": "潘多拉的装备",
+   "nome_pt": "潘多拉的装备",
+   "nome_cn": "潘多拉的装备",
+   "tipo": "Attack",
+   "preco": 0,
+   "componentes": [],
+   "icone": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pdl.png",
+   "atributos": {}
   }
  ]
 }
